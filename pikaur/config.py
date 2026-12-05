@@ -167,12 +167,6 @@ class RunningAsRoot(IntOrBoolSingleton):
         return os.geteuid() == 0
 
 
-class UsingDynamicUsers(IntOrBoolSingleton):
-    @classmethod
-    def get_value(cls) -> int:
-        return RunningAsRoot() and not CustomUserId()
-
-
 class Home(FixedPathSingleton):
     @classmethod
     def init_value(cls) -> Path:
@@ -213,11 +207,7 @@ class _UserCacheRoot(FixedPathSingleton):
 class CacheRoot(PathConfig):
     @classmethod
     def get_value(cls) -> Path:
-        return (
-            Path("/var/cache/pikaur")
-            if UsingDynamicUsers() else
-            _UserCacheRoot() / "pikaur/"
-        )
+        return _UserCacheRoot() / "pikaur/"
 
 
 class BuildCachePath(PathConfig):
@@ -280,31 +270,19 @@ class _OldAurReposCachePath(PathConfig):
 class AurReposCachePath(PathConfig):
     @classmethod
     def get_value(cls) -> Path:
-        return (
-            (CacheRoot() / "aur_repos")
-            if UsingDynamicUsers() else
-            (DataRoot() / "aur_repos")
-        )
+        return DataRoot() / "aur_repos"
 
 
 class BuildDepsLockPath(PathConfig):
     @classmethod
     def get_value(cls) -> Path:
-        return (
-            (
-                _UserCacheRoot() if UsingDynamicUsers() else _UserTempRoot())
-            / "pikaur_build_deps.lock"
-        )
+        return _UserTempRoot() / "pikaur_build_deps.lock"
 
 
 class PromptLockPath(PathConfig):
     @classmethod
     def get_value(cls) -> Path:
-        return (
-            (
-                _UserCacheRoot() if UsingDynamicUsers() else _UserTempRoot()
-            ) / f"pikaur_prompt_{random.randint(0, 999999)}.lock"  # nosec: B311  # ruff: ignore[suspicious-non-cryptographic-random-usage]
-        )
+        return _UserTempRoot() / f"pikaur_prompt_{random.randint(0, 999999)}.lock"  # nosec: B311  # ruff: ignore[suspicious-non-cryptographic-random-usage]
 
 
 class ConfigPath(PathConfig):
@@ -392,34 +370,6 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                     "SkipFailedBuild": {
                         "data_type": BOOL,
                         "default": "no",
-                    },
-                    "DynamicUsers": {
-                        "data_type": STR,
-                        "default": "never",
-                        "old_default": "root",
-                        "warning": {
-                            "message": translate(
-                                "Dynamic Users feature will be disabled in the upcoming releases.\n"
-                                "Consider either calling Pikaur from your actual"
-                                " user account without `sudo`,"
-                                " or creating `pikaur` user"
-                                " and specifying its UserId and GroupId in Pikaur config\n"
-                                "and set DynamicUsers to `never`.",
-                            ),
-                            "when_value": ["root", "always"],
-                        },
-                    },
-                    "AlwaysUseDynamicUsers": {
-                        "data_type": BOOL,
-                        "default": "no",
-                        "deprecated": {
-                            "section": "build",
-                            "option": "DynamicUsers",
-                            "transform": (
-                                lambda old_value, _config:
-                                "always" if old_value == "yes" else "root"
-                            ),
-                        },
                     },
                     "NoEdit": {
                         "data_type": BOOL,

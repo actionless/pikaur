@@ -1,9 +1,7 @@
 """Licensed under GPLv3, see https://www.gnu.org/licenses/"""
 
-import shutil
 from pathlib import Path
 
-from .config import BuildCachePath, CacheRoot, UsingDynamicUsers
 from .exceptions import SysExit
 from .i18n import translate
 from .makepkg_config import MakePkgCommand, MakepkgConfig
@@ -127,14 +125,6 @@ class SrcInfo:
         return f"{epoch_display}{version}-{release}"
 
     def regenerate(self) -> None:
-        working_directory = self.repo_path
-        if UsingDynamicUsers() and not str(self.repo_path).startswith(str(CacheRoot())):
-            working_directory = BuildCachePath() / (
-                "_info_" + (self.get_value("pkgbase") or "unknown")
-            )
-            if not working_directory.exists():
-                working_directory.mkdir()
-            shutil.copy(self.pkgbuild_path, working_directory)
         result = spawn(
             isolate_root_cmd(
                 [
@@ -142,9 +132,8 @@ class SrcInfo:
                     "--printsrcinfo",
                     "-p", self.pkgbuild_path.name,
                 ],
-                cwd=working_directory,
             ),
-            cwd=working_directory,
+            cwd=self.repo_path,
         )
         if result.returncode != 0 or not result.stdout_text:
             print_error(

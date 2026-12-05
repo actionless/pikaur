@@ -17,7 +17,6 @@ from .config import (
     BuildDepsLockPath,
     PackageCachePath,
     PikaurConfig,
-    UsingDynamicUsers,
 )
 from .exceptions import (
     BuildError,
@@ -353,7 +352,6 @@ class PackageBuild(ComparableType):
         pkgver_result = joined_spawn(
             isolate_root_cmd(
                 [*MakePkgCommand.get(), "--nobuild", "--nocheck", "--nodeps"],
-                cwd=self.build_dir,
             ),
             cwd=self.build_dir,
         )
@@ -549,7 +547,6 @@ class PackageBuild(ComparableType):
         pkg_paths_spawn = spawn(
             isolate_root_cmd(
                 [*MakePkgCommand.get(), "--packagelist"],
-                cwd=self.build_dir,
             ),
             cwd=self.build_dir,
         )
@@ -593,7 +590,7 @@ class PackageBuild(ComparableType):
                 Path(pkg_dest) if pkg_dest else PackageCachePath()
             ) / pkg_basename
             logger.debug("New package path: {}", new_package_path)
-            if not pkg_dest or MakePkgCommand.pkgdest_skipped:
+            if not pkg_dest:
                 pkg_sig_path = pkg_path.parent / (pkg_path.name + ".sig")
                 new_package_sig_path = new_package_path.parent / (
                     new_package_path.name + ".sig"
@@ -846,7 +843,7 @@ class PackageBuild(ComparableType):
         if self.build_gpgdir:
             env["GNUPGHOME"] = self.build_gpgdir
 
-        cmd_args = isolate_root_cmd(cmd_args, cwd=self.build_dir, env=env)
+        cmd_args = isolate_root_cmd(cmd_args, env=env)
         spawn_kwargs: SpawnArgs = {
             "cwd": str(self.build_dir),
             "env": {**os.environ, **env},
@@ -1044,8 +1041,6 @@ def clone_aur_repos(package_infos: list[AURInstallInfo]) -> dict[str, PackageBui
     pool_size: int | None = None
     if clone_c := parse_args().aur_clone_concurrency:
         pool_size = clone_c
-    elif UsingDynamicUsers():
-        pool_size = 1
     exc: CloneError | None = None
     with (
             TTYRestoreContext(),

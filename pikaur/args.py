@@ -215,9 +215,6 @@ def get_pikaur_bool_opts(action: str | None = None) -> ArgSchema:
                 translate("skip failed builds"),
             ),
             Arg(
-                None, "dynamic-users", PikaurConfig().build.DynamicUsers.get_str() == "always",
-            ),
-            Arg(
                 None, "hide-build-log", None,
                 translate("hide build log"),
             ),

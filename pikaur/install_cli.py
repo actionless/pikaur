@@ -16,6 +16,7 @@ from .build import PackageBuild, PkgbuildChanged, clone_aur_repos
 from .config import (
     DECORATION,
     DEFAULT_CONFIG_ENCODING,
+    BuildCachePath,
     DiffPagerValues,
     PikaurConfig,
     UsingDynamicUsers,
@@ -308,9 +309,20 @@ class InstallPackagesCLI:
     def get_info_from_pkgbuilds(self) -> None:
         self.install_package_names = []
         self.not_found_repo_pkgs_names = []
-        self.pkgbuilds_packagelists = {
-            Path(path).resolve().as_posix(): [] for path in
+        pkgbuild_paths = [
+            Path(path).resolve() for path in
             self.args.positional or ["PKGBUILD"]
+        ]
+        build_cache_path = BuildCachePath().resolve()
+        if any(path.is_relative_to(build_cache_path) for path in pkgbuild_paths):
+            print_warning(translate(
+                "Building from PKGBUILD within Pikaur's build directory is likely to fail "
+                "as that directory would be cleaned during the build.",
+            ))
+            if not ask_to_continue(default_yes=False):
+                raise SysExit(1)
+        self.pkgbuilds_packagelists = {
+            path.as_posix(): [] for path in pkgbuild_paths
         }
 
     def _get_pkgbuild_for_name_or_provided(self, pkg_name: str) -> PackageBuild:

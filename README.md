@@ -258,6 +258,9 @@ AUR Host.
 ##### NewsUrl (default: https://archlinux.org/feeds/news/)
 Arch Linux News URL, useful for users of Parabola or other Arch derivatives.
 
+##### NoNews (default: no)
+Don't retrieve the Arch Linux news feed during a sysupgrade.
+
 ##### Socks5Proxy (default: )
 Specify a socks5 proxy which is used to get AUR package information.
 

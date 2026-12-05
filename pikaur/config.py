@@ -530,6 +530,10 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                         "data_type": STR,
                         "default": AurSearchSortingValues.HOTTEST,
                     },
+                    "DisplayFirstSubmitted": {
+                        "data_type": BOOL,
+                        "default": "no",
+                    },
                     "DisplayLastUpdated": {
                         "data_type": BOOL,
                         "default": "no",

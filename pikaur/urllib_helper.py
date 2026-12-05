@@ -55,7 +55,7 @@ def read_bytes_from_url(
 
 
 def get_unicode_from_url(url: str, *, optional: bool = False) -> str:
-    result_bytes = read_bytes_from_url(url, optional=optional)
+    result_bytes = read_bytes_from_url(url, optional=optional, autoretry=not optional)
     return result_bytes.decode(DEFAULT_WEB_ENCODING)
 
 

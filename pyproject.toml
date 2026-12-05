@@ -199,7 +199,7 @@ external = [
   "suspicious-subprocess-import",
 ]
 "pikaur_test/test_*.py" = [
-  "missing-return-type-undocumented-public-function",
+  "missing-return-type-public-function",
   "missing-return-type-class-method",
   "magic-value-comparison",
   "no-self-use",

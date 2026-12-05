@@ -18,7 +18,6 @@ from .config import (
     DEFAULT_CONFIG_ENCODING,
     DiffPagerValues,
     PikaurConfig,
-    UsingDynamicUsers,
 )
 from .conflicts import find_aur_conflicts
 from .exceptions import (
@@ -945,17 +944,11 @@ class InstallPackagesCLI:
     def _get_installed_status(self) -> None:  # pylint: disable=too-many-branches
         all_package_builds = set(self.package_builds_by_name.values())
 
-        # if running as root get sources for dev packages synchronously
-        # (to prevent race condition in systemd dynamic users)
-        num_threads: int | None = None
-        if UsingDynamicUsers():  # pragma: no cover
-            num_threads = 1
-
         # check if pkgs versions already installed
         # (use threads because devel packages require downloading
         # latest sources for quite a long time)
         with (
-                ThreadPool(processes=num_threads) as pool,
+                ThreadPool() as pool,
                 TTYRestoreContext(),
         ):
             threads = []

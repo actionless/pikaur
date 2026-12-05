@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from .args import parse_args
-from .config import ConfigRoot, UsingDynamicUsers, _UserTempRoot
+from .config import ConfigRoot
 from .os_utils import open_file
 
 if TYPE_CHECKING:
@@ -137,22 +137,6 @@ def get_pkgdest() -> Path | None:
 class MakePkgCommand:
 
     _cmd: list[str] | None = None
-    pkgdest_skipped = False
-
-    @classmethod
-    def _apply_dynamic_users_workaround(cls) -> None:
-        if not UsingDynamicUsers():
-            return
-        pkgdest = str(get_pkgdest())
-        if pkgdest and (
-                pkgdest.startswith(
-                    (str(_UserTempRoot()), "/tmp", "/var/tmp"),  # nosec B108  # ruff: ignore[hardcoded-temp-file]
-                )
-        ):
-            if not cls._cmd:
-                raise RuntimeError
-            cls._cmd = ["env", "PKGDEST=", *cls._cmd]
-            cls.pkgdest_skipped = True
 
     @classmethod
     def get(cls) -> list[str]:
@@ -165,5 +149,4 @@ class MakePkgCommand:
                 ["--config", args.makepkg_config] if args.makepkg_config else []
             )
             cls._cmd = [args.makepkg_path or "makepkg", *makepkg_flags, *config_args]
-            cls._apply_dynamic_users_workaround()
         return cls._cmd

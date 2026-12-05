@@ -25,9 +25,7 @@ from .config import (
     DataRoot,
     PikaurConfig,
     RunningAsRoot,
-    UsingDynamicUsers,
     _OldAurReposCachePath,
-    _UserCacheRoot,
 )
 from .exceptions import SysExit
 from .getpkgbuild_cli import cli_getpkgbuild
@@ -48,8 +46,6 @@ from .pkg_cache_cli import cli_clean_packages_cache
 from .print_department import print_version
 from .privilege import (
     get_args_to_elevate_pikaur,
-    isolate_root_cmd,
-    need_dynamic_users,
     sudo,
 )
 from .prompt import NotANumberInputError, get_multiple_numbers_input
@@ -60,7 +56,6 @@ from .spawn import (
 )
 from .updates import print_upgradeable
 from .urllib_helper import ProxyInitSocks5Error, init_proxy
-from .version import split_version
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -83,7 +78,6 @@ def init_readline() -> None:
 
 init_readline()
 
-SYSTEMD_MIN_VERSION: "Final" = 235
 logger = create_logger(f"main_{os.getuid()}_{os.getgid()}")
 
 
@@ -257,10 +251,7 @@ def execute_pikaur_operation(
         logger.debug("    {}", add_args)
         args.positional += add_args
         cli_args += add_args
-    if (
-            RunningAsRoot()
-            and (PikaurConfig().build.DynamicUsers.get_str() == "never" and not args.user_id)
-    ):
+    if RunningAsRoot() and not args.user_id:
         print_error(
             translate(
                 "User ID should be set if running Pikaur as root.",
@@ -270,12 +261,9 @@ def execute_pikaur_operation(
     elif (
             require_sudo
             and not RunningAsRoot()
-            and (
-                args.privilege_escalation_target == "pikaur"
-                or need_dynamic_users()
-            )
+            and args.privilege_escalation_target == "pikaur"
     ):
-        # Restart pikaur with sudo to use systemd dynamic users or current user id
+        # Restart pikaur with sudo to use the current user id
         sys.exit(interactive_spawn(
             get_args_to_elevate_pikaur(cli_args),
         ).returncode)
@@ -395,16 +383,6 @@ def migrate_old_aur_repos_dir() -> None:
 
 
 def create_dirs() -> None:
-    if UsingDynamicUsers():
-        # Let systemd-run setup the directories and symlinks
-        true_cmd = isolate_root_cmd(["true"])
-        result = spawn(true_cmd)
-        if result.returncode != 0:
-            raise RuntimeError(result)
-        # Chown the private CacheDirectory to root to signal systemd that
-        # it needs to recursively chown it to the correct user
-        os.chown(os.path.realpath(CacheRoot()), 0, 0)
-        mkdir(_UserCacheRoot())
     mkdir(CacheRoot())
     migrate_old_aur_repos_dir()
     mkdir(AurReposCachePath())
@@ -441,28 +419,10 @@ class EmptyWrapper:
         pass
 
 
-def check_systemd_dynamic_users_version() -> bool:  # pragma: no cover
-    # @TODO: remove this check later as systemd v 235 is quite OLD already
-    pkg = PackageDB.get_local_pkg_uncached("systemd")
-    if not pkg:
-        return False
-    check_executables(["systemd-run"])
-    version = int(split_version(pkg.version)[0])
-    return version >= SYSTEMD_MIN_VERSION
-
-
 def check_runtime_deps() -> None:
     if sys.version_info < (3, 7):
         print_error(
             translate("pikaur requires Python >= 3.7 to run."),
-        )
-        sys.exit(65)
-    if (
-        (PikaurConfig().build.DynamicUsers.get_str() != "never" and not parse_args().user_id)
-        and (UsingDynamicUsers() and not check_systemd_dynamic_users_version())
-    ):
-        print_error(
-            translate("pikaur requires systemd >= 235 (dynamic users) to be run as root."),
         )
         sys.exit(65)
     privilege_escalation_tool = PikaurConfig().misc.PrivilegeEscalationTool.get_str()

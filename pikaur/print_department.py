@@ -784,6 +784,12 @@ def print_stable_version_upgrades(stable_versions_updates: dict[str, InstallInfo
 
 
 # pylint:disable=too-many-statements,too-many-branches
+def _format_date(timestamp: int | None) -> str:
+    if timestamp is None:
+        return "unknown"
+    return datetime.fromtimestamp(timestamp, tz=DEFAULT_TIMEZONE).strftime("%Y/%m/%d")
+
+
 def print_package_search_results(  # ruff: ignore[complex-structure]
         repo_packages: "Iterable[pyalpm.Package]",
         aur_packages: "Iterable[AURPackageInfo]",
@@ -910,23 +916,26 @@ def print_package_search_results(  # ruff: ignore[complex-structure]
                 if isinstance(package, AURPackageInfo):
                     last_update_date = package.lastmodified
 
-                update_date_formatted = (
-                    datetime.fromtimestamp(
-                        last_update_date,
-                        tz=DEFAULT_TIMEZONE,
-                    ).strftime("%Y/%m/%d")
-                    if last_update_date is not None
-                    else "unknown"
-                )
                 last_updated = color_line(
-                    f" (last updated: {update_date_formatted})",
+                    f" (last updated: {_format_date(last_update_date)})",
                     ColorsHighlight.black,
+                )
+
+            first_submitted = ""
+            # repo packages have no submission date, only AUR ones do
+            if (
+                    user_config.ui.DisplayFirstSubmitted.get_bool()
+                    and isinstance(package, AURPackageInfo)
+            ):
+                first_submitted = color_line(
+                    f" (first submitted: {_format_date(package.firstsubmitted)})",
+                    Colors.purple,
                 )
 
             print_stdout(
                 f"{idx}{repo}{bold_line(pkg_name)}"
                 f" {color_line(version, version_color)}"
-                f" {groups}{installed}{rating}{last_updated}",
+                f" {groups}{installed}{rating}{first_submitted}{last_updated}",
             )
             if not list_mode:
                 print_stdout(format_paragraph(f"{package.desc}"))

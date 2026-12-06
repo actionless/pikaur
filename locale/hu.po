@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-06 00:59+0100\n"
-"PO-Revision-Date: 2026-12-06 10:15+0100\n"
+"PO-Revision-Date: 2026-12-06 10:19+0100\n"
 "Last-Translator: summoner <summoner@disroot.org>\n"
 "Language-Team: none\n"
 "Language: hu\n"
@@ -344,8 +344,8 @@ msgstr "A már összeállított függőségek telepítése a következőhöz: {}
 #, python-brace-format
 msgid "Package {pkg} is already built. Pass '--rebuild' flag to force the build."
 msgid_plural "Packages {pkg} are already built. Pass '--rebuild' flag to force the build."
-msgstr[0] "A(z) {pkg} csomag már össze van állítva. Az újra-összeállítás kikényszerítéséhez használja a „--rebuild” kapcsolót."
-msgstr[1] "A(z) {pkg} csomagok már össze vannak állítva. Az újra-összeállítás kikényszerítéséhez használja a „--rebuild” kapcsolót."
+msgstr[0] "A(z) {pkg} csomag már össze van állítva. Az újraösszeállítás kikényszerítéséhez használja a „--rebuild” kapcsolót."
+msgstr[1] "A(z) {pkg} csomagok már össze vannak állítva. Az újraösszeállítás kikényszerítéséhez használja a „--rebuild” kapcsolót."
 
 #: pikaur/build.py:700
 #, python-brace-format

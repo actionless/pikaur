@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-06 00:59+0100\n"
-"PO-Revision-Date: 2026-12-06 10:19+0100\n"
+"PO-Revision-Date: 2026-12-06 18:50+0100\n"
 "Last-Translator: summoner <summoner@disroot.org>\n"
 "Language-Team: none\n"
 "Language: hu\n"
@@ -255,7 +255,7 @@ msgstr "Nem sikerült lekérni a csomag nevét a PKGBUILD-fájlból"
 #: pikaur/build.py:212 pikaur/print_department.py:710 pikaur/srcinfo.py:55
 #, python-brace-format
 msgid "Either `{prop1}` or `{prop2}` should be set"
-msgstr "Vagy a(z) „{prop1}”, vagy a(z) „{prop2}” beállítása szükséges"
+msgstr "Vagy a(z) `{prop1}`, vagy a(z) `{prop2}` beállítása szükséges"
 
 #: pikaur/build.py:343
 #, python-brace-format
@@ -483,7 +483,7 @@ msgstr "használat:  pikaur {-P --pkgbuild} [kapcsolók] <fájl(ok)>"
 
 #: pikaur/help_cli.py:79
 msgid "All common pacman options as when doing `pacman -U <pkg_file>`. See `pacman -Uh`."
-msgstr "Minden általános pacman kapcsoló, mint a „pacman -U <pkg_file>” esetén. Tekintse meg: „pacman -Uh”."
+msgstr "Minden általános pacman kapcsoló, mint a `pacman -U <pkg_file>` esetén. Tekintse meg: `pacman -Uh`."
 
 #: pikaur/help_cli.py:84
 msgid "usage:  pikaur {-G --getpkgbuild} [options] <package(s)>"
@@ -937,7 +937,7 @@ msgstr "A következő okból:"
 #: pikaur/pikspect.py:363
 #, python-brace-format
 msgid "`{var_name}` should be list."
-msgstr "A(z) „{var_name}” értékének listának kell lennie."
+msgstr "A(z) `{var_name}` értékének listának kell lennie."
 
 #: pikaur/pkg_cache_cli.py:19
 msgid "Build directory"
@@ -1211,9 +1211,9 @@ msgstr "a pikaur AUR-segédnek szüksége van a python-pysocks csomagra a socks5
 #~ "and set DynamicUsers to `never`."
 #~ msgstr ""
 #~ "A Dynamic Users funkció el lesz távolítva a közelgő kiadásokból.\n"
-#~ "Fontolja meg a pikaur hívását a tényleges felhasználói fiókjából a „sudo” használata nélkül,\n"
-#~ "vagy hozzon létre egy „pikaur” felhasználót, adja meg az UserId és GroupId értékeket a pikaur konfigurációjában,\n"
-#~ "és állítsa a DynamicUsers értékét a következőre: „never”."
+#~ "Fontolja meg a pikaur hívását a tényleges felhasználói fiókjából a `sudo` használata nélkül,\n"
+#~ "vagy hozzon létre egy `pikaur` felhasználót, adja meg az UserId és GroupId értékeket a pikaur konfigurációjában,\n"
+#~ "és állítsa a DynamicUsers értékét a következőre: `never`."
 
 #~ msgid "New package '{new}' conflicts with installed '{installed}'."
 #~ msgstr "Az új „{new}” csomag ütközik a telepített „{installed}” csomaggal."

@@ -7,6 +7,7 @@ IFS=$'\n\t'
 
 if [[ "${1:-}" = "--help" ]] ; then
 	echo "Usage: $0 COVERAGE SKIP_LINTING TESTSUITE [TESTSUITE_2 ... TESTSUITE_N]"
+	echo
 	echo "	COVERAGE: ['--local', '--coveralls']"
 	echo "	SKIP_LINTING: [0, 1]"
 	echo "	TESTSUITE: ['all', <TESTSUITE_NAME_OR_PATH>]"

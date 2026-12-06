@@ -923,10 +923,30 @@ def print_package_search_results(  # ruff: ignore[complex-structure]
                     ColorsHighlight.black,
                 )
 
+            first_submitted = ""
+            if user_config.ui.DisplayFirstSubmitted.get_bool():
+                first_submitted_date = (
+                    package.firstsubmitted
+                    if isinstance(package, AURPackageInfo)
+                    else None
+                )
+                first_submitted_date_formatted = (
+                    datetime.fromtimestamp(
+                        first_submitted_date,
+                        tz=DEFAULT_TIMEZONE,
+                    ).strftime("%Y/%m/%d")
+                    if first_submitted_date is not None
+                    else "unknown"
+                )
+                first_submitted = color_line(
+                    f" (first submitted: {first_submitted_date_formatted})",
+                    ColorsHighlight.black,
+                )
+
             print_stdout(
                 f"{idx}{repo}{bold_line(pkg_name)}"
                 f" {color_line(version, version_color)}"
-                f" {groups}{installed}{rating}{last_updated}",
+                f" {groups}{installed}{rating}{first_submitted}{last_updated}",
             )
             if not list_mode:
                 print_stdout(format_paragraph(f"{package.desc}"))

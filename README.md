@@ -383,6 +383,20 @@ make -j lint
 
 ##### Tests
 
+*Unit tests:*
+
+```sh
+make unit
+```
+
+*Read-only/CLI-related (non-destructive) tests:*
+
+```sh
+make test
+```
+
+*All Tests, including integrational (destructive) tests:*
+
 ```sh
 ./maintenance_scripts/docker_test.sh
 ```

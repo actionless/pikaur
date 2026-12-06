@@ -27,9 +27,10 @@ RUFF := ruff
 script_dir := $(shell readlink -e .)
 APP_DIR := $(shell readlink -e "$(script_dir)")
 TARGET_MODULE := pikaur
+TEST_MODULE := $(TARGET_MODULE)_test
 TARGETS := \
 			$(APP_DIR)/$(TARGET_MODULE)/ \
-			$(APP_DIR)/pikaur_test/ \
+			$(APP_DIR)/$(TEST_MODULE)/ \
 			$(APP_DIR)/pikaur_meta_helpers/ \
 			$(APP_DIR)/packaging/usr/bin/pikaur \
 			$(shell ls $(APP_DIR)/maintenance_scripts/*.py) \
@@ -116,12 +117,18 @@ clean:
 
 ################################################################################
 
+test:
+	$(PYTHON) -m unittest -v --durations 50 $(TEST_MODULE)/test_*.py
+
+unit:
+	$(PYTHON) -m unittest -v --durations 50 $(TEST_MODULE)/test_unit_*.py
+
 lint_fix:
 	$(RUFF) check --fix $(TARGETS) pyproject.toml
 
 compile_all:
 	# Running python compile:
-	PYTHONWARNINGS='ignore,error:::$(TARGET_MODULE)[.*],error:::pikaur_test[.*]' \
+	PYTHONWARNINGS='ignore,error:::$(TARGET_MODULE)[.*],error:::$(TEST_MODULE)[.*]' \
 		$(PYTHON) -O -m compileall $(TARGETS) \
 		| (\
 			grep -v -e '^Listing' -e '^Compiling' || true \

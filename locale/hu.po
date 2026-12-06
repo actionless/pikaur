@@ -721,7 +721,7 @@ msgstr "[d] git összehasonlítás"
 
 #: pikaur/install_cli.py:789
 msgid "[c] git checkout -- '*'"
-msgstr "[c] git checkout -- „*”"
+msgstr "[c] git checkout -- '*'"
 
 #. translate("[c] git checkout -- '*' ; git clean -f -d -x"),
 #: pikaur/install_cli.py:791

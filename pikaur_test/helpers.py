@@ -41,7 +41,15 @@ if WRITE_DB:
 
     CONFIG_PATH = ConfigPath()
     if CONFIG_PATH.exists():
-        shutil.copy(CONFIG_PATH, f"{CONFIG_PATH}.pikaur_test_bak")
+        BACKUP_CONFIG_PATH = Path(f"{CONFIG_PATH}.pikaur_test_bak")
+        if BACKUP_CONFIG_PATH.exists():
+            ERROR_MSG = (
+                f"{BACKUP_CONFIG_PATH} already exists"
+                " - make sure NOT to run WRITE_DB-tests on the real system,"
+                " but only inside the container."
+            )
+            raise RuntimeError(ERROR_MSG)
+        shutil.copy(CONFIG_PATH, BACKUP_CONFIG_PATH)
         CONFIG_PATH.unlink()
     PikaurConfig._config = None  # type: ignore[assignment]
 

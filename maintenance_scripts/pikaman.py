@@ -94,7 +94,7 @@ class NroffRenderer(
             if token.type in self.rules:
                 result += self.rules[token.type](tokens, i, options, env)
             else:
-                raise NotImplementedError(token.type)
+                raise NotImplementedError(token.type, [(t.tag, t.content) for t in tokens])
         return result
 
     def text(

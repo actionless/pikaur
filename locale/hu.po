@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-06 00:59+0100\n"
-"PO-Revision-Date: 2026-12-06 10:08+0100\n"
+"PO-Revision-Date: 2026-12-06 10:15+0100\n"
 "Last-Translator: summoner <summoner@disroot.org>\n"
 "Language-Team: none\n"
 "Language: hu\n"
@@ -42,7 +42,7 @@ msgstr "figyelmen kívül hagyott kifejezett argumentum: %r"
 #: pikaur/argparse_extras.py:243
 #, python-format
 msgid "option '%(option)s' is deprecated"
-msgstr "option „%(option)s” is deprecated"
+msgstr "a(z) „%(option)s” kapcsoló elavult"
 
 #. type: ignore[attr-defined]
 #: pikaur/argparse_extras.py:289

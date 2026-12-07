@@ -563,6 +563,10 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                         "default": "https://archlinux.org/feeds/news/",
                         "old_default": "https://www.archlinux.org/feeds/news/",
                     },
+                    "NoNews": {
+                        "data_type": BOOL,
+                        "default": "no",
+                    },
                     "Socks5Proxy": {
                         "data_type": STR,
                         "default": "",

@@ -25,7 +25,7 @@ import markdown_it
 
 if TYPE_CHECKING:
     from collections.abc import MutableMapping, Sequence
-    from typing import Any, Final
+    from typing import Final
 
 Token = markdown_it.token.Token  # nonfinal-ignore
 OptionsDict = markdown_it.utils.OptionsDict  # nonfinal-ignore
@@ -310,18 +310,6 @@ class NroffRenderer(
 .
 
 """
-
-    # ########################### TBD: ############################### #
-
-    def strong(self, _node: "Any", entering: bool) -> str:  # ruff: ignore[boolean-type-hint-positional-argument]
-        if entering:
-            return r"\fB"
-        return r"\fR"
-
-    def emph(self, _node: "Any", entering: bool) -> str:  # ruff: ignore[boolean-type-hint-positional-argument]
-        if entering:
-            return r"\fI"
-        return r"\fR"
 
 
 def main() -> None:

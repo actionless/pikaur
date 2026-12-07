@@ -268,13 +268,13 @@ class NroffRenderer(
             self, tokens: "Sequence[Token]", idx: int,
             options: OptionsDict, env: "MutableMapping[str, str]",
     ) -> str:
-        return '\n.SS "'
+        return r"\fI"
 
     def em_close(
             self, tokens: "Sequence[Token]", idx: int,
             options: OptionsDict, env: "MutableMapping[str, str]",
     ) -> str:
-        return '"\n.\n'
+        return r"\fR"
 
     # ###################### Helpers: ###################### #
 

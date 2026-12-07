@@ -276,6 +276,18 @@ class NroffRenderer(
     ) -> str:
         return r"\fR"
 
+    def strong_open(
+            self, tokens: "Sequence[Token]", idx: int,
+            options: OptionsDict, env: "MutableMapping[str, str]",
+    ) -> str:
+        return r"\fB"
+
+    def strong_close(
+            self, tokens: "Sequence[Token]", idx: int,
+            options: OptionsDict, env: "MutableMapping[str, str]",
+    ) -> str:
+        return r"\fP"
+
     # ###################### Helpers: ###################### #
 
     @staticmethod

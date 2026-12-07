@@ -62,6 +62,6 @@ package() {
 	done
 	install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 	install -Dm644 pikaur.1 "${pkgdir}/usr/share/man/man1/${_pkgname}.1"
-	cp -r ./packaging/usr "${pkgdir}"
-	cp -r ./dist/usr "${pkgdir}"
+	cp -R ./packaging/usr "${pkgdir}"
+	cp -R ./dist/usr "${pkgdir}"
 }

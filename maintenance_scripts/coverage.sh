@@ -12,11 +12,6 @@ fi
 
 IS_WRITE_DB="${1:---write-db}"
 shift
-if [[ "$IS_WRITE_DB" == "--write-db" ]] ; then
-	export WRITE_DB=True
-	export PATH="${PATH}:/usr/bin/core_perl"
-	echo "PKGEXT='.pkg.tar'" >> ~/.makepkg.conf
-fi
 
 if [[ "$MODE" == "--worker" ]] ; then
 	WORKER_PARAMS="$1"
@@ -39,6 +34,12 @@ fi
 run_coverage() {
 	coverage run --source=pikaur -m unittest -v --durations 50 "$@"
 }
+
+if [[ "$IS_WRITE_DB" == "--write-db" ]] ; then
+	export WRITE_DB=True
+	export PATH="${PATH}:/usr/bin/core_perl"
+	echo "PKGEXT='.pkg.tar'" >> ~/.makepkg.conf
+fi
 
 if [[ -n "${TESTSUITE-}" ]] ; then
 	export TEST_TIMES_PATH=pikaur_test_times.txt

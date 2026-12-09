@@ -4,11 +4,40 @@
 import sys
 from unittest import mock
 
-from pikaur.main import OutputEncodingWrapper
+from pikaur.args import parse_args
+from pikaur.main import OutputEncodingWrapper, cli_dynamic_select
+from pikaur.pikatypes import AURPackageInfo
 from pikaur_test.helpers import PikaurTestCase
 
 
 class MainHelperFuncsTest(PikaurTestCase):
+
+    def test_dynamic_select_as_root(self):
+        packages = [
+            AURPackageInfo(name=name, packagebase=name, version="1.0")
+            for name in ["test-search-first", "test-search-selected"]
+        ]
+
+        with (
+                mock.patch("sys.argv", new=[
+                    "pikaur", "--user-id=953", "--group-id=953", "--color=never", "search-term",
+                ]),
+                mock.patch("pikaur.args.CachedArgs.args", new=None),
+                mock.patch("pikaur.main.RunningAsRoot", return_value=True),
+                mock.patch("pikaur.main.search_packages", return_value=packages),
+                mock.patch("pikaur.main.get_multiple_numbers_input", return_value=[2]),
+                mock.patch("pikaur.main.InstallPackagesCLI") as install,
+        ):
+            self.assertEqual(parse_args().positional, ["search-term"])
+            cli_dynamic_select()
+
+            install.assert_called_once_with()
+            args = parse_args()
+            self.assertEqual(args.positional, ["aur/test-search-selected"])
+            self.assertTrue(args.sync)
+            self.assertFalse(args.interactive_package_select)
+            self.assertEqual(args.user_id, 953)
+            self.assertEqual(args.group_id, 953)
 
     def test_output_encoding_wrapper(self):
         real_stdout = sys.stdout

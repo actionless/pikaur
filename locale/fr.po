@@ -648,8 +648,7 @@ msgstr "Démarrer la mise à jour complète de l'AUR…"
 msgid ""
 "Building from PKGBUILD within Pikaur's build directory is likely to fail as "
 "that directory would be cleaned during the build."
-msgstr "Construire depuis un PKGBUILD situé dans le répertoire de compilation de Pikaur risque d'échouer car "
-"ce répertoire est nettoyé pendant la compilation."
+msgstr "Construire depuis un PKGBUILD situé dans le répertoire de compilation de Pikaur risque d'échouer car ce répertoire est nettoyé pendant la compilation."
 
 #: pikaur/install_cli.py:351
 msgid "PKGBUILD appears unchanged after editing"

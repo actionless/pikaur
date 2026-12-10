@@ -41,9 +41,11 @@ def isolate_root_cmd(
     env = env or {}
     args = parse_args()
     user_id = args.user_id
+    group_id = args.group_id
     preserve_envs = get_envs_to_preserve()
     preserve_envs += list(env.keys())
     if PikaurConfig().misc.PrivilegeEscalationTool.get_str() == "doas":
+        # doas has no runas-group option! 👎️
         base_root_isolator = [
             PikaurConfig().misc.PrivilegeEscalationTool.get_str(),
             "-u", f"{user_id}",
@@ -52,6 +54,7 @@ def isolate_root_cmd(
         base_root_isolator = [
             PikaurConfig().misc.PrivilegeEscalationTool.get_str(),
             f"--user=#{user_id}",
+            f"--group=#{group_id}",
         ]
         if preserve_envs:
             base_root_isolator.append(

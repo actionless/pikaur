@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 import pyalpm
 
 from . import extras
-from .args import parse_args
+from .args import CachedArgs, parse_args
 from .config import (
     DEFAULT_INPUT_ENCODING,
     AurReposCachePath,
@@ -269,6 +269,9 @@ def execute_pikaur_operation(
         ).returncode)
     else:
         # Just run the operation normally
+        if replace_args is not None:
+            CachedArgs.args = None
+            parse_args(cli_args[1:])
         pikaur_operation()
 
 

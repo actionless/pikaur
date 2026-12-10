@@ -1,16 +1,19 @@
 import gzip
 import json
 import socket
+import subprocess  # ruff: ignore[suspicious-subprocess-import]
+import sys
 from time import sleep
 from typing import TYPE_CHECKING
 from urllib import request
 from urllib.error import URLError
 
 from .args import parse_args
-from .config import PikaurConfig
+from .config import PikaurConfig, RunningAsRoot
 from .exceptions import SysExit
 from .i18n import translate
 from .pikaprint import ColorsHighlight, color_line, print_error, print_stderr
+from .privilege import get_args_to_elevate_pikaur, isolate_root_cmd
 from .prompt import ask_to_continue
 
 if TYPE_CHECKING:
@@ -19,6 +22,59 @@ if TYPE_CHECKING:
 
 DEFAULT_WEB_ENCODING: "Final" = "utf-8"
 NOCONFIRM_RETRY_INTERVAL: "Final" = 3
+
+
+def _read_bytes_from_url(url: str) -> bytes:
+    req = request.Request(url, headers={"User-Agent": "Mozilla/5.0"})  # ruff: ignore[suspicious-url-open-usage]
+    with request.urlopen(req) as response:  # nosec B310  # ruff: ignore[suspicious-url-open-usage]
+        result_bytes: bytes = response.read()
+        return result_bytes
+
+
+def _read_bytes_from_url_as_user(url: str) -> bytes:
+    """Fetch a URL in a separate process using Pikaur's root isolation."""
+    cmd = isolate_root_cmd([
+        *get_args_to_elevate_pikaur(sys.argv),
+        "--internal-url-fetch",
+    ])
+    if parse_args().print_commands:
+        print_stderr(
+            (
+                color_line("=> ", ColorsHighlight.cyan) +
+                " ".join(str(arg) for arg in cmd)
+            ),
+            lock=False,
+        )
+    try:
+        result = subprocess.run(  # ruff: ignore[subprocess-without-shell-equals-true]
+            cmd,
+            input=url.encode(DEFAULT_WEB_ENCODING),
+            capture_output=True,
+            check=False,
+        )
+    except OSError as exc:
+        raise URLError(exc) from exc
+    if result.returncode != 0:
+        reason = result.stderr.decode(
+            DEFAULT_WEB_ENCODING,
+            errors="replace",
+        ).strip()
+        raise URLError(
+            reason
+            or translate(
+                "URL worker exited with status {returncode}",
+            ).format(returncode=result.returncode),
+        )
+    return result.stdout
+
+
+def url_worker() -> None:
+    try:
+        url = sys.stdin.buffer.read().decode(DEFAULT_WEB_ENCODING)
+        sys.stdout.buffer.write(_read_bytes_from_url(url))
+    except Exception as exc:
+        sys.stderr.write(f"{exc}\n")
+        raise SystemExit(1) from exc
 
 
 def read_bytes_from_url(
@@ -32,11 +88,10 @@ def read_bytes_from_url(
         print_stderr(
             color_line("=> ", ColorsHighlight.cyan) + f"GET {url}",
         )
-    req = request.Request(url, headers={"User-Agent": "Mozilla/5.0"})  # ruff: ignore[suspicious-url-open-usage]
     try:
-        with request.urlopen(req) as response:  # nosec B310  # ruff: ignore[suspicious-url-open-usage]
-            result_bytes: bytes = response.read()
-            return result_bytes
+        if RunningAsRoot():
+            return _read_bytes_from_url_as_user(url)
+        return _read_bytes_from_url(url)
     except URLError as exc:
         print_error(f"GET {url}")
         print_error("urllib: " + str(exc.reason))

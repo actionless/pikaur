@@ -55,7 +55,7 @@ from .spawn import (
     spawn,
 )
 from .updates import print_upgradeable
-from .urllib_helper import ProxyInitSocks5Error, init_proxy
+from .urllib_helper import ProxyInitSocks5Error, init_proxy, url_worker
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -288,7 +288,7 @@ def cli_extras() -> None:
         cli_print_help()
 
 
-def cli_entry_point() -> None:  # pylint: disable=too-many-statements
+def cli_entry_point() -> None:  # pylint: disable=too-many-statements  # ruff: ignore[complex-structure]
     # pylint: disable=too-many-branches
 
     try:
@@ -304,6 +304,10 @@ def cli_entry_point() -> None:  # pylint: disable=too-many-statements
     args = parse_args()
     pikaur_operation: Callable[[], None] | None = None
     require_sudo = False
+
+    if args.internal_url_fetch:
+        url_worker()
+        raise SystemExit(0)
 
     if args.help:
         pikaur_operation = cli_print_help

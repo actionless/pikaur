@@ -283,6 +283,7 @@ def get_pikaur_bool_opts(action: str | None = None) -> ArgSchema:
         ),
         # undocumented options:
         Arg(None, "print-args-and-exit", None, None),
+        Arg(None, "internal-url-fetch", None, None),
     ]
     return result
 

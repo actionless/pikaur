@@ -60,7 +60,12 @@ def get_unicode_from_url(url: str, *, optional: bool = False) -> str:
 
 
 def get_json_from_url(url: str) -> "Any":
-    return json.loads(get_unicode_from_url(url))
+    data = get_unicode_from_url(url)
+    try:
+        return json.loads(data)
+    except json.JSONDecodeError:
+        print_error(data)
+        raise
 
 
 def get_gzip_from_url(url: str, *, autoretry: bool = True) -> str:

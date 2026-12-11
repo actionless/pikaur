@@ -199,6 +199,9 @@ Groups official packages by repository when using commands like `pikaur -Ss <que
 ##### AurSearchSorting (default: hottest)
 Sorting key for AUR packages when using commands like `pikaur -Ss <query>` or `pikaur <query>`. Accepts `hottest`, `numvotes`, `lastmodified`, `popularity`, `pkgname`. Only `pkgname` is sorted ascendingly. The metric for `hottest` is weighted by both `numvotes` and `popularity`.
 
+##### DisplayFirstSubmitted (default: no)
+Display the date a package was first submitted on search results when using commands like `pikaur -Ss <query>` or `pikaur <query>`.
+
 ##### DisplayLastUpdated (default: no)
 Display the date a package is last updated on search results when using commands like `pikaur -Ss <query>` or `pikaur <query>`.
 

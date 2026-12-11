@@ -114,6 +114,9 @@ When installing new packages, show their repository name, even if they are comin
 ##### UpgradeSorting (default: versiondiff)
 When upgrading packages, sort them by `versiondiff`, `pkgname` or `repo`.
 
+##### UpgradeSortingExplicitFirst (default: no)
+When upgrading packages, list explicitly installed packages before the ones installed as dependencies. Each group is still sorted according to `UpgradeSorting`.
+
 ##### ShowDownloadSize (default: no)
 When installing repository packages, show their download size.
 

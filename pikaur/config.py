@@ -341,6 +341,10 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                         "data_type": STR,
                         "default": UpgradeSortingValues.VERSIONDIFF,
                     },
+                    "UpgradeSortingExplicitFirst": {
+                        "data_type": BOOL,
+                        "default": "no",
+                    },
                     "ShowDownloadSize": {
                         "data_type": BOOL,
                         "default": "no",

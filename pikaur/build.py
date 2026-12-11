@@ -85,7 +85,7 @@ ARCH_ANY: "Final" = "any"
 IGNORE_PATHS_WHEN_COPYING: "Final[tuple[str]]" = (".git", )
 
 
-class PkgbuildChanged(Exception):  # ruff: ignore[error-suffix-on-exception-name]
+class PkgbuildChanged(Exception):  # ruff: ignore[exception-class-without-error-suffix]
     pass
 
 
@@ -686,7 +686,7 @@ class PackageBuild(ComparableType):
                     ]
                     for dep_line in dep_lines
                 ]
-                deps_destination += new_deps_to_install  # ruff: ignore[redefined-loop-name]
+                deps_destination += new_deps_to_install  # ruff: ignore[redefined-for-or-with-target]
         self.new_make_deps_to_install = list(set(
             new_make_deps_to_install + new_check_deps_to_install,
         ))

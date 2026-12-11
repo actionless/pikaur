@@ -35,7 +35,7 @@ class InteractiveSpawn(subprocess.Popen[bytes]):
 
     def communicate(
             self,
-            input: bytes | None = None,  # pylint: disable=redefined-builtin  # ruff: ignore[builtin-argument-shadowing]
+            input: bytes | None = None,  # pylint: disable=redefined-builtin  # ruff: ignore[builtin-parameter-shadowing]
             timeout: float | None = None,
     ) -> tuple[bytes, bytes]:
         if (

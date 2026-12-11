@@ -150,17 +150,17 @@ ignore = [
   "too-many-public-methods",  # too-many-public-methods
   "too-many-return-statements",  # too-many-return-statements
   "too-many-branches",  # too-many-branches
-  "too-many-arguments",  # too-many-arguments
+  "too-many-parameters",  # too-many-arguments
   "too-many-locals",  # too-many-locals
   "too-many-statements",  # too-many-statements
-  "too-many-positional-arguments",  # too-many-positional-arguments
+  "too-many-positional-parameters",  # too-many-positional-arguments
   "too-many-nested-blocks",  # too-many-nested-blocks
 
-  "logging-too-many-args",  # pikaur is using non-default `logging`
+  "logging-too-many-arguments",  # pikaur is using non-default `logging`
 
   "any-type",  # disable Any
 
-  "blind-except",  # disallow catching Exception
+  "catch-exception-or-base-exception",  # disallow catching Exception
 
   "outdated-version-block", # remove code with py version checks
 
@@ -172,12 +172,12 @@ ignore = [
   #
   "undocumented-magic-method",
   "undocumented-public-init",
-  "incorrect-blank-line-before-class", # conflicts with D211
-  "missing-blank-line-after-summary",
-  "multi-line-summary-first-line", # conflicts with D213
-  "missing-trailing-period",
-  "non-imperative-mood", # idk, it seems broken? pydocstyle.org is down so i can't check how it's supposed to work
-  "missing-terminal-punctuation",
+  "incorrect-blank-line-before-class-docstring", # conflicts with D211
+  "incorrect-blank-line-after-docstring-summary",
+  "multiline-docstring-summary-on-separate-line", # conflicts with D213
+  "docstring-summary-without-period",
+  "non-imperative-docstring-summary", # idk, it seems broken? pydocstyle.org is down so i can't check how it's supposed to work
+  "docstring-summary-without-terminal-punctuation",
 
   #"Q000",  # force double-quotes
 ]
@@ -199,10 +199,10 @@ external = [
   "suspicious-subprocess-import",
 ]
 "pikaur_test/test_*.py" = [
-  "missing-return-type-public-function",
-  "missing-return-type-class-method",
+  "missing-return-annotation-for-public-function",
+  "missing-return-annotation-for-class-method",
   "magic-value-comparison",
-  "no-self-use",
+  "unused-self",
   "import-outside-top-level",
   "print",
 ]
@@ -212,7 +212,7 @@ external = [
   "suspicious-pickle-import",
   "suspicious-subprocess-import",
   "print",
-  "p-print",
+  "pprint",
 ]
 "pikaur_meta_helpers/*.py" = [
   "implicit-namespace-package",
@@ -220,11 +220,11 @@ external = [
   "suspicious-pickle-import",
   "suspicious-subprocess-import",
   "print",
-  "p-print",
+  "pprint",
 ]
 "maintenance_scripts/pikaman.py" = [
-  "unused-method-argument",
-  "no-self-use",
+  "unused-method-parameter",
+  "unused-self",
   "too-many-public-methods",
 ]
 "maintenance_scripts/vulture_whitelist.py" = [
@@ -245,7 +245,7 @@ external = [
   "os-remove",
   "os-path-isdir",
   "os-path-join",
-  "unused-noqa",  # @TODO: remove it when it's fixed upstream: https://github.com/astral-sh/ruff/issues/26282
+  "unused-suppression-comment",  # @TODO: remove it when it's fixed upstream: https://github.com/astral-sh/ruff/issues/26282
 ]
 
 

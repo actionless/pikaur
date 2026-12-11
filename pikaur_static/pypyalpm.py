@@ -402,7 +402,7 @@ class PackageDBCommon(abc.ABC):
         return cls._local_dict_cache
 
 
-class PackageDB_ALPM9(PackageDBCommon):  # pylint: disable=invalid-name  # ruff: ignore[invalid-class-name]
+class PackageDB_ALPM9(PackageDBCommon):  # pylint: disable=invalid-name  # ruff: ignore[non-camel-case-class-name]
 
     # ~2.7 seconds (was ~2.2 seconds with gzip)
 

@@ -106,7 +106,7 @@ class CmdResult:
         return hash(self) == hash(other)
 
 
-class FakeExit(Exception):  # ruff: ignore[error-suffix-on-exception-name]
+class FakeExit(Exception):  # ruff: ignore[exception-class-without-error-suffix]
     pass
 
 
@@ -132,8 +132,8 @@ class InterceptSysOutput:
         self.capture_stdout = capture_stdout
         self.capture_stderr = capture_stderr
 
-        self.out_file = out_file = tempfile.TemporaryFile("w+", encoding="UTF-8")  # ruff: ignore[open-file-with-context-handler]
-        self.err_file = err_file = tempfile.TemporaryFile("w+", encoding="UTF-8")  # ruff: ignore[open-file-with-context-handler]
+        self.out_file = out_file = tempfile.TemporaryFile("w+", encoding="UTF-8")  # ruff: ignore[open-file-without-context-manager]
+        self.err_file = err_file = tempfile.TemporaryFile("w+", encoding="UTF-8")  # ruff: ignore[open-file-without-context-manager]
         self.out_file.isatty = lambda: False  # type: ignore[method-assign]
         self.err_file.isatty = lambda: False  # type: ignore[method-assign]
 
@@ -309,15 +309,15 @@ class PikaurTestCase(TestCase):
         log_stderr(self.separator)
         reset_cached_pikaur_args([])
 
-    def assertInstalled(self, pkg_name: str) -> None:  # ruff: ignore[invalid-function-name]
+    def assertInstalled(self, pkg_name: str) -> None:  # ruff: ignore[non-lowercase-function-name]
         if not pkg_is_installed(pkg_name):
             self.fail(f'Package "{pkg_name}" is not installed.')
 
-    def assertNotInstalled(self, pkg_name: str) -> None:  # ruff: ignore[invalid-function-name]
+    def assertNotInstalled(self, pkg_name: str) -> None:  # ruff: ignore[non-lowercase-function-name]
         if pkg_is_installed(pkg_name):
             self.fail(f'Package "{pkg_name}" is still installed.')
 
-    def assertProvidedBy(self, dep_name: str, provider_name: str) -> None:  # ruff: ignore[invalid-function-name]
+    def assertProvidedBy(self, dep_name: str, provider_name: str) -> None:  # ruff: ignore[non-lowercase-function-name]
         cmd_result: str = pacman(f"-Qiq {dep_name}").stdout
         self.assertTrue(
             cmd_result,

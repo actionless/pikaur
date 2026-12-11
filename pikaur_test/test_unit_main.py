@@ -64,7 +64,7 @@ class MainHelperFuncsTest(PikaurTestCase):
             # fails if testrunner (like nosetests) capturing output:
             # self.assertNotEqual(real_stdout, sys.stdout)
 
-            raise RuntimeError("test")  # ruff: ignore[raw-string-in-exception]
+            raise RuntimeError("test")  # ruff: ignore[string-literal-in-exception]
         self.assertEqual(real_stdout, sys.stdout)
         self.assertEqual(real_stderr, sys.stderr)
 

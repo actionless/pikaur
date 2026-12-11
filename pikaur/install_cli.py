@@ -272,7 +272,7 @@ class InstallPackagesCLI:
                 PackageDB.discard_repo_cache()
                 print_stdout()
 
-    class ExitMainSequence(Exception):  # ruff: ignore[error-suffix-on-exception-name]
+    class ExitMainSequence(Exception):  # ruff: ignore[exception-class-without-error-suffix]
         """Raise when need to finish Install CLI"""
 
     def main_sequence(self) -> None:

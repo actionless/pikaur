@@ -235,11 +235,11 @@ class DBPlaceholder:  # ruff: ignore[class-as-data-structure]
 
 
 def get_pacman_cli_package_db(  # ruff: ignore[complex-structure]
-        PackageDBCommon: "type[PackageDBCommonType]",  # ruff: ignore[invalid-argument-name]
-        PacmanPackageInfo: "type[PacmanPackageInfoType]",  # ruff: ignore[invalid-argument-name]
-        PACMAN_DICT_FIELDS: Sequence[str],  # ruff: ignore[invalid-argument-name]
-        PACMAN_LIST_FIELDS: Sequence[str],  # ruff: ignore[invalid-argument-name]
-        PACMAN_INT_FIELDS: Sequence[str],  # ruff: ignore[invalid-argument-name]
+        PackageDBCommon: "type[PackageDBCommonType]",  # ruff: ignore[non-lowercase-parameter-name]
+        PacmanPackageInfo: "type[PacmanPackageInfoType]",  # ruff: ignore[non-lowercase-parameter-name]
+        PACMAN_DICT_FIELDS: Sequence[str],  # ruff: ignore[non-lowercase-parameter-name]
+        PACMAN_LIST_FIELDS: Sequence[str],  # ruff: ignore[non-lowercase-parameter-name]
+        PACMAN_INT_FIELDS: Sequence[str],  # ruff: ignore[non-lowercase-parameter-name]
 ) -> "type[PackageDBCommonType]":
 
     class CliPackageInfo(PacmanPackageInfo):  # type: ignore[valid-type,misc]
@@ -348,7 +348,7 @@ def get_pacman_cli_package_db(  # ruff: ignore[complex-structure]
         @classmethod
         def _get_dbs(
                 cls,
-                handle: "Handle | None" = None,  # pylint: disable=unused-argument  # ruff: ignore[unused-class-method-argument]
+                handle: "Handle | None" = None,  # pylint: disable=unused-argument  # ruff: ignore[unused-class-method-parameter]
         ) -> MergedDBCache:
             if not cls._repo_cache:
                 print(" >>> Retrieving local pacman database...")
@@ -375,7 +375,7 @@ def get_pacman_cli_package_db(  # ruff: ignore[complex-structure]
         @classmethod
         def get_repo_list(
                 cls,
-                handle: "Handle | None" = None,  # pylint: disable=unused-argument  # ruff: ignore[unused-class-method-argument]
+                handle: "Handle | None" = None,  # pylint: disable=unused-argument  # ruff: ignore[unused-class-method-parameter]
         ) -> list[CliPackageInfo]:
             # print(" >>> GET_REPO_LIST")
             return cls._get_dbs()["repo"]
@@ -383,7 +383,7 @@ def get_pacman_cli_package_db(  # ruff: ignore[complex-structure]
         @classmethod
         def get_local_list(
                 cls,
-                handle: "Handle | None" = None,  # pylint: disable=unused-argument  # ruff: ignore[unused-class-method-argument]
+                handle: "Handle | None" = None,  # pylint: disable=unused-argument  # ruff: ignore[unused-class-method-parameter]
         ) -> list[CliPackageInfo]:
             # print(" >>> GET_LOCAL_LIST")
             return cls._get_dbs()["local"]
@@ -393,7 +393,7 @@ def get_pacman_cli_package_db(  # ruff: ignore[complex-structure]
         @classmethod
         def get_db_names(
                 cls,
-                handle: "Handle | None" = None,  # pylint: disable=unused-argument  # ruff: ignore[unused-class-method-argument]
+                handle: "Handle | None" = None,  # pylint: disable=unused-argument  # ruff: ignore[unused-class-method-parameter]
         ) -> list[str]:
             if not cls._repo_db_names:
                 result = SingleTaskExecutor(
@@ -409,7 +409,7 @@ def get_pacman_cli_package_db(  # ruff: ignore[complex-structure]
         def get_local_pkg_uncached(
                 cls,
                 name: str,
-                handle: "Handle | None" = None,  # pylint: disable=unused-argument  # ruff: ignore[unused-class-method-argument]
+                handle: "Handle | None" = None,  # pylint: disable=unused-argument  # ruff: ignore[unused-class-method-parameter]
         ) -> "PacmanPackageInfoType | None":
             result = SingleTaskExecutor(
                 PacmanTaskWorker(["-Qi", name]),

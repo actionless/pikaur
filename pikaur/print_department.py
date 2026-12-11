@@ -179,10 +179,12 @@ def pretty_format_upgradeable(  # pylint: disable=too-many-statements  # ruff: i
     def _bold_line(line: str) -> str:
         return bold_line(line) if parent_color else line
 
-    type_sort_key = (
+    type_chosen_sort_key = (
         tuple[str, str] | tuple[str, int] |
         tuple[int, str] | str
     )
+    # first item puts packages installed as dependencies after explicit ones
+    type_sort_key = tuple[bool, type_chosen_sort_key]
 
     def pretty_format(  # pylint:disable=R0912
             pkg_update: "InstallInfo",
@@ -197,7 +199,7 @@ def pretty_format_upgradeable(  # pylint: disable=too-many-statements  # ruff: i
         new_color = color_config.VersionDiffNew.get_int()
         column_width = min(int(get_term_width() / 2.5), 37)
 
-        sort_by: type_sort_key = (
+        sort_by: type_chosen_sort_key = (
             -diff_weight,
             pkg_update.name,
         )
@@ -384,7 +386,13 @@ def pretty_format_upgradeable(  # pylint: disable=too-many-statements  # ruff: i
                     if (required_by_installed and items)
                 ))
             ),
-        ), sort_by
+        ), (
+            bool(
+                user_config.sync.UpgradeSortingExplicitFirst.get_bool() and
+                pkg_update.installed_as_dependency,
+            ),
+            sort_by,
+        )
 
     return (
         "\n\n"

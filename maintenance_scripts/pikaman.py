@@ -292,11 +292,14 @@ class NroffRenderer(
 
     @staticmethod
     def escape(text: str) -> str:
+        # print(f"before={text}", end=" ")
         for control_character in (".", '"'):
             if text.startswith(control_character):
                 text = text.replace(control_character, r"\&" + control_character, 1)
             text = text.replace(r"\n" + control_character, r"\n\&" + control_character)
-        return text.replace("-", r"\-").replace("'", r"\'")
+        result = text.replace("-", r"\-")
+        # print(f"after={result}")
+        return result  # ruff: ignore[unnecessary-assign]
 
     @staticmethod
     def is_url(text: str) -> bool:

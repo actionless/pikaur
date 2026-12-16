@@ -34,9 +34,11 @@ DECORATION: "Final" = "🚛"
 
 
 class DeprecatedConfigValue(TypedDict):
-    section: str
-    option: str
+    section: NotRequired[str]
+    option: NotRequired[str]
     transform: NotRequired[Callable[[str, configparser.ConfigParser], str]]
+    remove: NotRequired[bool]
+    version: NotRequired[str]
 
 
 class WarningValue(TypedDict):
@@ -556,6 +558,14 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                             ",HTTP_PROXY,HTTPS_PROXY,FTP_PROXY,ALL_PROXY"
                         ),
                     },
+                    # Long ago deprecated but not auto-removed previously:
+                    "SudoLoopInterval": {
+                        "data_type": INT,
+                        "deprecated": {
+                            "remove": True,
+                            "version": "1.35",
+                        },
+                    },
                 },
                 "network": {
                     "AurUrl": {
@@ -737,53 +747,68 @@ class PikaurConfig:
             section_name: str,
             option_name: str,
     ) -> None:
-        new_section_name: str = option_schema["deprecated"]["section"]
-        new_option_name: str = option_schema["deprecated"]["option"]
+        new_section_name: str = option_schema["deprecated"].get("section", section_name)
+        new_option_name: str = option_schema["deprecated"].get("option", option_name)
         transform: Callable[
             [str, configparser.ConfigParser], str,
         ] | None = option_schema["deprecated"].get("transform")
+        remove = bool(option_schema["deprecated"].get("remove"))
 
-        old_value_was_migrated = False
-        value_to_migrate = None
-        if (section_name in cls._config) and ((
-                new_section_name not in cls._config
-        ) or (
-            cls._config[new_section_name].get(new_option_name) is None
-        )):
-            value_to_migrate = cls._config[section_name].get(option_name)
-            if value_to_migrate is not None:
-                if transform:
-                    new_value = transform(value_to_migrate, cls._config)
-                else:
-                    new_value = value_to_migrate
-                if new_section_name not in cls._config:
-                    cls._config[new_section_name] = {}
-                cls._config[new_section_name][new_option_name] = new_value
-                ConfigSchema()[new_section_name][new_option_name]["migrated"] = True
-                old_value_was_migrated = True
-
-        old_value_was_removed = False
-        if (
-                section_name in cls._config
-        ) and (
-            option_name in cls._config[section_name]
-        ):
-            del cls._config[section_name][option_name]
-            ConfigSchema()[section_name][option_name]["migrated"] = True
-            old_value_was_removed = True
-
-        if old_value_was_migrated or old_value_was_removed:
+        if remove and (option_name in cls._config[section_name]):
             _warn_write(" ".join([
                 translate(
-                    'Migrating [{}]{}="{}" config option to [{}]{}="{}"...',
+                    'Removing [{}]{}="{}" config option...',
                 ).format(
                     section_name, option_name,
-                    value_to_migrate or "",
-                    new_section_name, new_option_name,
                     cls._config[new_section_name][new_option_name],
                 ),
                 "\n",
             ]))
+            del cls._config[section_name][option_name]
+            ConfigSchema()[section_name][option_name]["migrated"] = True
+
+        else:
+            old_value_was_migrated = False
+            value_to_migrate = None
+            if (section_name in cls._config) and ((
+                    new_section_name not in cls._config
+            ) or (
+                cls._config[new_section_name].get(new_option_name) is None
+            )):
+                value_to_migrate = cls._config[section_name].get(option_name)
+                if value_to_migrate is not None:
+                    if transform:
+                        new_value = transform(value_to_migrate, cls._config)
+                    else:
+                        new_value = value_to_migrate
+                    if new_section_name not in cls._config:
+                        cls._config[new_section_name] = {}
+                    cls._config[new_section_name][new_option_name] = new_value
+                    ConfigSchema()[new_section_name][new_option_name]["migrated"] = True
+                    old_value_was_migrated = True
+
+            old_value_was_removed = False
+            if (
+                    section_name in cls._config
+            ) and (
+                option_name in cls._config[section_name]
+            ):
+                del cls._config[section_name][option_name]
+                ConfigSchema()[section_name][option_name]["migrated"] = True
+                old_value_was_removed = True
+
+            if old_value_was_migrated or old_value_was_removed:
+                _warn_write(" ".join([
+                    translate(
+                        'Migrating [{}]{}="{}" config option to [{}]{}="{}"...',
+                    ).format(
+                        section_name, option_name,
+                        value_to_migrate or "",
+                        new_section_name, new_option_name,
+                        cls._config[new_section_name][new_option_name],
+                    ),
+                    "\n",
+                ]))
 
     @classmethod
     def _migrate_deprecated_config_value(

@@ -35,7 +35,11 @@ def main() -> None:
             to_version=version,
         )
     else:
-        worker.downgrade_aur_pkg(pkg_name)
+        worker.downgrade_aur_pkg(
+            pkg_name,
+            remove_before_upgrade=False,
+            to_version=version,
+        )
 
 
 if __name__ == "__main__":

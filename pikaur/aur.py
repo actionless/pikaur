@@ -5,6 +5,7 @@ from typing import ClassVar, Final
 from urllib import parse
 from urllib.parse import quote
 
+from .args import parse_args
 from .exceptions import AURError
 from .logging_extras import create_logger
 from .pikatypes import AurBaseUrl, AURPackageInfo
@@ -200,7 +201,7 @@ def find_aur_packages(
             logger.debug("find_aur_packages: {} uncached", package_name)
 
     if package_names:
-        with ThreadPool() as pool:
+        with ThreadPool(processes=parse_args().aur_api_concurrency) as pool:
             search_chunks = get_max_pkgs_chunks(package_names)
             requests = [
                 pool.apply_async(aur_rpc_info_with_progress, [], {
@@ -274,7 +275,7 @@ def find_aur_provided_deps(  # pylint: disable=too-many-branches
             logger.debug("find_aur_provided_deps: {} cached", package_name)
 
     if package_names:
-        with ThreadPool() as pool:
+        with ThreadPool(processes=parse_args().aur_api_concurrency) as pool:
             requests = [
                 pool.apply_async(aur_rpc_search_provider_with_progress, [], {
                     "package_name": package_name,

@@ -583,6 +583,14 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                         "data_type": STR,
                         "default": "",
                     },
+                    "AurApiConcurrency": {
+                        "data_type": INT,
+                        "default": "0",
+                    },
+                    "AurCloneConcurrency": {
+                        "data_type": INT,
+                        "default": "0",
+                    },
                 },
             }
         return cls.config_schema

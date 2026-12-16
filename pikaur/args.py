@@ -417,24 +417,27 @@ def get_pikaur_int_opts(action: str | None = None) -> ArgSchema:
         for each_action in ALL_ACTIONS:
             result += get_pikaur_int_opts(each_action)
         return list(set(result))
+    config = PikaurConfig()
     result += [
         Arg(
-            None, "user-id", PikaurConfig().misc.UserId.get_int(),
+            None, "user-id", config.misc.UserId.get_int(),
             translate("user ID to run makepkg if pikaur started from root"),
         ),
         Arg(
-            None, "group-id", PikaurConfig().misc.GroupId.get_int(),
+            None, "group-id", config.misc.GroupId.get_int(),
             translate("group ID to run makepkg if pikaur started from root"),
         ),
+        Arg(
+            None, "aur-api-concurrency", config.network.AurApiConcurrency.get_int(),
+            translate("how many simultaneous API queries to do from AUR"),
+            "number",
+        ),
+        Arg(
+            None, "aur-clone-concurrency", config.network.AurCloneConcurrency.get_int(),
+            translate("how many simultaneous git-clones/pulls to do from AUR"),
+            "number",
+        ),
     ]
-    if action in {"sync", "pkgbuild", "interactive_package_select"}:
-        result += [
-            Arg(
-                None, "aur-clone-concurrency", None,
-                translate("how many git-clones/pulls to do from AUR"),
-                "number",
-            ),
-        ]
     if action == "extras":
         result += [
             Arg(
@@ -552,6 +555,7 @@ class PikaurArgs(argparse.Namespace):
     root: str | None
     sysupgrade: int
 
+    aur_api_concurrency: int | None
     aur_clone_concurrency: int | None
     build_gpgdir: str
     interactive_package_select: bool = False

@@ -292,6 +292,12 @@ Note that any downloads by `pacman`, `git` (inside the build) or `makepkg` will 
 If that's needed, setting proxy options in their own config files will take effect
 (such as `env HTTPS_PROXY=`, `~/.gitconfig`, `~/.curlrc`).
 
+##### AurApiConcurrency (default: 0)
+how many simultaneous API queries to do from AUR. 0 means number of CPU cores.
+
+##### AurCloneConcurrency (default: 0)
+how many simultaneous git-clones/pulls to do from AUR. 0 means number of CPU cores.
+
 
 
 ## FAQ

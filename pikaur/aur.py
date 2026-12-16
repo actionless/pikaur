@@ -1,7 +1,7 @@
 """Licensed under GPLv3, see https://www.gnu.org/licenses/"""
 
 from multiprocessing.pool import ThreadPool
-from typing import ClassVar, Final
+from typing import ClassVar, Final, NotRequired, TypedDict
 from urllib import parse
 from urllib.parse import quote
 
@@ -31,6 +31,10 @@ class AurRPCErrors:
     ERROR_KEY: "Final" = "error"
     TOO_MANY_RESULTS: "Final" = "Too many package results."
     QUERY_TOO_SMALL: "Final" = "Query arg too small."
+
+
+class ThreadPoolArgs(TypedDict):
+    processes: NotRequired[int]
 
 
 def construct_aur_rpc_url_from_uri(uri: str) -> str:
@@ -201,7 +205,8 @@ def find_aur_packages(
             logger.debug("find_aur_packages: {} uncached", package_name)
 
     if package_names:
-        with ThreadPool(processes=parse_args().aur_api_concurrency) as pool:
+        num_proc = parse_args().aur_api_concurrency
+        with ThreadPool(**(ThreadPoolArgs(processes=num_proc) if num_proc else {})) as pool:
             search_chunks = get_max_pkgs_chunks(package_names)
             requests = [
                 pool.apply_async(aur_rpc_info_with_progress, [], {
@@ -275,7 +280,8 @@ def find_aur_provided_deps(  # pylint: disable=too-many-branches
             logger.debug("find_aur_provided_deps: {} cached", package_name)
 
     if package_names:
-        with ThreadPool(processes=parse_args().aur_api_concurrency) as pool:
+        num_proc = parse_args().aur_api_concurrency
+        with ThreadPool(**(ThreadPoolArgs(processes=num_proc) if num_proc else {})) as pool:
             requests = [
                 pool.apply_async(aur_rpc_search_provider_with_progress, [], {
                     "package_name": package_name,

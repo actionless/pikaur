@@ -3,7 +3,6 @@ from typing import NamedTuple
 
 import pyalpm
 
-from pikaur.exceptions import SysExit
 from pikaur.i18n import translate
 from pikaur.pacman import PackageDB
 from pikaur.pikaprint import (
@@ -148,7 +147,7 @@ def cli(pkgname: str, max_level: int = 2, *, description: bool = True) -> None:
 
     if pkgname not in local_pkgs_dict:
         print_error(translate("{pkg} is not installed").format(pkg=bold_line(pkgname)))
-        raise SysExit(6)
+        raise SystemExit(6)
 
     already_processed: set[str] = set()
     stack = [StackItem("pkg", pkgname, 0)]

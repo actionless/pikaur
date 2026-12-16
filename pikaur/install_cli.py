@@ -29,7 +29,6 @@ from .exceptions import (
     DependencyVersionMismatchError,
     PackagesNotFoundInAURError,
     SkipBuildError,
-    SysExit,
 )
 from .i18n import translate
 from .install_info_fetcher import InstallInfoFetcher, format_version_mismatch_message
@@ -319,7 +318,7 @@ class InstallPackagesCLI:
                 "as that directory would be cleaned during the build.",
             ))
             if not ask_to_continue(default_yes=False):
-                raise SysExit(1)
+                raise SystemExit(1)
         self.pkgbuilds_packagelists = {
             path.as_posix(): [] for path in pkgbuild_paths
         }
@@ -379,7 +378,7 @@ class InstallPackagesCLI:
         elif answer == translate("s"):
             self.discard_install_info(pkg_name)
         else:  # "A"
-            raise SysExit(125)
+            raise SystemExit(125)
 
     def prompt_dependency_cycle(self, pkg_name: str) -> None:  # pragma: no cover
         question = translate("Try recovering {pkg_name}?").format(pkg_name=bold_line(pkg_name))
@@ -402,7 +401,7 @@ class InstallPackagesCLI:
         elif answer == translate("s"):
             self.discard_install_info(pkg_name)
         else:  # "A"
-            raise SysExit(125)
+            raise SystemExit(125)
 
     def get_all_packages_info(self) -> None:  # pylint:disable=too-many-branches,too-many-statements
         """
@@ -441,18 +440,18 @@ class InstallPackagesCLI:
                 self.get_all_packages_info()
                 return
             print_not_found_packages(exc.packages)
-            raise SysExit(131) from exc
+            raise SystemExit(131) from exc
         except DependencyVersionMismatchError as exc:
             print_error(color_line(translate("Version mismatch:"), ColorsHighlight.yellow))
             print_error(format_version_mismatch_message(exc))
-            raise SysExit(131) from exc
+            raise SystemExit(131) from exc
         except DependencyError as exc:
             print_stderr(str(exc))
-            raise SysExit(131) from exc
+            raise SystemExit(131) from exc
 
         if self.args.repo and self.not_found_repo_pkgs_names:
             print_not_found_packages(self.not_found_repo_pkgs_names, repo=True)
-            raise SysExit(6)
+            raise SystemExit(6)
 
         if self.args.needed:
             # check if there are really any new packages need to be installed
@@ -516,7 +515,7 @@ class InstallPackagesCLI:
                     color_line(DECORATION, ColorsHighlight.green),
                     translate("Nothing to do."),
                 )))
-            raise SysExit(0)
+            raise SystemExit(0)
 
     def manual_package_selection(self) -> None:  # pragma: no cover
 
@@ -653,7 +652,7 @@ class InstallPackagesCLI:
                         self.news.mark_as_read()
                     answer = _confirm_sysupgrade(print_pkgs=False)
                     continue
-                raise SysExit(125)
+                raise SystemExit(125)
             break
 
     def discard_install_info(self, canceled_pkg_name: str, *, ignore: bool = True) -> None:
@@ -832,7 +831,7 @@ class InstallPackagesCLI:
                             if skip_pkg_name == info.name:
                                 package_infos.remove(info)
                 elif answer == translate("a"):  # pragma: no cover
-                    raise SysExit(125) from err
+                    raise SystemExit(125) from err
             else:
                 for pkg_build in pkgbuild_by_name.values():
                     if pkg_build.package_base in stash_pop_list:
@@ -910,7 +909,7 @@ class InstallPackagesCLI:
                         translate("New packages '{new}' and '{other}' are in conflict.").format(
                             new=new_pkg_name, other=pkg_conflict),
                         ColorsHighlight.red))
-                    raise SysExit(131)
+                    raise SystemExit(131)
         for new_pkg_name, new_pkg_conflicts in self.found_conflicts.items():
             for pkg_conflict in new_pkg_conflicts:
                 question = translate(
@@ -923,7 +922,7 @@ class InstallPackagesCLI:
                     default_yes=False,
                 )
                 if not answer:
-                    raise SysExit(131)
+                    raise SystemExit(131)
                 self.resolved_conflicts.append([new_pkg_name, pkg_conflict])
 
     def ask_to_edit_file(
@@ -1205,7 +1204,7 @@ class InstallPackagesCLI:
                     ),
                 )
                 # if not ask_to_continue():
-                #     raise SysExit(125)
+                #     raise SystemExit(125)
                 for pkg_name_aff_by_error in pkg_build.package_names:
                     failed_to_build_package_names.append(pkg_name_aff_by_error)
                     if pkg_name_aff_by_error in packages_to_be_built:
@@ -1295,7 +1294,7 @@ class InstallPackagesCLI:
                 conflicts=self.resolved_conflicts,
         ) and not ask_to_continue(default_yes=False):  # pragma: no cover
             self._revert_transaction(PackageSource.REPO)
-            raise SysExit(125)
+            raise SystemExit(125)
         PackageDB.discard_local_cache()
         self._save_transaction(
             PackageSource.REPO, installed=self.install_package_names,
@@ -1315,7 +1314,7 @@ class InstallPackagesCLI:
         except DependencyError as exc:
             if not ask_to_continue(default_yes=False):
                 self._revert_transaction(PackageSource.AUR)
-                raise SysExit(125) from exc
+                raise SystemExit(125) from exc
         else:
             self._save_transaction(
                 PackageSource.AUR, installed=list(new_aur_deps_to_install.keys()),
@@ -1344,7 +1343,7 @@ class InstallPackagesCLI:
                     conflicts=self.resolved_conflicts,
             ) and not ask_to_continue(default_yes=False):  # pragma: no cover
                 self._revert_transaction(PackageSource.AUR)
-                raise SysExit(125)
+                raise SystemExit(125)
             PackageDB.discard_local_cache()
             self._save_transaction(
                 PackageSource.AUR, installed=list(aur_packages_to_install.keys()),
@@ -1382,4 +1381,4 @@ class InstallPackagesCLI:
                 color_line(translate("Failed to build following packages:"), ColorsHighlight.red),
                 *self.failed_to_build_package_names,
             ]))
-            raise SysExit(1)
+            raise SystemExit(1)

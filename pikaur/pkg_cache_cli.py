@@ -1,6 +1,5 @@
 from .args import parse_args, reconstruct_args
 from .config import DECORATION, BuildCachePath, PackageCachePath
-from .exceptions import SysExit
 from .i18n import translate
 from .logging_extras import create_logger
 from .os_utils import remove_dir
@@ -64,7 +63,7 @@ def clean_repo_cache() -> None:
             args.pacman_path,
             *reconstruct_args(args, ignore_args=["noconfirm"]),
         ])).returncode
-    raise SysExit(returncode)
+    raise SystemExit(returncode)
 
 
 def cli_clean_packages_cache() -> None:

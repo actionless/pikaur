@@ -10,7 +10,6 @@ from urllib.error import URLError
 
 from .args import parse_args
 from .config import PikaurConfig, RunningAsRoot
-from .exceptions import SysExit
 from .i18n import translate
 from .pikaprint import ColorsHighlight, color_line, print_error, print_stderr
 from .privilege import get_args_to_elevate_pikaur, isolate_root_cmd
@@ -106,7 +105,7 @@ def read_bytes_from_url(
             return read_bytes_from_url(url, optional=optional)
         if optional:
             return b""
-        raise SysExit(102) from exc
+        raise SystemExit(102) from exc
 
 
 def get_unicode_from_url(url: str, *, optional: bool = False) -> str:
@@ -140,7 +139,7 @@ def get_gzip_from_url(url: str, *, autoretry: bool = True) -> str:
                 )
                 sleep(NOCONFIRM_RETRY_INTERVAL)
             return get_gzip_from_url(url)
-        raise SysExit(102) from exc
+        raise SystemExit(102) from exc
     return decompressed_bytes_response.decode(DEFAULT_WEB_ENCODING)
 
 

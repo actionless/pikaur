@@ -3,7 +3,6 @@ import inspect
 import pkgutil
 import sys
 
-from pikaur.exceptions import SysExit
 from pikaur.pikaprint import print_error, print_stdout
 from pikaur.prompt import NotANumberInputError, get_multiple_numbers_input
 
@@ -30,7 +29,7 @@ def main() -> None:
     except NotANumberInputError:
         print_error("Only numbers allowed")
         sys.exit(1)
-    except (SysExit, KeyboardInterrupt):
+    except (SystemExit, KeyboardInterrupt):
         sys.exit(0)
     if len(answers) > 1:
         print_error("Only one answer allowed")

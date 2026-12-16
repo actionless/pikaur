@@ -80,11 +80,3 @@ class AURError(Exception):
         self.url = url
         self.error = error
         super().__init__(f"URL: {self.url}\nError: {self.error}")
-
-
-class SysExit(Exception):  # ruff: ignore[exception-class-without-error-suffix]
-    code: int
-
-    def __init__(self, code: int) -> None:
-        self.code = code
-        super().__init__(f"Exit code: {code}")

@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING
 
 from .args import LiteralArgs, parse_args
 from .config import PikaurConfig, PromptLockPath
-from .exceptions import SysExit
 from .filelock import FileLock
 from .i18n import translate
 from .logging_extras import create_logger
@@ -84,7 +83,7 @@ def read_answer_from_tty(question: str, answers: "Sequence[str] | None" = None) 
         return " "
     else:
         if ord(answer) in {ReadlineKeycodes.CTRL_C, ReadlineKeycodes.CTRL_D}:
-            raise SysExit(1)
+            raise SystemExit(1)
         if ord(answer) == ReadlineKeycodes.ENTER:
             answer = default
             return default
@@ -136,7 +135,7 @@ def get_input(
                 answer = input(split_last_line(prompt)).lower()
             except EOFError as exc:
                 logger_no_lock.debug(exc)
-                raise SysExit(125) from exc
+                raise SystemExit(125) from exc
 
     if not answer:
         for choice in answers:
@@ -263,7 +262,7 @@ def retry_interactive_command_or_exit(
             pikspect=pikspect,
             conflicts=conflicts,
     ) and not ask_to_continue(default_yes=False):
-        raise SysExit(125)
+        raise SystemExit(125)
 
 
 def get_editor() -> list[str] | None:
@@ -291,7 +290,7 @@ def get_editor_or_exit() -> list[str] | None:
         if not ask_to_continue(
                 translate("Do you want to proceed without editing?"),
         ):  # pragma: no cover
-            raise SysExit(125)
+            raise SystemExit(125)
     if not isinstance(editor, list):  # mypy 🙄
         raise TypeError
     return isolate_root_cmd(editor) if parse_args().user_id else editor

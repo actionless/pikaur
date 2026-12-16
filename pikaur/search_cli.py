@@ -12,7 +12,7 @@ from .aur import (
     get_all_aur_names,
     get_all_aur_packages,
 )
-from .exceptions import AURError, SysExit
+from .exceptions import AURError
 from .i18n import translate
 from .logging_extras import create_logger
 from .pacman import PackageDB, get_pkg_id, refresh_pkg_db_if_needed
@@ -221,7 +221,7 @@ def search_packages(
             except AURError as exc:
                 message = translate("AUR returned error:")
                 print_stderr(f"{message} {exc}")
-                raise SysExit(121) from exc
+                raise SystemExit(121) from exc
         pool.join()
 
     if not args.quiet:

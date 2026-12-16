@@ -24,7 +24,6 @@ from .exceptions import (
     DependencyError,
     DependencyNotBuiltYetError,
     SkipBuildError,
-    SysExit,
 )
 from .filelock import FileLock
 from .i18n import translate, translate_many
@@ -416,7 +415,7 @@ class PackageBuild(ComparableType):
             if answer == translate("i"):
                 return
             if answer == translate("a"):
-                raise SysExit(125)
+                raise SystemExit(125)
             # "s"kip
             raise SkipBuildError(message=error_text, build=self)
         SrcInfo(self.build_dir).regenerate()
@@ -974,7 +973,7 @@ class PackageBuild(ComparableType):
                     raise PkgbuildChanged
                 continue
             if answer == translate("a"):
-                raise SysExit(125)
+                raise SystemExit(125)
             # "s"kip
             break
 

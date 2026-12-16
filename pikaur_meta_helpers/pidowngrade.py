@@ -5,7 +5,6 @@ Or so.
 
 import sys
 
-from pikaur.exceptions import SysExit
 from pikaur.pacman import PackageDB
 from pikaur_test.helpers import PikaurDbTestCase
 
@@ -47,10 +46,7 @@ def main() -> None:
     pkg_name = sys.argv[1]
     version = sys.argv[2]
 
-    try:
-        downgrade(pkg_name=pkg_name, version=version)
-    except SysExit as exc:
-        raise SystemExit from exc
+    downgrade(pkg_name=pkg_name, version=version)
 
 
 if __name__ == "__main__":

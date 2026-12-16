@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-from .exceptions import SysExit
 from .i18n import translate
 from .makepkg_config import MakePkgCommand, MakepkgConfig
 from .os_utils import chown_to_current, open_file
@@ -140,7 +139,7 @@ class SrcInfo:
                 translate("failed to generate .SRCINFO from {}:").format(self.pkgbuild_path),
             )
             print_stderr(result.stderr_text)
-            raise SysExit(5)
+            raise SystemExit(5)
         with open_file(self.path, "w") as srcinfo_file:
             srcinfo_file.write(result.stdout_text)
         chown_to_current(self.path)

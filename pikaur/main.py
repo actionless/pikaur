@@ -27,7 +27,6 @@ from .config import (
     RunningAsRoot,
     _OldAurReposCachePath,
 )
-from .exceptions import SysExit
 from .getpkgbuild_cli import cli_getpkgbuild
 from .help_cli import cli_print_help
 from .i18n import translate
@@ -135,8 +134,7 @@ class OutputEncodingWrapper(AbstractContextManager[None]):
             exc_tb: TracebackType | None,
     ) -> None:
         try:
-            # @TODO: replace all SysExit-s to SystemExit-s eventually :3
-            if exc_instance and exc_class and (exc_class not in {SysExit, SystemExit}):
+            if exc_instance and exc_class and (exc_class is not SystemExit):
                 # handling exception in context manager's __exit__ is not recommended
                 # but otherwise stderr would be closed before exception is printed...
                 if exc_tb:
@@ -188,7 +186,7 @@ def cli_print_version() -> None:
 def cli_dynamic_select() -> None:  # pragma: no cover
     packages = search_packages(enumerated=True)
     if not packages:
-        raise SysExit(1)
+        raise SystemExit(1)
 
     while True:
         try:  # ruff: ignore[too-many-statements-in-try-clause]
@@ -213,7 +211,7 @@ def cli_dynamic_select() -> None:  # pragma: no cover
             break
         except NotANumberInputError as exc:
             if exc.character.lower() == translate("n"):
-                raise SysExit(128) from exc
+                raise SystemExit(128) from exc
             print_error(translate("invalid number: {}").format(exc.character))
 
     new_args = [*sys.argv]
@@ -413,7 +411,7 @@ def create_handle_stop(reason: str = "SIGINT") -> "Callable[[int, FrameType | No
         if parse_args().pikaur_debug:
             raise KeyboardInterrupt
         print_stderr(f"\n\nCanceled by user ({reason})", lock=False)
-        raise SysExit(125)
+        raise SystemExit(125)
     return handle_stop
 
 
@@ -504,7 +502,7 @@ def main(*, embed: bool = False) -> None:
         except BrokenPipeError:
             # @TODO: should it be 32?
             sys.exit(0)
-        except SysExit as exc:
+        except SystemExit as exc:
             sys.exit(exc.code)
         sys.exit(0)
 

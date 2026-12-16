@@ -9,7 +9,7 @@ from .alpm import OFFICIAL_REPOS, PacmanConfig
 from .args import parse_args, reconstruct_args
 from .aur import find_aur_packages, find_aur_provided_deps, strip_aur_repo_name
 from .aur_deps import find_aur_deps, find_repo_deps_of_aur_pkgs
-from .exceptions import DependencyError, DependencyVersionMismatchError, SysExit
+from .exceptions import DependencyError, DependencyVersionMismatchError
 from .i18n import translate
 from .logging_extras import create_logger
 from .pacman import (
@@ -379,7 +379,7 @@ Gonna fetch install info for:
                     print_error(f"'{pkg_name}' is NOT installable.")
                     print_stderr(str(exc))
                     if not ask_to_continue():
-                        raise SysExit(125) from exc
+                        raise SystemExit(125) from exc
 
         logger.debug("Check partially passed - gonna get install infos:")
         pkg_install_infos: list[RepoInstallInfo] = []
@@ -526,7 +526,7 @@ Gonna fetch install info for:
         if not_found_aur_pkgs:
             logger.debug("error code: 3fh7n834fh7n")
             print_not_found_packages(sorted(not_found_aur_pkgs))
-            raise SysExit(6)
+            raise SystemExit(6)
         aur_updates_install_info_by_name: dict[str, AURInstallInfo] = {}
         if self.args.sysupgrade:
             self._all_aur_updates_raw, not_found_aur_pkgs, self._stable_versions_updates = \

@@ -34,11 +34,11 @@ DECORATION: "Final" = "🚛"
 
 
 class DeprecatedConfigValue(TypedDict):
-    section: NotRequired[str]
-    option: NotRequired[str]
+    section: NotRequired[str]  # optionally move option to the new section
+    option: NotRequired[str]  # optionally rename the option
     transform: NotRequired[Callable[[str, configparser.ConfigParser], str]]
-    remove: NotRequired[bool]
-    version: NotRequired[str]
+    remove: NotRequired[bool]  # remove the value instead of migrating
+    version: NotRequired[str]  # in which it was deprecated
 
 
 class WarningValue(TypedDict):
@@ -378,6 +378,7 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                         "deprecated": {
                             "section": "review",
                             "option": "NoEdit",
+                            "version": "1.7",
                         },
                     },
                     "DontEditByDefault": {
@@ -385,6 +386,7 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                         "deprecated": {
                             "section": "review",
                             "option": "DontEditByDefault",
+                            "version": "1.7",
                         },
                     },
                     "NoDiff": {
@@ -392,6 +394,7 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                         "deprecated": {
                             "section": "review",
                             "option": "NoDiff",
+                            "version": "1.7",
                         },
                     },
                     "GitDiffArgs": {
@@ -399,11 +402,27 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                         "deprecated": {
                             "section": "review",
                             "option": "GitDiffArgs",
+                            "version": "1.7",
                         },
                     },
                     "IgnoreArch": {
                         "data_type": BOOL,
                         "default": "no",
+                    },
+                    # Long-time deprecated, to be removed:
+                    "AlwaysUseDynamicUsers": {
+                        "data_type": STR,
+                        "deprecated": {
+                            "remove": True,
+                            "version": "1.16",
+                        },
+                    },
+                    "DynamicUsers": {
+                        "data_type": STR,
+                        "deprecated": {
+                            "remove": True,
+                            "version": "1.34",
+                        },
                     },
                 },
                 "review": {
@@ -430,6 +449,7 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                                 "git -C {{repo_path}} diff " + old_value.replace(",", " ")
                                 + " {{last_install_hash}} {{current_hash}} -- ."
                             ),
+                            "version": "1.35",
                         },
                     },
                     "GitDiffCmd": {
@@ -472,6 +492,7 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                         "deprecated": {
                             "section": "review",
                             "option": "DiffPager",
+                            "version": "1.7",
                         },
                     },
                     "PrintCommands": {
@@ -514,6 +535,7 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                             "section": "network",
                             "option": "AurUrl",
                             "transform": lambda old_value, _config: f"https://{old_value}",
+                            "version": "1.7",
                         },
                     },
                     "NewsUrl": {
@@ -521,6 +543,7 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                         "deprecated": {
                             "section": "network",
                             "option": "NewsUrl",
+                            "version": "1.7",
                         },
                     },
                     "CachePath": {

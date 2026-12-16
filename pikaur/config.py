@@ -764,7 +764,8 @@ class PikaurConfig:
         return PikaurConfigSection(self.get_config()[attr])
 
     @classmethod
-    def find_unknown_values(cls) -> None:
+    def find_unknown_values(cls) -> list[str]:
+        results = []
         schema = {
             section_name: {
                 option_name.lower(): True
@@ -776,7 +777,8 @@ class PikaurConfig:
         for section_name, section in cls._config.items():
             for option_name, value in section.items():
                 if not schema.get(section_name, {}).get(option_name):
-                    print(f"[{section_name}]{option_name}={value}")
+                    results.append(f"[{section_name}]{option_name}={value}")
+        return results
 
     @classmethod
     def _migrate_deprecated_config_key(

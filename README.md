@@ -383,6 +383,10 @@ To install development deps, run:
 pikaur -Pi ./PKGBUILD_dev_deps
 ```
 
+#### Pull Requests
+
+If the patch concerns changing UI-related aspects, the description must include screenshots before and after.
+
 #### Running CI locally
 
 ##### Linters (code quality check)

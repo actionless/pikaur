@@ -752,6 +752,11 @@ def debug_args(args: list[str], parsed_args: PikaurArgs) -> NoReturn:  # pragma:
     print_stderr()
     print_stderr("Reconstructed pacman args without -S:")
     pprint_stderr(reconstruct_args(parsed_args, ignore_args=["sync"]))
+    print_stderr()
+    print_stderr("Unknown config values:")
+    PikaurConfig().find_unknown_values()
+    print_stderr()
+    print_stderr("</END>")
     sys.exit(0)
 
 

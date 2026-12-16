@@ -45,6 +45,7 @@ whitelist.aur.AURPackageInfo.git_url
 whitelist.aur.AURPackageInfo.web_url
 whitelist.aur.AURPackageInfo.submitter
 whitelist.aur.AURPackageInfo.comaintainers
+whitelist.aur.ThreadPoolArgs.processes
 
 whitelist.build.PackageBuild._get_deps.deps_destination
 

@@ -1162,7 +1162,7 @@ msgstr "Выберите пакет, предоставляющий {dependency}
 
 #: pikaur/provider.py:66
 msgid "[v]iew package details"
-msgstr "[v] посмотреть описание пакета"
+msgstr "[v] посмотреть описания пакетов"
 
 #: pikaur/provider.py:75
 #, python-brace-format

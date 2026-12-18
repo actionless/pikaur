@@ -144,9 +144,10 @@ msgid "alternative database directory location"
 msgstr "ubicación alternativa del directorio de la base de datos"
 
 #: pikaur/args.py:339
-#, fuzzy
 msgid "preserve environment variables (comma-separated) or '*' to preserve all"
-msgstr "conservar las variables de entorno (separadas por comas)"
+msgstr ""
+"conservar las variables de entorno (separadas por comas) o '*' para "
+"conservarlas todas"
 
 #: pikaur/args.py:345
 msgid "override path to pacman executable"
@@ -427,7 +428,7 @@ msgstr "UserId y GroupId se deben definir ambos o ninguno"
 #: pikaur/config.py:639
 #, python-brace-format
 msgid "'{key}' is '{actual}' instead of '{expected}', value='{value}'"
-msgstr ""
+msgstr "'{key}' es '{actual}' en lugar de '{expected}', valor='{value}'"
 
 #: pikaur/config.py:762
 #, python-brace-format
@@ -830,13 +831,13 @@ msgid "Failed to build following packages:"
 msgstr "No se pueden compilar los siguientes paquetes:"
 
 #: pikaur/install_info_fetcher.py:55
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "{what} depends on: '{dep}'\n"
 " found in '{location}': '{pkg_name}=={version}'"
 msgstr ""
 "{what} depende de: '{dep}'\n"
-" encontrado en '{location}': '{version}'"
+" encontrado en '{location}': '{pkg_name}=={version}'"
 
 #: pikaur/install_info_fetcher.py:592
 #, python-brace-format
@@ -848,9 +849,8 @@ msgid "Resolving AUR dependencies..."
 msgstr "Resolviendo dependencias AUR..."
 
 #: pikaur/install_info_fetcher.py:637
-#, fuzzy
 msgid "Retrying dependency resolution..."
-msgstr "Resolviendo dependencias AUR..."
+msgstr "Reintentando la resolución de dependencias..."
 
 #: pikaur/logging_extras.py:50
 msgid "debug:"
@@ -882,7 +882,7 @@ msgstr "número inválido: {}"
 
 #: pikaur/main.py:257
 msgid "User ID should be set if running Pikaur as root."
-msgstr ""
+msgstr "Se debe establecer el ID de usuario si se ejecuta Pikaur como root."
 
 #: pikaur/main.py:279
 msgid "no package(s) specified"

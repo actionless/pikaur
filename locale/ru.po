@@ -1,5 +1,4 @@
 #: pikaur/alpm.py:50
-#, fuzzy
 msgid "Cannot initialize ALPM"
 msgstr "Не удалось инициализировать ALPM"
 
@@ -11,7 +10,7 @@ msgstr "не допускается с аргументом %s"
 #: pikaur/argparse_extras.py:119
 #, python-format
 msgid "ambiguous option: %(option)s could match %(matches)s"
-msgstr ""
+msgstr "неоднозначная опция: %(option)s может соответствовать %(matches)s"
 
 #: pikaur/argparse_extras.py:168 pikaur/argparse_extras.py:213
 #, python-format
@@ -22,13 +21,13 @@ msgstr "явно указаный аргумент %r игнорируется"
 #: pikaur/argparse_extras.py:243
 #, python-format
 msgid "option '%(option)s' is deprecated"
-msgstr ""
+msgstr "опция '%(option)s' устарела"
 
 #. type: ignore[attr-defined]
 #: pikaur/argparse_extras.py:289
 #, python-format
 msgid "argument '%(argument_name)s' is deprecated"
-msgstr ""
+msgstr "аргумент '%(argument_name)s' устарел"
 
 #: pikaur/argparse_extras.py:385
 #, python-format
@@ -46,7 +45,7 @@ msgstr "ошибка:"
 
 #: pikaur/args.py:174
 msgid "use pacman-cli-based fallback alpm database reader"
-msgstr ""
+msgstr "использовать запасной способ чтения базы данных alpm через pacman-cli"
 
 #: pikaur/args.py:185
 msgid "query packages from AUR only"
@@ -57,9 +56,8 @@ msgid "don't remove build dir after the build"
 msgstr "не удалять каталог сборки после завершения"
 
 #: pikaur/args.py:196
-#, fuzzy
 msgid "don't remove build dependencies between and after the builds"
-msgstr "не удалять каталог сборки после завершения"
+msgstr "не удалять зависимости сборки между сборками и после них"
 
 #: pikaur/args.py:199 pikaur/args.py:245
 msgid "query packages from repository only"
@@ -112,11 +110,11 @@ msgstr "установить собранный пакет"
 
 #: pikaur/args.py:267
 msgid "visualize package dependency tree"
-msgstr ""
+msgstr "показать дерево зависимостей пакета"
 
 #: pikaur/args.py:271
 msgid "less verbose output"
-msgstr ""
+msgstr "менее подробный вывод"
 
 #: pikaur/args.py:278
 msgid "print spawned by pikaur subshell commands"
@@ -128,34 +126,31 @@ msgstr "показывать отладочные сообщения, относ
 
 #: pikaur/args.py:315
 msgid "alternative home directory location"
-msgstr ""
+msgstr "альтернативное расположение домашнего каталога"
 
 #: pikaur/args.py:321
 msgid "alternative package cache directory location"
-msgstr ""
+msgstr "альтернативное расположение каталога кэша пакетов"
 
 #: pikaur/args.py:327
 msgid "alternative configuration file directory location"
-msgstr ""
+msgstr "альтернативное расположение каталога файлов конфигурации"
 
 #: pikaur/args.py:333
 msgid "alternative database directory location"
-msgstr ""
+msgstr "альтернативное расположение каталога базы данных"
 
 #: pikaur/args.py:339
-#, fuzzy
 msgid "preserve environment variables (comma-separated) or '*' to preserve all"
-msgstr "сохранять переменные окружения (разделенные запятыми)"
+msgstr "сохранять переменные окружения (разделенные запятыми) или '*', чтобы сохранить все"
 
 #: pikaur/args.py:345
-#, fuzzy
 msgid "override path to pacman executable"
-msgstr "переопределить путь к исполняемому файлу makepkg"
+msgstr "переопределить путь к исполняемому файлу pacman"
 
 #: pikaur/args.py:354
-#, fuzzy
 msgid "override path to pacman-conf executable"
-msgstr "переопределить путь к исполняемому файлу makepkg"
+msgstr "переопределить путь к исполняемому файлу pacman-conf"
 
 #: pikaur/args.py:367
 msgid "cli args to pass to makepkg"
@@ -188,10 +183,8 @@ msgstr ""
 "Идентификатор пользователя для запуска makepkg, если pikaur запущен от root"
 
 #: pikaur/args.py:426
-#, fuzzy
 msgid "group ID to run makepkg if pikaur started from root"
-msgstr ""
-"Идентификатор пользователя для запуска makepkg, если pikaur запущен от root"
+msgstr "Идентификатор группы для запуска makepkg, если pikaur запущен от root"
 
 #: pikaur/args.py:433
 msgid "how many git-clones/pulls to do from AUR"
@@ -199,7 +192,7 @@ msgstr "сколько git-clones/pulls делать из AUR"
 
 #: pikaur/args.py:442
 msgid "dependency tree level"
-msgstr ""
+msgstr "уровень дерева зависимостей"
 
 #: pikaur/args.py:488
 msgid "always sysupgrade '-git', '-svn' and other dev packages"
@@ -211,16 +204,16 @@ msgid "WARNING, unknown args: {}"
 msgstr "ВНИМАНИЕ! Неизвестные аргументы: {}"
 
 #: pikaur/args.py:829
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "options {} can't be used together."
-msgstr ":: ошибка: опции {} не могут быть использованы вместе."
+msgstr "опции {} нельзя использовать вместе."
 
 #: pikaur/args.py:837
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "option {} can't be used without {}."
 msgid_plural "options {} can't be used without {}."
-msgstr[0] ":: ошибка: опцию {} нельзя использовать без {}."
-msgstr[1] ":: ошибка: опции {} нельзя использовать без {}."
+msgstr[0] "опцию {} нельзя использовать без {}."
+msgstr[1] "опции {} нельзя использовать без {}."
 
 #: pikaur/aur_deps.py:370
 #, python-brace-format
@@ -262,7 +255,7 @@ msgstr "не удалось загрузить исходный код:"
 #: pikaur/install_cli.py:385 pikaur/install_cli.py:390
 #: pikaur/install_cli.py:801 pikaur/install_cli.py:816
 msgid "s"
-msgstr ""
+msgstr "s"
 
 #: pikaur/build.py:369 pikaur/build.py:391 pikaur/build.py:418
 #: pikaur/build.py:909 pikaur/build.py:939 pikaur/build.py:976
@@ -270,16 +263,15 @@ msgstr ""
 #: pikaur/install_cli.py:781 pikaur/install_cli.py:801
 #: pikaur/install_cli.py:822
 msgid "a"
-msgstr ""
+msgstr "a"
 
 #: pikaur/build.py:373 pikaur/build.py:913 pikaur/install_cli.py:786
 msgid "Try recovering?"
 msgstr "Попробовать восстановить?"
 
 #: pikaur/build.py:375
-#, fuzzy
 msgid "[R] retry clone"
-msgstr "[R] повторить сборку"
+msgstr "[R] повторить клонирование"
 
 #: pikaur/build.py:376 pikaur/build.py:921
 msgid "[d] delete build dir and try again"
@@ -291,9 +283,8 @@ msgid "[e] edit PKGBUILD"
 msgstr "[e] редактировать PKGBUILD"
 
 #: pikaur/build.py:378
-#, fuzzy
 msgid "[i] ignore the error"
-msgstr "[i] игнорировать архитектуру"
+msgstr "[i] игнорировать ошибку"
 
 #: pikaur/build.py:380 pikaur/build.py:924
 msgid "[s] skip building this package"
@@ -308,23 +299,23 @@ msgstr "[a] отменить сборку всех пакетов"
 #: pikaur/install_cli.py:627 pikaur/install_cli.py:800
 #: pikaur/install_cli.py:814
 msgid "r"
-msgstr ""
+msgstr "r"
 
 #: pikaur/build.py:387 pikaur/build.py:398 pikaur/build.py:936
 #: pikaur/build.py:960 pikaur/install_cli.py:799 pikaur/install_cli.py:805
 msgid "d"
-msgstr ""
+msgstr "d"
 
 #: pikaur/build.py:388 pikaur/build.py:402 pikaur/build.py:937
 #: pikaur/build.py:963 pikaur/install_cli.py:359 pikaur/install_cli.py:361
 #: pikaur/install_cli.py:385 pikaur/install_cli.py:387
 msgid "e"
-msgstr ""
+msgstr "e"
 
 #: pikaur/build.py:389 pikaur/build.py:416 pikaur/build.py:935
 #: pikaur/build.py:957
 msgid "i"
-msgstr ""
+msgstr "i"
 
 #: pikaur/build.py:524
 #, python-brace-format
@@ -394,9 +385,8 @@ msgid "[f] skip 'check()' function of PKGBUILD"
 msgstr "[f] пропустить функцию 'check()' в PKGBUILD"
 
 #: pikaur/build.py:919
-#, fuzzy
 msgid "[n] skip 'prepare()' function of PKGBUILD"
-msgstr "[f] пропустить функцию 'check()' в PKGBUILD"
+msgstr "[n] пропустить функцию 'prepare()' в PKGBUILD"
 
 #: pikaur/build.py:920
 msgid "[i] ignore architecture"
@@ -404,23 +394,23 @@ msgstr "[i] игнорировать архитектуру"
 
 #: pikaur/build.py:931 pikaur/build.py:945 pikaur/install_cli.py:811
 msgid "p"
-msgstr ""
+msgstr "p"
 
 #: pikaur/build.py:932 pikaur/build.py:948 pikaur/install_cli.py:596
 #: pikaur/install_cli.py:639 pikaur/install_cli.py:800
 #: pikaur/install_cli.py:809
 msgid "c"
-msgstr ""
+msgstr "c"
 
 #: pikaur/build.py:933 pikaur/build.py:951 pikaur/install_cli.py:359
 #: pikaur/install_cli.py:364
 msgid "f"
-msgstr ""
+msgstr "f"
 
 #: pikaur/build.py:934 pikaur/build.py:954 pikaur/install_cli.py:587
 #: pikaur/main.py:215 pikaur/prompt.py:50
 msgid "n"
-msgstr ""
+msgstr "n"
 
 #: pikaur/config.py:68 pikaur/pikaprint.py:222
 msgid "warning:"
@@ -428,27 +418,27 @@ msgstr "предупреждение:"
 
 #: pikaur/config.py:619
 msgid "Either both UserId and GroupId or neither of them should be set"
-msgstr ""
+msgstr "Нужно задать либо оба параметра UserId и GroupId, либо ни одного из них"
 
 #: pikaur/config.py:639
 #, python-brace-format
 msgid "'{key}' is '{actual}' instead of '{expected}', value='{value}'"
-msgstr ""
+msgstr "'{key}' имеет значение '{actual}' вместо '{expected}', value='{value}'"
 
 #: pikaur/config.py:762
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Migrating [{}]{}=\"{}\" config option to [{}]{}=\"{}\"..."
-msgstr "Перенос конфигурации [{}]{}=\"{}\" в [{}]{}=\"{}\"..."
+msgstr "Перенос параметра конфигурации [{}]{}=\"{}\" в [{}]{}=\"{}\"..."
 
 #: pikaur/config.py:790
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Migrating [{}]{}=\"{}\" config option to =\"{}\"..."
-msgstr "Перенос конфигурации [{}]{}=\"{}\" в [{}]{}=\"{}\"..."
+msgstr "Перенос параметра конфигурации [{}]{}=\"{}\" в =\"{}\"..."
 
 #: pikaur/extras/dep_tree.py:150
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{pkg} is not installed"
-msgstr "Будет установлен пакет из AUR:"
+msgstr "{pkg} не установлен"
 
 #: pikaur/getpkgbuild_cli.py:52
 #, python-brace-format
@@ -468,18 +458,16 @@ msgid "pikaur-specific operations:"
 msgstr "собственные операции pikaur:"
 
 #: pikaur/help_cli.py:71
-#, fuzzy
 msgid "pikaur {-P --pkgbuild}    [options] [file(s)]"
-msgstr "pikaur {-P --pkgbuild} [параметры] <файл(ы)>"
+msgstr "pikaur {-P --pkgbuild}    [параметры] [файл(ы)]"
 
 #: pikaur/help_cli.py:72
 msgid "pikaur {-G --getpkgbuild} [options] <package(s)>"
 msgstr "pikaur {-G --getpkgbuild} [параметры] <пакет(ы)>"
 
 #: pikaur/help_cli.py:73
-#, fuzzy
 msgid "pikaur {-X --extras}      [options] [package(s)]"
-msgstr "pikaur {-P --pkgbuild} [параметры] <файл(ы)>"
+msgstr "pikaur {-X --extras}      [параметры] [пакет(ы)]"
 
 #: pikaur/help_cli.py:77
 msgid "usage:  pikaur {-P --pkgbuild} [options] <file(s)>"
@@ -498,9 +486,8 @@ msgid "usage:  pikaur {-G --getpkgbuild} [options] <package(s)>"
 msgstr "использование:  pikaur {-G --getpkgbuild} [параметры] <пакет(ы)>"
 
 #: pikaur/help_cli.py:88
-#, fuzzy
 msgid "usage:  pikaur {-X --extras} [options] [package(s)]"
-msgstr "pikaur {-P --pkgbuild} [параметры] <файл(ы)>"
+msgstr "использование:  pikaur {-X --extras} [параметры] [пакет(ы)]"
 
 #: pikaur/help_cli.py:95
 msgid "Pikaur-specific options:"
@@ -508,20 +495,19 @@ msgstr "Опции pikaur:"
 
 #: pikaur/i18n.py:33
 msgid "Read damn arch-wiki before borking your computer:"
-msgstr ""
+msgstr "Прочтите чёртову arch-wiki, прежде чем ломать свой компьютер:"
 
 #: pikaur/i18n.py:34
 msgid "(Also, don't report any issues to pikaur, if ure seeing this message)"
-msgstr ""
+msgstr "(И не сообщайте о проблемах в pikaur, если видите это сообщение)"
 
 #: pikaur/info_cli.py:34
 msgid "AUR Git URL"
 msgstr "Адрес AUR Git"
 
 #: pikaur/info_cli.py:35
-#, fuzzy
 msgid "AUR Web URL"
-msgstr "Адрес AUR Git"
+msgstr "Веб-адрес AUR"
 
 #. "aur_id": translate("id"),
 #: pikaur/info_cli.py:37
@@ -586,18 +572,16 @@ msgid "Replaces"
 msgstr "Заменяет"
 
 #: pikaur/info_cli.py:53
-#, fuzzy
 msgid "Submitter"
-msgstr "Впервые отправлен"
+msgstr "Отправитель"
 
 #: pikaur/info_cli.py:54
 msgid "Maintainer"
 msgstr "Сопровождающий"
 
 #: pikaur/info_cli.py:55
-#, fuzzy
 msgid "Co-maintainers"
-msgstr "Сопровождающие"
+msgstr "Со-сопровождающие"
 
 #: pikaur/info_cli.py:56
 msgid "Votes"
@@ -629,13 +613,11 @@ msgid "{name} {version} {package_source} package is up to date - skipping"
 msgstr "Пакет {name} {version} {package_source} не устарел - пропускается"
 
 #: pikaur/install_cli.py:149
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "{name} {version} local package is newer than in AUR ({aur_version}) - "
 "skipping"
-msgstr ""
-"Установленный пакет {name} {version} новее, чем в AUR ({aur_version}) - "
-"пропускается"
+msgstr "Локальный пакет {name} {version} новее, чем в AUR ({aur_version}) - пропускается"
 
 #: pikaur/install_cli.py:160
 #, python-brace-format
@@ -653,7 +635,7 @@ msgstr "PKGBUILD не изменился после редактирования
 
 #. pragma: no cover
 #: pikaur/install_cli.py:346 pikaur/install_cli.py:373
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Try recovering {pkg_name}?"
 msgstr "Попробовать восстановить {pkg_name}?"
 
@@ -663,7 +645,6 @@ msgid "[s] skip this package"
 msgstr "[s] пропустить этот пакет"
 
 #: pikaur/install_cli.py:351 pikaur/install_cli.py:377
-#, fuzzy
 msgid "[A] abort"
 msgstr "[A] отмена"
 
@@ -690,34 +671,34 @@ msgstr "[v] посмотреть описание пакетов   [m] выбр�
 
 #: pikaur/install_cli.py:572
 msgid "[r] show if packages are required by already installed packages"
-msgstr ""
+msgstr "[r] показать, требуются ли пакеты уже установленным пакетам"
 
 #: pikaur/install_cli.py:587 pikaur/install_cli.py:633
 msgid "m"
-msgstr ""
+msgstr "m"
 
 #: pikaur/install_cli.py:587 pikaur/install_cli.py:613
 #: pikaur/install_cli.py:621
 msgid "v"
-msgstr ""
+msgstr "v"
 
 #: pikaur/install_cli.py:587 pikaur/install_cli.py:609 pikaur/prompt.py:49
 msgid "y"
-msgstr ""
+msgstr "y"
 
 #: pikaur/install_cli.py:591
 msgid "[c]onfirm Arch NEWS as read"
-msgstr ""
+msgstr "[c] отметить новости Arch как прочитанные"
 
 #: pikaur/install_cli.py:728
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "New build deps found for {pkg} package: {deps}"
-msgstr "Новые зависимости для сборки пакета {pkg}: {deps}"
+msgstr "Найдены новые зависимости сборки для пакета {pkg}: {deps}"
 
 #: pikaur/install_cli.py:735
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Some build deps removed for {pkg} package: {deps}"
-msgstr "Некоторые зависимости для сборки пакета {pkg} были удалены: {deps}"
+msgstr "Некоторые зависимости сборки пакета {pkg} были удалены: {deps}"
 
 #: pikaur/install_cli.py:769
 #, python-brace-format
@@ -756,7 +737,7 @@ msgstr "[a] отмена"
 
 #: pikaur/install_cli.py:799
 msgid "t"
-msgstr ""
+msgstr "t"
 
 #: pikaur/install_cli.py:883
 msgid "looking for conflicting AUR packages..."
@@ -834,13 +815,11 @@ msgid "Failed to build following packages:"
 msgstr "Не удалось собрать данные пакеты:"
 
 #: pikaur/install_info_fetcher.py:55
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "{what} depends on: '{dep}'\n"
 " found in '{location}': '{pkg_name}=={version}'"
-msgstr ""
-"{what} зависящий от: '{dep}'\n"
-" найден в '{location}': '{version}'"
+msgstr "{what} зависит от: '{dep}'\n найден в '{location}': '{pkg_name}=={version}'"
 
 #: pikaur/install_info_fetcher.py:592
 #, python-brace-format
@@ -852,9 +831,8 @@ msgid "Resolving AUR dependencies..."
 msgstr "Разрешение зависимостей AUR..."
 
 #: pikaur/install_info_fetcher.py:637
-#, fuzzy
 msgid "Retrying dependency resolution..."
-msgstr "Разрешение зависимостей AUR..."
+msgstr "Повторное разрешение зависимостей..."
 
 #: pikaur/logging_extras.py:50
 msgid "debug:"
@@ -866,13 +844,11 @@ msgid "pikaur debug:"
 msgstr "отладка pikaur"
 
 #: pikaur/main.py:197
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Please enter the number of the package(s) you want to install and press "
 "[Enter] (default={}):"
-msgstr ""
-"Введите номер пакета, который вы хотите установить (по-умолчанию={}) и "
-"нажмите [Enter]:"
+msgstr "Введите номер пакета (пакетов), который вы хотите установить, и нажмите [Enter] (по умолчанию={}):"
 
 #: pikaur/main.py:207
 #, python-brace-format
@@ -886,11 +862,11 @@ msgstr "неверное число: {}"
 
 #: pikaur/main.py:257
 msgid "User ID should be set if running Pikaur as root."
-msgstr ""
+msgstr "Если Pikaur запущен от root, нужно задать идентификатор пользователя."
 
 #: pikaur/main.py:279
 msgid "no package(s) specified"
-msgstr ""
+msgstr "не указан ни один пакет"
 
 #: pikaur/main.py:376
 #, python-brace-format
@@ -928,7 +904,7 @@ msgstr ""
 msgid ""
 "{privilege_escalation_tool} is not part of minimal Arch default setup, be "
 "aware that you could run into potential problems."
-msgstr ""
+msgstr "{privilege_escalation_tool} не входит в минимальную стандартную установку Arch, учтите, что могут возникнуть проблемы."
 
 #: pikaur/news.py:70 pikaur/news.py:108
 msgid "Could not fetch archlinux.org news"
@@ -955,7 +931,7 @@ msgstr "Не удалось обновить {}"
 #: pikaur/os_utils.py:71
 #, python-brace-format
 msgid "Error opening file: {file_path}"
-msgstr ""
+msgstr "Ошибка открытия файла: {file_path}"
 
 #: pikaur/os_utils.py:101
 msgid "executable not found"
@@ -964,7 +940,7 @@ msgstr "Исполняемый файл не найден"
 #: pikaur/os_utils.py:122
 #, python-brace-format
 msgid "Can't change owner to {user_id}:{group_id}: {exc}"
-msgstr ""
+msgstr "Не удается сменить владельца на {user_id}:{group_id}: {exc}"
 
 #: pikaur/pacman.py:302
 msgid "Reading local package database..."
@@ -1026,15 +1002,15 @@ msgstr "для пакета {pkg}"
 
 #: pikaur/print_department.py:238
 msgid "as dep"
-msgstr ""
+msgstr "как зависимость"
 
 #: pikaur/print_department.py:240
 msgid "as opt dep"
-msgstr ""
+msgstr "как необяз. зависимость"
 
 #: pikaur/print_department.py:243
 msgid "explicit"
-msgstr ""
+msgstr "явно"
 
 #: pikaur/print_department.py:274
 #, python-brace-format
@@ -1050,7 +1026,7 @@ msgstr "({} дней назад)"
 
 #: pikaur/print_department.py:304
 msgid "orphaned"
-msgstr ""
+msgstr "осиротевший"
 
 #: pikaur/print_department.py:317 pikaur/print_department.py:901
 msgid "outofdate"
@@ -1059,12 +1035,12 @@ msgstr "устаревший"
 #: pikaur/print_department.py:367
 #, python-brace-format
 msgid "required by {pkg}"
-msgstr ""
+msgstr "требуется для {pkg}"
 
 #: pikaur/print_department.py:371
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "optional for {pkg}"
-msgstr "для пакета {pkg}"
+msgstr "необязателен для {pkg}"
 
 #: pikaur/print_department.py:502
 msgid "WARNING about package installation:"
@@ -1139,13 +1115,13 @@ msgid "Ignoring package {}"
 msgstr "Пропуск пакета {}"
 
 #: pikaur/print_department.py:755
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{name} {version} AUR package marked as 'outofdate' - skipping"
-msgstr "Пакет {name} {version} из AUR отмечен как устаревший - пропускается"
+msgstr "Пакет {name} {version} из AUR отмечен как устаревший ('outofdate') - пропускается"
 
 #: pikaur/print_department.py:764
 msgid "Stable versions of the following devel packages have newer versions:"
-msgstr ""
+msgstr "У следующих devel-пакетов есть более новые стабильные версии:"
 
 #: pikaur/print_department.py:870
 #, python-brace-format
@@ -1182,26 +1158,25 @@ msgstr "Продолжить без редактирования?"
 #: pikaur/provider.py:41
 #, python-brace-format
 msgid "Choose a package provider for {dependency}:"
-msgstr ""
+msgstr "Выберите пакет, предоставляющий {dependency}:"
 
 #: pikaur/provider.py:66
-#, fuzzy
 msgid "[v]iew package details"
-msgstr "[v] посмотреть описание пакетов   [m] выбрать пакеты вручную"
+msgstr "[v] посмотреть описания пакетов"
 
 #: pikaur/provider.py:75
 #, python-brace-format
 msgid "Only numbers allowed, got '{character}' instead"
-msgstr ""
+msgstr "Допускаются только числа, получено '{character}'"
 
 #: pikaur/provider.py:81
 msgid "Only one answer allowed"
-msgstr ""
+msgstr "Допускается только один ответ"
 
 #: pikaur/provider.py:87
 #, python-brace-format
 msgid "There are only {num} options"
-msgstr ""
+msgstr "Доступно вариантов: только {num}"
 
 #: pikaur/replacements.py:41
 #, python-brace-format
@@ -1230,7 +1205,7 @@ msgstr "Поиск... [{bar}]"
 
 #: pikaur/search_cli.py:222
 msgid "AUR returned error:"
-msgstr ""
+msgstr "AUR вернул ошибку:"
 
 #: pikaur/srcinfo.py:140
 #, python-brace-format

@@ -1,7 +1,6 @@
 #: pikaur/alpm.py:50
-#, fuzzy
 msgid "Cannot initialize ALPM"
-msgstr "{} を初期化できませんでした"
+msgstr "ALPM を初期化できませんでした"
 
 #: pikaur/argparse_extras.py:94
 #, python-format
@@ -11,7 +10,7 @@ msgstr "引数 %s では許容されていません"
 #: pikaur/argparse_extras.py:119
 #, python-format
 msgid "ambiguous option: %(option)s could match %(matches)s"
-msgstr ""
+msgstr "曖昧なオプション: %(option)s は %(matches)s に一致する可能性があります"
 
 #: pikaur/argparse_extras.py:168 pikaur/argparse_extras.py:213
 #, python-format
@@ -22,13 +21,13 @@ msgstr "明示的に指定した引数 %r を無視"
 #: pikaur/argparse_extras.py:243
 #, python-format
 msgid "option '%(option)s' is deprecated"
-msgstr ""
+msgstr "オプション '%(option)s' は非推奨です"
 
 #. type: ignore[attr-defined]
 #: pikaur/argparse_extras.py:289
 #, python-format
 msgid "argument '%(argument_name)s' is deprecated"
-msgstr ""
+msgstr "引数 '%(argument_name)s' は非推奨です"
 
 #: pikaur/argparse_extras.py:385
 #, python-format
@@ -46,7 +45,7 @@ msgstr "エラー:"
 
 #: pikaur/args.py:174
 msgid "use pacman-cli-based fallback alpm database reader"
-msgstr ""
+msgstr "pacman-cli を使った代替の alpm データベース読み取りを使用"
 
 #: pikaur/args.py:185
 msgid "query packages from AUR only"
@@ -57,9 +56,8 @@ msgid "don't remove build dir after the build"
 msgstr "ビルド後にビルドディレクトリを削除しない"
 
 #: pikaur/args.py:196
-#, fuzzy
 msgid "don't remove build dependencies between and after the builds"
-msgstr "ビルド後にビルドディレクトリを削除しない"
+msgstr "ビルドの合間とビルド後にビルド依存関係を削除しない"
 
 #: pikaur/args.py:199 pikaur/args.py:245
 msgid "query packages from repository only"
@@ -79,15 +77,15 @@ msgstr "常に AUR パッケージをビルドしなおす"
 
 #: pikaur/args.py:215
 msgid "skip failed builds"
-msgstr ""
+msgstr "失敗したビルドをスキップ"
 
 #: pikaur/args.py:219
 msgid "hide build log"
-msgstr ""
+msgstr "ビルドログを非表示"
 
 #: pikaur/args.py:223
 msgid "don't pull already cloned PKGBUILD"
-msgstr ""
+msgstr "クローン済みの PKGBUILD を pull しない"
 
 #: pikaur/args.py:230
 msgid "search only in package names"
@@ -111,15 +109,15 @@ msgstr "ビルドされたパッケージをインストール"
 
 #: pikaur/args.py:267
 msgid "visualize package dependency tree"
-msgstr ""
+msgstr "パッケージの依存関係ツリーを表示"
 
 #: pikaur/args.py:271
 msgid "less verbose output"
-msgstr ""
+msgstr "出力の詳細を減らす"
 
 #: pikaur/args.py:278
 msgid "print spawned by pikaur subshell commands"
-msgstr ""
+msgstr "pikaur が起動したサブシェルのコマンドを表示"
 
 #: pikaur/args.py:282
 msgid "show only debug messages specific to pikaur"
@@ -127,33 +125,31 @@ msgstr "pikaur 特有のデバッグメッセージのみを表示"
 
 #: pikaur/args.py:315
 msgid "alternative home directory location"
-msgstr ""
+msgstr "ホームディレクトリの代替の場所"
 
 #: pikaur/args.py:321
 msgid "alternative package cache directory location"
-msgstr ""
+msgstr "パッケージキャッシュディレクトリの代替の場所"
 
 #: pikaur/args.py:327
 msgid "alternative configuration file directory location"
-msgstr ""
+msgstr "設定ファイルディレクトリの代替の場所"
 
 #: pikaur/args.py:333
 msgid "alternative database directory location"
-msgstr ""
+msgstr "データベースディレクトリの代替の場所"
 
 #: pikaur/args.py:339
 msgid "preserve environment variables (comma-separated) or '*' to preserve all"
-msgstr ""
+msgstr "環境変数を保持 (カンマ区切り)、すべて保持するには '*'"
 
 #: pikaur/args.py:345
-#, fuzzy
 msgid "override path to pacman executable"
-msgstr "makepkg 実行ファイルへのパスを上書き"
+msgstr "pacman 実行ファイルへのパスを上書き"
 
 #: pikaur/args.py:354
-#, fuzzy
 msgid "override path to pacman-conf executable"
-msgstr "makepkg 実行ファイルへのパスを上書き"
+msgstr "pacman-conf 実行ファイルへのパスを上書き"
 
 #: pikaur/args.py:367
 msgid "cli args to pass to makepkg"
@@ -173,27 +169,27 @@ msgstr "カスタム pikaur 設定ファイルへのパス"
 
 #: pikaur/args.py:391
 msgid "set GnuPG home directory used when validating package sources"
-msgstr ""
+msgstr "パッケージソースの検証に使う GnuPG のホームディレクトリを設定"
 
 #: pikaur/args.py:406
 msgid "path where to clone PKGBUILDs"
-msgstr ""
+msgstr "PKGBUILD をクローンするパス"
 
 #: pikaur/args.py:422
 msgid "user ID to run makepkg if pikaur started from root"
-msgstr ""
+msgstr "pikaur を root で起動した場合に makepkg を実行するユーザー ID"
 
 #: pikaur/args.py:426
 msgid "group ID to run makepkg if pikaur started from root"
-msgstr ""
+msgstr "pikaur を root で起動した場合に makepkg を実行するグループ ID"
 
 #: pikaur/args.py:433
 msgid "how many git-clones/pulls to do from AUR"
-msgstr ""
+msgstr "AUR から同時に行う git clone/pull の数"
 
 #: pikaur/args.py:442
 msgid "dependency tree level"
-msgstr ""
+msgstr "依存関係ツリーの深さ"
 
 #: pikaur/args.py:488
 msgid "always sysupgrade '-git', '-svn' and other dev packages"
@@ -202,18 +198,18 @@ msgstr "常に '-git' や '-svn' などの開発版パッケージを更新"
 #: pikaur/args.py:627
 #, python-brace-format
 msgid "WARNING, unknown args: {}"
-msgstr ""
+msgstr "警告、不明な引数: {}"
 
 #: pikaur/args.py:829
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "options {} can't be used together."
-msgstr ":: エラー: オプション {} は同時に利用できません。"
+msgstr "オプション {} は同時に利用できません。"
 
 #: pikaur/args.py:837
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "option {} can't be used without {}."
 msgid_plural "options {} can't be used without {}."
-msgstr[0] ":: エラー: オプション {} は {} なしでは利用できません。"
+msgstr[0] "オプション {} は {} なしでは利用できません。"
 
 #: pikaur/aur_deps.py:370
 #, python-brace-format
@@ -237,7 +233,7 @@ msgstr "PKGBUILD からパッケージ名を取得できません"
 #: pikaur/build.py:212 pikaur/print_department.py:710 pikaur/srcinfo.py:55
 #, python-brace-format
 msgid "Either `{prop1}` or `{prop2}` should be set"
-msgstr ""
+msgstr "`{prop1}` か `{prop2}` のどちらかを設定する必要があります"
 
 #: pikaur/build.py:343
 #, python-brace-format
@@ -269,9 +265,8 @@ msgid "Try recovering?"
 msgstr "リカバリしますか？"
 
 #: pikaur/build.py:375
-#, fuzzy
 msgid "[R] retry clone"
-msgstr "[R] ビルドを再試行"
+msgstr "[R] クローンを再試行"
 
 #: pikaur/build.py:376 pikaur/build.py:921
 msgid "[d] delete build dir and try again"
@@ -283,9 +278,8 @@ msgid "[e] edit PKGBUILD"
 msgstr "[e] PKGBUILD を編集"
 
 #: pikaur/build.py:378
-#, fuzzy
 msgid "[i] ignore the error"
-msgstr "[i] アーキテクチャを無視"
+msgstr "[i] エラーを無視"
 
 #: pikaur/build.py:380 pikaur/build.py:924
 msgid "[s] skip building this package"
@@ -381,11 +375,11 @@ msgstr "[c] チェックサムをスキップ"
 
 #: pikaur/build.py:918 pikaur/install_cli.py:349
 msgid "[f] skip 'check()' function of PKGBUILD"
-msgstr ""
+msgstr "[f] PKGBUILD の 'check()' 関数をスキップ"
 
 #: pikaur/build.py:919
 msgid "[n] skip 'prepare()' function of PKGBUILD"
-msgstr ""
+msgstr "[n] PKGBUILD の 'prepare()' 関数をスキップ"
 
 #: pikaur/build.py:920
 msgid "[i] ignore architecture"
@@ -404,7 +398,7 @@ msgstr "c"
 #: pikaur/build.py:933 pikaur/build.py:951 pikaur/install_cli.py:359
 #: pikaur/install_cli.py:364
 msgid "f"
-msgstr ""
+msgstr "f"
 
 #: pikaur/build.py:934 pikaur/build.py:954 pikaur/install_cli.py:587
 #: pikaur/main.py:215 pikaur/prompt.py:50
@@ -417,36 +411,36 @@ msgstr "警告:"
 
 #: pikaur/config.py:619
 msgid "Either both UserId and GroupId or neither of them should be set"
-msgstr ""
+msgstr "UserId と GroupId は両方とも設定するか、どちらも設定しないでください"
 
 #: pikaur/config.py:639
 #, python-brace-format
 msgid "'{key}' is '{actual}' instead of '{expected}', value='{value}'"
-msgstr ""
+msgstr "'{key}' が '{expected}' ではなく '{actual}' です、value='{value}'"
 
 #: pikaur/config.py:762
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Migrating [{}]{}=\"{}\" config option to [{}]{}=\"{}\"..."
-msgstr "設定オプション [{}]{} を [{}]{} = \"{}\" に移行しています..."
+msgstr "設定オプション [{}]{}=\"{}\" を [{}]{}=\"{}\" に移行しています..."
 
 #: pikaur/config.py:790
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Migrating [{}]{}=\"{}\" config option to =\"{}\"..."
-msgstr "設定オプション [{}]{} を [{}]{} = \"{}\" に移行しています..."
+msgstr "設定オプション [{}]{}=\"{}\" を =\"{}\" に移行しています..."
 
 #: pikaur/extras/dep_tree.py:150
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{pkg} is not installed"
-msgstr "AUR から次のパッケージがインストールされます:"
+msgstr "{pkg} はインストールされていません"
 
 #: pikaur/getpkgbuild_cli.py:52
 #, python-brace-format
 msgid "Package '{name}' going to be cloned into '{repo_path}'..."
-msgstr ""
+msgstr "パッケージ '{name}' を '{repo_path}' にクローンします..."
 
 #: pikaur/help_cli.py:57
 msgid "No response from Pacman"
-msgstr ""
+msgstr "Pacman から応答がありません"
 
 #: pikaur/help_cli.py:62
 msgid "Common pacman options:"
@@ -457,18 +451,16 @@ msgid "pikaur-specific operations:"
 msgstr "pikaur 特有の操作:"
 
 #: pikaur/help_cli.py:71
-#, fuzzy
 msgid "pikaur {-P --pkgbuild}    [options] [file(s)]"
-msgstr "pikaur {-P --pkgbuild}    [オプション] <ファイル>"
+msgstr "pikaur {-P --pkgbuild}    [オプション] [ファイル]"
 
 #: pikaur/help_cli.py:72
 msgid "pikaur {-G --getpkgbuild} [options] <package(s)>"
 msgstr "pikaur {-G --getpkgbuild} [オプション] <パッケージ>"
 
 #: pikaur/help_cli.py:73
-#, fuzzy
 msgid "pikaur {-X --extras}      [options] [package(s)]"
-msgstr "pikaur {-P --pkgbuild}    [オプション] <ファイル>"
+msgstr "pikaur {-X --extras}      [オプション] [パッケージ]"
 
 #: pikaur/help_cli.py:77
 msgid "usage:  pikaur {-P --pkgbuild} [options] <file(s)>"
@@ -487,9 +479,8 @@ msgid "usage:  pikaur {-G --getpkgbuild} [options] <package(s)>"
 msgstr "使用方法:  pikaur {-G --getpkgbuild} [オプション] <パッケージ>"
 
 #: pikaur/help_cli.py:88
-#, fuzzy
 msgid "usage:  pikaur {-X --extras} [options] [package(s)]"
-msgstr "pikaur {-P --pkgbuild}    [オプション] <ファイル>"
+msgstr "使用方法:  pikaur {-X --extras} [オプション] [パッケージ]"
 
 #: pikaur/help_cli.py:95
 msgid "Pikaur-specific options:"
@@ -497,20 +488,19 @@ msgstr "pikaur 特有のオプション:"
 
 #: pikaur/i18n.py:33
 msgid "Read damn arch-wiki before borking your computer:"
-msgstr ""
+msgstr "コンピューターを壊す前に、とにかく arch-wiki を読んでください:"
 
 #: pikaur/i18n.py:34
 msgid "(Also, don't report any issues to pikaur, if ure seeing this message)"
-msgstr ""
+msgstr "(また、このメッセージが表示されている場合は pikaur に問題を報告しないでください)"
 
 #: pikaur/info_cli.py:34
 msgid "AUR Git URL"
 msgstr "AUR Git URL"
 
 #: pikaur/info_cli.py:35
-#, fuzzy
 msgid "AUR Web URL"
-msgstr "AUR Git URL"
+msgstr "AUR Web URL"
 
 #. "aur_id": translate("id"),
 #: pikaur/info_cli.py:37
@@ -575,18 +565,16 @@ msgid "Replaces"
 msgstr "置換パッケージ"
 
 #: pikaur/info_cli.py:53
-#, fuzzy
 msgid "Submitter"
-msgstr "最初の投稿"
+msgstr "投稿者"
 
 #: pikaur/info_cli.py:54
 msgid "Maintainer"
 msgstr "メンテナ"
 
 #: pikaur/info_cli.py:55
-#, fuzzy
 msgid "Co-maintainers"
-msgstr "メンテナ"
+msgstr "共同メンテナ"
 
 #: pikaur/info_cli.py:56
 msgid "Votes"
@@ -643,9 +631,9 @@ msgstr "編集した PKGBUILD に変更がありません"
 
 #. pragma: no cover
 #: pikaur/install_cli.py:346 pikaur/install_cli.py:373
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Try recovering {pkg_name}?"
-msgstr "リカバリしますか？"
+msgstr "{pkg_name} をリカバリしますか？"
 
 #: pikaur/install_cli.py:350 pikaur/install_cli.py:376
 #: pikaur/install_cli.py:793
@@ -679,7 +667,7 @@ msgstr "[v]パッケージ情報を表示   [m]手動でパッケージを選択
 
 #: pikaur/install_cli.py:572
 msgid "[r] show if packages are required by already installed packages"
-msgstr ""
+msgstr "[r] インストール済みのパッケージに必要とされているかを表示"
 
 #: pikaur/install_cli.py:587 pikaur/install_cli.py:633
 msgid "m"
@@ -696,7 +684,7 @@ msgstr "y"
 
 #: pikaur/install_cli.py:591
 msgid "[c]onfirm Arch NEWS as read"
-msgstr ""
+msgstr "[c] Arch のニュースを既読にする"
 
 #: pikaur/install_cli.py:728
 #, python-brace-format
@@ -720,11 +708,11 @@ msgstr "AUR から '{name}' を '{path}' にプルできません:"
 
 #: pikaur/install_cli.py:787
 msgid "[T] try again"
-msgstr ""
+msgstr "[T] 再試行"
 
 #: pikaur/install_cli.py:788
 msgid "[d] git diff"
-msgstr ""
+msgstr "[d] git diff"
 
 #: pikaur/install_cli.py:789
 msgid "[c] git checkout -- '*'"
@@ -737,7 +725,7 @@ msgstr "[r] ディレクトリを削除してクローンしなおす"
 
 #: pikaur/install_cli.py:792
 msgid "[p] git stash && ... && git stash pop"
-msgstr ""
+msgstr "[p] git stash && ... && git stash pop"
 
 #: pikaur/install_cli.py:794
 msgid "[a] abort"
@@ -745,7 +733,7 @@ msgstr "[a] 中止"
 
 #: pikaur/install_cli.py:799
 msgid "t"
-msgstr ""
+msgstr "t"
 
 #: pikaur/install_cli.py:883
 msgid "looking for conflicting AUR packages..."
@@ -826,13 +814,11 @@ msgid "Failed to build following packages:"
 msgstr "次のパッケージのビルドに失敗:"
 
 #: pikaur/install_info_fetcher.py:55
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "{what} depends on: '{dep}'\n"
 " found in '{location}': '{pkg_name}=={version}'"
-msgstr ""
-"{what} は次のパッケージに依存しています: '{dep}'\n"
-"'{location}' で見つかったパッケージ: '{version}'"
+msgstr "{what} は次のパッケージに依存しています: '{dep}'\n '{location}' で見つかったパッケージ: '{pkg_name}=={version}'"
 
 #: pikaur/install_info_fetcher.py:592
 #, python-brace-format
@@ -844,9 +830,8 @@ msgid "Resolving AUR dependencies..."
 msgstr "AUR の依存関係を解決中..."
 
 #: pikaur/install_info_fetcher.py:637
-#, fuzzy
 msgid "Retrying dependency resolution..."
-msgstr "AUR の依存関係を解決中..."
+msgstr "依存関係の解決を再試行しています..."
 
 #: pikaur/logging_extras.py:50
 msgid "debug:"
@@ -878,11 +863,11 @@ msgstr "不正な数字: {}"
 
 #: pikaur/main.py:257
 msgid "User ID should be set if running Pikaur as root."
-msgstr ""
+msgstr "Pikaur を root で実行する場合はユーザー ID を設定する必要があります。"
 
 #: pikaur/main.py:279
 msgid "no package(s) specified"
-msgstr ""
+msgstr "パッケージが指定されていません"
 
 #: pikaur/main.py:376
 #, python-brace-format
@@ -918,7 +903,7 @@ msgstr ""
 msgid ""
 "{privilege_escalation_tool} is not part of minimal Arch default setup, be "
 "aware that you could run into potential problems."
-msgstr ""
+msgstr "{privilege_escalation_tool} は Arch の最小限の標準構成に含まれていないため、問題が起きる可能性があることに注意してください。"
 
 #: pikaur/news.py:70 pikaur/news.py:108
 msgid "Could not fetch archlinux.org news"
@@ -945,16 +930,16 @@ msgstr "{} を更新できませんでした"
 #: pikaur/os_utils.py:71
 #, python-brace-format
 msgid "Error opening file: {file_path}"
-msgstr ""
+msgstr "ファイルを開けませんでした: {file_path}"
 
 #: pikaur/os_utils.py:101
 msgid "executable not found"
-msgstr ""
+msgstr "実行ファイルが見つかりません"
 
 #: pikaur/os_utils.py:122
 #, python-brace-format
 msgid "Can't change owner to {user_id}:{group_id}: {exc}"
-msgstr ""
+msgstr "所有者を {user_id}:{group_id} に変更できません: {exc}"
 
 #: pikaur/pacman.py:302
 msgid "Reading local package database..."
@@ -966,16 +951,16 @@ msgstr "リポジトリのパッケージデータベースを読み込み中...
 
 #: pikaur/pacman.py:594
 msgid "Dependencies can't be satisfied for the following packages:"
-msgstr ""
+msgstr "次のパッケージの依存関係を満たせません:"
 
 #: pikaur/pacman.py:601
 msgid "Because of:"
-msgstr ""
+msgstr "原因:"
 
 #: pikaur/pikspect.py:363
 #, python-brace-format
 msgid "`{var_name}` should be list."
-msgstr ""
+msgstr "`{var_name}` はリストである必要があります。"
 
 #: pikaur/pkg_cache_cli.py:19
 msgid "Build directory"
@@ -991,11 +976,11 @@ msgstr "すべてのファイルを削除しますか？"
 
 #: pikaur/pkg_cache_cli.py:27
 msgid "Directory is empty."
-msgstr ""
+msgstr "ディレクトリは空です。"
 
 #: pikaur/pkg_cache_cli.py:34
 msgid "removing all files from cache..."
-msgstr ""
+msgstr "キャッシュからすべてのファイルを削除しています..."
 
 #: pikaur/print_department.py:86
 msgid "Following package cannot be found in repositories:"
@@ -1014,15 +999,15 @@ msgstr "{pkg} の依存関係"
 
 #: pikaur/print_department.py:238
 msgid "as dep"
-msgstr ""
+msgstr "依存として"
 
 #: pikaur/print_department.py:240
 msgid "as opt dep"
-msgstr ""
+msgstr "任意の依存として"
 
 #: pikaur/print_department.py:243
 msgid "explicit"
-msgstr ""
+msgstr "明示的"
 
 #: pikaur/print_department.py:274
 #, python-brace-format
@@ -1037,7 +1022,7 @@ msgstr "({} 日前にビルド)"
 
 #: pikaur/print_department.py:304
 msgid "orphaned"
-msgstr ""
+msgstr "孤立"
 
 #: pikaur/print_department.py:317 pikaur/print_department.py:901
 msgid "outofdate"
@@ -1046,17 +1031,17 @@ msgstr "outofdate"
 #: pikaur/print_department.py:367
 #, python-brace-format
 msgid "required by {pkg}"
-msgstr ""
+msgstr "{pkg} が必要"
 
 #: pikaur/print_department.py:371
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "optional for {pkg}"
-msgstr "{pkg} の依存関係"
+msgstr "{pkg} で任意"
 
 #: pikaur/print_department.py:502
 msgid "WARNING about package installation:"
 msgid_plural "WARNING about packages installation:"
-msgstr[0] ""
+msgstr[0] "パッケージのインストールに関する警告:"
 
 #: pikaur/print_department.py:519
 msgid "Repository package suggested as a replacement:"
@@ -1101,11 +1086,11 @@ msgstr[0] "AUR から次の新しい依存関係がインストールされま�
 
 #: pikaur/print_department.py:635
 msgid "Total Download Size:"
-msgstr ""
+msgstr "合計ダウンロードサイズ:"
 
 #: pikaur/print_department.py:638
 msgid "Total Installed Size:"
-msgstr ""
+msgstr "合計インストールサイズ:"
 
 #: pikaur/print_department.py:722
 #, python-brace-format
@@ -1126,7 +1111,7 @@ msgstr ""
 
 #: pikaur/print_department.py:764
 msgid "Stable versions of the following devel packages have newer versions:"
-msgstr ""
+msgstr "次の開発版パッケージには、より新しい安定版があります:"
 
 #: pikaur/print_department.py:870
 #, python-brace-format
@@ -1144,7 +1129,7 @@ msgstr "続行しますか？"
 #: pikaur/prompt.py:200
 #, python-brace-format
 msgid "[Y]es ({reason})"
-msgstr ""
+msgstr "[Y] はい ({reason})"
 
 #: pikaur/prompt.py:249 pikaur/urllib_helper.py:43 pikaur/urllib_helper.py:73
 msgid "Do you want to retry?"
@@ -1162,26 +1147,25 @@ msgstr "編集せずに続行しますか？"
 #: pikaur/provider.py:41
 #, python-brace-format
 msgid "Choose a package provider for {dependency}:"
-msgstr ""
+msgstr "{dependency} を提供するパッケージを選択:"
 
 #: pikaur/provider.py:66
-#, fuzzy
 msgid "[v]iew package details"
-msgstr "[v]パッケージ情報を表示   [m]手動でパッケージを選択"
+msgstr "[v]パッケージ情報を表示"
 
 #: pikaur/provider.py:75
 #, python-brace-format
 msgid "Only numbers allowed, got '{character}' instead"
-msgstr ""
+msgstr "数字のみ入力できます ('{character}' が入力されました)"
 
 #: pikaur/provider.py:81
 msgid "Only one answer allowed"
-msgstr ""
+msgstr "回答は1つだけです"
 
 #: pikaur/provider.py:87
 #, python-brace-format
 msgid "There are only {num} options"
-msgstr ""
+msgstr "選択肢は {num} 個しかありません"
 
 #: pikaur/replacements.py:41
 #, python-brace-format
@@ -1208,7 +1192,7 @@ msgstr "検索中... [{bar}]"
 
 #: pikaur/search_cli.py:222
 msgid "AUR returned error:"
-msgstr ""
+msgstr "AUR がエラーを返しました:"
 
 #: pikaur/srcinfo.py:140
 #, python-brace-format
@@ -1222,12 +1206,12 @@ msgstr[0] "AUR のパッケージ情報を読み込み中..."
 
 #: pikaur/updates.py:263
 msgid "(ignored in Pacman config)"
-msgstr ""
+msgstr "(Pacman の設定で無視)"
 
 #: pikaur/urllib_helper.py:46 pikaur/urllib_helper.py:77
 #, python-brace-format
 msgid "Sleeping for {} seconds..."
-msgstr ""
+msgstr "{} 秒待機しています..."
 
 #: pikaur/urllib_helper.py:106
 msgid "pikaur requires python-pysocks to use a socks5 proxy."

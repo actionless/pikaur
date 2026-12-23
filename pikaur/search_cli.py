@@ -34,6 +34,7 @@ def filter_search_results(
 ) -> dict[str, list[SamePackageT]]:
     filtered_results: dict[str, list[SamePackageT]] = {}
     for query_part, pkgs in results.items():
+        filtered_results[query_part] = []
         for pkg in pkgs:
             if (
                     query in pkg.name
@@ -42,7 +43,7 @@ def filter_search_results(
                 and pkg.desc
                 and (query in pkg.desc)
             ):
-                filtered_results.setdefault(query_part, []).append(pkg)
+                filtered_results[query_part].append(pkg)
     return filtered_results
 
 
@@ -51,14 +52,10 @@ def join_search_results(
 ) -> Iterable[SamePackageT]:
     if not all_search_results:
         return []
-    pkgnames_set: set[str] = set()
-    for search_results in all_search_results:
-        new_pkgnames_set = {get_pkg_id(result) for result in search_results}
-        pkgnames_set = (
-            pkgnames_set.intersection(new_pkgnames_set)
-            if pkgnames_set else
-            new_pkgnames_set
-        )
+    pkgnames_set: set[str] = set.intersection(*(
+        {get_pkg_id(result) for result in search_results}
+        for search_results in all_search_results
+    ))
     return {
         get_pkg_id(result): result
         for result in all_search_results[0]

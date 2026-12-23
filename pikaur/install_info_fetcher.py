@@ -723,8 +723,8 @@ Gonna fetch install info for:
             for ii in self.all_install_info
         ], [])
         logger.debug("  :: mark_dependant :: all_requested_pkg_names={}", all_requested_pkg_names)
-        explicit_aur_pkg_names = [ii.name for ii in self.aur_updates_install_info]
-        logger.debug("  :: mark_dependant :: explicit_aur_pkg_names={}", explicit_aur_pkg_names)
+        all_aur_pkg_names = [ii.name for ii in self.aur_install_info]
+        logger.debug("  :: mark_dependant :: all_aur_pkg_names={}", all_aur_pkg_names)
 
         # iterate each package metadata
         for pkg_install_info in self.all_install_info:
@@ -737,7 +737,7 @@ Gonna fetch install info for:
             if provides and (
                     pkg_install_info.name not in self.install_package_names
             ) and (
-                pkg_install_info.name not in explicit_aur_pkg_names
+                pkg_install_info.name not in all_aur_pkg_names
             ) and (
                 pkg_install_info.name not in all_local_pkgnames
             ):

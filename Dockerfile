@@ -3,10 +3,6 @@
 FROM archlinux:base-devel
 WORKDIR /opt/app-build/
 
-ARG GITHUB_TOKEN
-ARG GITHUB_RUN_ID
-ARG GITHUB_REF
-
 RUN echo 'Server = https://mirrors.xtom.nl/archlinux/$repo/os/$arch' > /etc/pacman.d/mirrorlist ; \
 	echo 'Server = https://archlinux.mirror.pcextreme.nl/$repo/os/$arch' >> /etc/pacman.d/mirrorlist ; \
 	echo 'Server = https://archlinux.mirror.wearetriple.com/$repo/os/$arch' >> /etc/pacman.d/mirrorlist ; \
@@ -66,8 +62,4 @@ ARG MODE=--local
 ARG TESTSUITE=all
 RUN echo ">>>> Starting CI testsuite:" && \
 	sudo -u user env \
-	GITHUB_ACTIONS=1 \
-	GITHUB_TOKEN=$GITHUB_TOKEN \
-	GITHUB_RUN_ID=$GITHUB_RUN_ID \
-	GITHUB_REF=$GITHUB_REF \
 	./maintenance_scripts/coverage.sh $MODE --write-db $TESTSUITE

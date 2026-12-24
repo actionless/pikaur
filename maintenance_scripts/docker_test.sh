@@ -38,13 +38,6 @@ shift
 
 cd "$(readlink -e "$(dirname "${0}")")"/.. || exit 2
 
-echo "Github Token:"
-if [[ -z "${GITHUB_TOKEN:-}" ]] ; then
-	echo " NOT FOUND"
-else
-	echo " FOUND"
-fi
-
 DOCKER_TAG=pikaur
 if [[ "$MODE" == "--worker" ]] ; then
 	worker_id="$(cut -d, -f1 <<< "$TESTSUITE")"
@@ -55,9 +48,6 @@ return_code=0
 sudo docker build ./ \
 	--ulimit nofile=1024:524288 \
 	--progress plain \
-	--build-arg GITHUB_TOKEN="${GITHUB_TOKEN:-}" \
-	--build-arg GITHUB_RUN_ID="${GITHUB_RUN_ID:-}" \
-	--build-arg GITHUB_REF="${GITHUB_REF:-}" \
 	--build-arg MODE="$MODE" \
 	--build-arg SKIP_LINTING="$SKIP_LINTING" \
 	--build-arg TESTSUITE="$TESTSUITE" \

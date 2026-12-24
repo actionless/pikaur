@@ -1,5 +1,6 @@
 """Licensed under GPLv3, see https://www.gnu.org/licenses/"""
 
+from typing import Final
 from unittest.mock import MagicMock, patch
 
 from pikaur.aur import AurRPCErrors
@@ -8,7 +9,7 @@ from pikaur.pikatypes import AURPackageInfo
 from pikaur.search_cli import package_search_thread_aur
 from pikaur_test.helpers import PikaurTestCase
 
-AUR_PACKAGES = ("foo", "foo-git", "foo-bar", "foo-bar-git", "bar", "bar-git")
+AUR_PACKAGES: Final = ("foo", "foo-git", "foo-bar", "foo-bar-git", "bar", "bar-git")
 
 
 def fake_aur_rpc_search(query: str) -> list[AURPackageInfo]:

@@ -250,7 +250,11 @@ class InstallPackagesCLI:
                     TTYRestoreContext(),
             ):
                 threads = []
-                if self.args.sysupgrade and not PikaurConfig().network.NoNews.get_bool():
+                if (
+                    self.args.sysupgrade
+                    and not self.args.noconfirm
+                    and not PikaurConfig().network.NoNews.get_bool()
+                ):
                     self.news = News()
                     threads.append(
                         pool.apply_async(self.news.fetch_latest, ()),

@@ -618,11 +618,11 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                     },
                     "AurApiConcurrency": {
                         "data_type": INT,
-                        "default": "0",
+                        "default": "1",
                     },
                     "AurCloneConcurrency": {
                         "data_type": INT,
-                        "default": "0",
+                        "default": "4",
                     },
                 },
             }

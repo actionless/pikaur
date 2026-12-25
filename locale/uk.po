@@ -43,182 +43,194 @@ msgstr "один з аргументів %s є необхідним"
 msgid "error:"
 msgstr "помилка:"
 
-#: pikaur/args.py:174
+#: pikaur/args.py:183
 msgid "use pacman-cli-based fallback alpm database reader"
 msgstr ""
 "використовувати резервний засіб читання баз даних alpm на основі pacman-cli"
 
-#: pikaur/args.py:185
+#: pikaur/args.py:194
 msgid "query packages from AUR only"
 msgstr "шукати пакунки лише в AUR"
 
-#: pikaur/args.py:192
+#: pikaur/args.py:201
 msgid "don't remove build dir after the build"
 msgstr "не видаляти каталог збирання після завершення"
 
-#: pikaur/args.py:196
+#: pikaur/args.py:205
 msgid "don't remove build dependencies between and after the builds"
 msgstr "не видаляти залежності збирання між збираннями та після них"
 
-#: pikaur/args.py:199 pikaur/args.py:245
+#: pikaur/args.py:208 pikaur/args.py:254
 msgid "query packages from repository only"
 msgstr "шукати пакунки лише в репозиторіях"
 
-#: pikaur/args.py:203
+#: pikaur/args.py:212
 msgid "don't prompt to edit PKGBUILDs and other build files"
 msgstr "не пропонувати редагування PKGBUILD та інших файлів збирання"
 
-#: pikaur/args.py:207
+#: pikaur/args.py:216
 msgid "prompt to edit PKGBUILDs and other build files"
 msgstr "пропонувати редагування PKGBUILD та інших файлів збирання"
 
-#: pikaur/args.py:211
+#: pikaur/args.py:220
 msgid "always rebuild AUR packages"
 msgstr "завжди перезбирати пакунки з AUR"
 
-#: pikaur/args.py:215
+#: pikaur/args.py:224
 msgid "skip failed builds"
 msgstr "пропускати невдалі збирання"
 
-#: pikaur/args.py:219
+#: pikaur/args.py:228
 msgid "hide build log"
 msgstr "приховати журнал збирання"
 
-#: pikaur/args.py:223
+#: pikaur/args.py:232
 msgid "don't pull already cloned PKGBUILD"
 msgstr "не оновлювати вже завантажений PKGBUILD"
 
-#: pikaur/args.py:230
+#: pikaur/args.py:239
 msgid "search only in package names"
 msgstr "шукати тільки в назвах пакунків"
 
-#: pikaur/args.py:234
+#: pikaur/args.py:243
 msgid "don't prompt to show the build files diff"
 msgstr "не пропонувати показувати відмінності файлів збирання"
 
-#: pikaur/args.py:238
+#: pikaur/args.py:247
 msgid "ignore AUR packages' updates which marked 'outofdate'"
 msgstr "ігнорувати оновлення пакунків з AUR, що позначені як застарілі"
 
-#: pikaur/args.py:252
+#: pikaur/args.py:261
 msgid "download also AUR dependencies"
 msgstr "завантажувати також залежності з AUR"
 
-#: pikaur/args.py:259
+#: pikaur/args.py:268
 msgid "install built package"
 msgstr "встановлювати зібраний пакунок"
 
-#: pikaur/args.py:267
+#: pikaur/args.py:276
 msgid "visualize package dependency tree"
 msgstr "відображати дерево залежностей пакунка"
 
-#: pikaur/args.py:271
+#: pikaur/args.py:281
+#, fuzzy
+msgid "visualize package requirements tree"
+msgstr "відображати дерево залежностей пакунка"
+
+#: pikaur/args.py:285
 msgid "less verbose output"
 msgstr "менш детальний вивід"
 
-#: pikaur/args.py:278
+#: pikaur/args.py:292
+#, python-brace-format
+msgid ""
+"pika-print message in decorated balloon. See `{pikaur} -Xsh` for more "
+"options."
+msgstr ""
+
+#: pikaur/args.py:299
 msgid "print spawned by pikaur subshell commands"
 msgstr "відображати команди, що викликані підоболонкою pikaur"
 
-#: pikaur/args.py:282
+#: pikaur/args.py:303
 msgid "show only debug messages specific to pikaur"
 msgstr "показувати лише специфічні для pikaur відлагоджувальні повідомлення"
 
-#: pikaur/args.py:316
+#: pikaur/args.py:337
 msgid "alternative home directory location"
 msgstr "альтернативне розташування домашнього каталогу"
 
-#: pikaur/args.py:322
+#: pikaur/args.py:343
 msgid "alternative package cache directory location"
 msgstr "альтернативне розташування каталогу кешу пакунків"
 
-#: pikaur/args.py:328
+#: pikaur/args.py:349
 msgid "alternative configuration file directory location"
 msgstr "альтернативне розташування каталогу файлу налаштувань"
 
-#: pikaur/args.py:334
+#: pikaur/args.py:355
 msgid "alternative database directory location"
 msgstr "альтернативне розташування каталогу бази даних"
 
-#: pikaur/args.py:340
+#: pikaur/args.py:361
 #, fuzzy
 msgid "preserve environment variables (comma-separated) or '*' to preserve all"
 msgstr "зберігати змінні середовища (через кому)"
 
-#: pikaur/args.py:346
+#: pikaur/args.py:367
 msgid "override path to pacman executable"
 msgstr "перевизначити шлях до виконуваного файлу pacman"
 
-#: pikaur/args.py:355
+#: pikaur/args.py:376
 msgid "override path to pacman-conf executable"
 msgstr "перевизначити шлях до виконуваного файлу pacman-conf"
 
-#: pikaur/args.py:368
+#: pikaur/args.py:389
 msgid "cli args to pass to makepkg"
 msgstr "аргументи командного рядка для передачі makepkg"
 
-#: pikaur/args.py:374
+#: pikaur/args.py:395
 msgid "path to custom makepkg config"
 msgstr "шлях до власних налаштувань makepkg"
 
-#: pikaur/args.py:380
+#: pikaur/args.py:401
 msgid "override path to makepkg executable"
 msgstr "перевизначити шлях до виконуваного файлу makepkg"
 
-#: pikaur/args.py:386
+#: pikaur/args.py:407
 msgid "path to custom pikaur config"
 msgstr "шлях до власних налаштувань pikaur"
 
-#: pikaur/args.py:392
+#: pikaur/args.py:413
 msgid "set GnuPG home directory used when validating package sources"
 msgstr ""
 "встановити домашній каталог GnuPG для використання під час перевірки "
 "вихідного коду"
 
-#: pikaur/args.py:407
+#: pikaur/args.py:428
 msgid "path where to clone PKGBUILDs"
 msgstr "шлях для завантаження файлів PKGBUILD"
 
-#: pikaur/args.py:424
+#: pikaur/args.py:445
 msgid "user ID to run makepkg if pikaur started from root"
 msgstr ""
 "ID користувача для запуску makepkg, якщо pikaur запущено від імені root"
 
-#: pikaur/args.py:428
+#: pikaur/args.py:449
 #, fuzzy
 msgid "group ID to run makepkg if pikaur started from root"
 msgstr ""
 "ID користувача для запуску makepkg, якщо pikaur запущено від імені root"
 
-#: pikaur/args.py:432
+#: pikaur/args.py:453
 #, fuzzy
 msgid "how many simultaneous API queries to do from AUR"
 msgstr "скільки git-clones/pulls робити з AUR"
 
-#: pikaur/args.py:437
+#: pikaur/args.py:458
 #, fuzzy
 msgid "how many simultaneous git-clones/pulls to do from AUR"
 msgstr "скільки git-clones/pulls робити з AUR"
 
-#: pikaur/args.py:446
+#: pikaur/args.py:467
 msgid "dependency tree level"
 msgstr "рівень дерева залежностей"
 
-#: pikaur/args.py:492
+#: pikaur/args.py:513
 msgid "always sysupgrade '-git', '-svn' and other dev packages"
 msgstr "завжди оновлювати пакунки з '-git', '-svn' та інші нестабільні пакунки"
 
-#: pikaur/args.py:632
+#: pikaur/args.py:654
 #, python-brace-format
 msgid "WARNING, unknown args: {}"
 msgstr "УВАГА! Невідомі аргументи: {}"
 
-#: pikaur/args.py:841
+#: pikaur/args.py:863
 #, python-brace-format
 msgid "options {} can't be used together."
 msgstr "опції {} не можна використовувати разом."
 
-#: pikaur/args.py:849
+#: pikaur/args.py:871
 #, python-brace-format
 msgid "option {} can't be used without {}."
 msgid_plural "options {} can't be used without {}."
@@ -244,7 +256,7 @@ msgstr "Неможливо скопіювати з '{from_path}' до '{to_path}
 msgid "Can't get package name from PKGBUILD"
 msgstr "Неможливо отримати назву пакунка з PKGBUILD"
 
-#: pikaur/build.py:211 pikaur/print_department.py:710 pikaur/srcinfo.py:54
+#: pikaur/build.py:211 pikaur/print_department.py:708 pikaur/srcinfo.py:54
 #, python-brace-format
 msgid "Either `{prop1}` or `{prop2}` should be set"
 msgstr "Необхідно задати `{prop1}` або `{prop2}`"
@@ -416,7 +428,7 @@ msgid "f"
 msgstr ""
 
 #: pikaur/build.py:933 pikaur/build.py:953 pikaur/install_cli.py:602
-#: pikaur/main.py:213 pikaur/prompt.py:49
+#: pikaur/main.py:214 pikaur/prompt.py:49
 msgid "n"
 msgstr ""
 
@@ -448,7 +460,7 @@ msgstr "Перенесення опції налаштувань [{}]{}=\"{}\" �
 msgid "Migrating [{}]{}=\"{}\" config option to =\"{}\"..."
 msgstr "Перенесення опції налаштувань [{}]{}=\"{}\" до =\"{}\"..."
 
-#: pikaur/extras/dep_tree.py:149
+#: pikaur/extras/dep_tree.py:216
 #, python-brace-format
 msgid "{pkg} is not installed"
 msgstr "{pkg} не встановлено"
@@ -458,35 +470,35 @@ msgstr "{pkg} не встановлено"
 msgid "Package '{name}' going to be cloned into '{repo_path}'..."
 msgstr "Пакунок '{name}' буде клоновано до '{repo_path}' ..."
 
-#: pikaur/help_cli.py:57
+#: pikaur/help_cli.py:61
 msgid "No response from Pacman"
 msgstr "Немає відповіді від Pacman"
 
-#: pikaur/help_cli.py:62
+#: pikaur/help_cli.py:67
 msgid "Common pacman options:"
 msgstr "Стандартні опції pacman:"
 
-#: pikaur/help_cli.py:70
+#: pikaur/help_cli.py:75
 msgid "pikaur-specific operations:"
 msgstr "власні операції pikaur:"
 
-#: pikaur/help_cli.py:71
+#: pikaur/help_cli.py:76
 msgid "pikaur {-P --pkgbuild}    [options] [file(s)]"
 msgstr "pikaur {-P --pkgbuild}    [опції] [файл(и)]"
 
-#: pikaur/help_cli.py:72
+#: pikaur/help_cli.py:77
 msgid "pikaur {-G --getpkgbuild} [options] <package(s)>"
 msgstr "pikaur {-G --getpkgbuild} [опції] <пакунок(и)>"
 
-#: pikaur/help_cli.py:73
+#: pikaur/help_cli.py:78
 msgid "pikaur {-X --extras}      [options] [package(s)]"
 msgstr "pikaur {-X --extras}      [опції] [пакунок(и)]"
 
-#: pikaur/help_cli.py:77
+#: pikaur/help_cli.py:82
 msgid "usage:  pikaur {-P --pkgbuild} [options] <file(s)>"
 msgstr "використання: pikaur {-P --pkgbuild} [опції] <файл(и)>"
 
-#: pikaur/help_cli.py:79
+#: pikaur/help_cli.py:84
 msgid ""
 "All common pacman options as when doing `pacman -U <pkg_file>`. See `pacman "
 "-Uh`."
@@ -494,15 +506,15 @@ msgstr ""
 "Всі стандартні опції pacman відповідають виконанню `pacman -U "
 "<pkg_file>`.Дивіться `pacman -Uh`."
 
-#: pikaur/help_cli.py:84
+#: pikaur/help_cli.py:89
 msgid "usage:  pikaur {-G --getpkgbuild} [options] <package(s)>"
 msgstr "використання: pikaur {-G --getpkgbuild} [опції] <пакунок(и)>"
 
-#: pikaur/help_cli.py:88
+#: pikaur/help_cli.py:93
 msgid "usage:  pikaur {-X --extras} [options] [package(s)]"
 msgstr "використання: pikaur {-X --extras} [опції]  [пакунок(и)]"
 
-#: pikaur/help_cli.py:95
+#: pikaur/help_cli.py:101
 msgid "Pikaur-specific options:"
 msgstr "Опції pikaur:"
 
@@ -870,7 +882,7 @@ msgstr "відлагодження:"
 msgid "pikaur debug:"
 msgstr "відлагодження pikaur"
 
-#: pikaur/main.py:195
+#: pikaur/main.py:196
 #, python-brace-format
 msgid ""
 "Please enter the number of the package(s) you want to install and press "
@@ -879,30 +891,30 @@ msgstr ""
 "Введіть номер пакунка(ів), який(і) ви хочете встановити, і натисніть [Enter] "
 "(типово={}):"
 
-#: pikaur/main.py:205
+#: pikaur/main.py:206
 #, python-brace-format
 msgid "invalid value: {} is not between {} and {}"
 msgstr "неправильне значення: {} має бути між {} і {}"
 
-#: pikaur/main.py:215
+#: pikaur/main.py:216
 #, python-brace-format
 msgid "invalid number: {}"
 msgstr "неправильний номер: {}"
 
-#: pikaur/main.py:255
+#: pikaur/main.py:256
 msgid "User ID should be set if running Pikaur as root."
 msgstr ""
 
-#: pikaur/main.py:280
+#: pikaur/main.py:283
 msgid "no package(s) specified"
 msgstr "не вказано пакунок(и)"
 
-#: pikaur/main.py:381
+#: pikaur/main.py:385
 #, python-brace-format
 msgid "AUR repos dir has been moved from '{old}' to '{new}'."
 msgstr "Каталог репозиторію AUR було переміщено з '{old}' до '{new}'."
 
-#: pikaur/main.py:430
+#: pikaur/main.py:434
 msgid "pikaur requires Python >= 3.7 to run."
 msgstr "pikaur потребує Python >= 3.7 для запуску."
 
@@ -911,12 +923,12 @@ msgstr "pikaur потребує Python >= 3.7 для запуску."
 # This file is distributed under the same license as the pikaur package.
 # Drommer <drommer@github.com>, 2025.
 #
-#: pikaur/main.py:443 pikaur/main.py:457
+#: pikaur/main.py:447 pikaur/main.py:461
 msgid ""
 msgstr ""
 "Project-Id-Version: pikaur\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 14:14+0100\n"
+"POT-Creation-Date: 2026-12-25 15:19+0100\n"
 "PO-Revision-Date: 2025-04-15 20:20+0200\n"
 "Last-Translator: Serhii Starovoitov <drommer.94@gmail.com>\n"
 "Language-Team: Ukrainian <uk@li.org>\n"
@@ -927,7 +939,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Gtranslator 3.32.1\n"
 
-#: pikaur/main.py:467
+#: pikaur/main.py:471
 #, python-brace-format
 msgid ""
 "{privilege_escalation_tool} is not part of minimal Arch default setup, be "
@@ -972,19 +984,19 @@ msgstr "виконуваний файл не знайдено"
 msgid "Can't change owner to {user_id}:{group_id}: {exc}"
 msgstr "Не вдалося змінити власника на {user_id}: {exc}"
 
-#: pikaur/pacman.py:302
+#: pikaur/pacman.py:306
 msgid "Reading local package database..."
 msgstr "Читання локальної бази даних пакунків..."
 
-#: pikaur/pacman.py:361
+#: pikaur/pacman.py:365
 msgid "Reading repository package databases..."
 msgstr "Читання баз даних пакунків з репозиторіїв..."
 
-#: pikaur/pacman.py:594
+#: pikaur/pacman.py:598
 msgid "Dependencies can't be satisfied for the following packages:"
 msgstr "Неможливо встановити залежності для наступних пакунків:"
 
-#: pikaur/pacman.py:601
+#: pikaur/pacman.py:605
 msgid "Because of:"
 msgstr "Через:"
 
@@ -1025,140 +1037,140 @@ msgid_plural "Following packages cannot be found in AUR:"
 msgstr[0] "Цей пакунок не знайдено в AUR:"
 msgstr[1] "Ці пакунки не знайдені в AUR:"
 
-#: pikaur/print_department.py:224
+#: pikaur/print_department.py:222
 #, python-brace-format
 msgid "for {pkg}"
 msgstr "для пакунка {pkg}"
 
-#: pikaur/print_department.py:238
+#: pikaur/print_department.py:236
 msgid "as dep"
 msgstr "як залежність"
 
-#: pikaur/print_department.py:240
+#: pikaur/print_department.py:238
 msgid "as opt dep"
 msgstr "як необов'язкова залежність"
 
-#: pikaur/print_department.py:243
+#: pikaur/print_department.py:241
 msgid "explicit"
 msgstr "явно"
 
-#: pikaur/print_department.py:274
+#: pikaur/print_department.py:272
 #, python-brace-format
 msgid "{grp} group"
 msgid_plural "{grp} groups"
 msgstr[0] "Група {grp}"
 msgstr[1] "Групи {grp}"
 
-#: pikaur/print_department.py:298
+#: pikaur/print_department.py:296
 #, python-brace-format
 msgid "({} days old)"
 msgstr "({} днів тому)"
 
-#: pikaur/print_department.py:304
+#: pikaur/print_department.py:302
 msgid "orphaned"
 msgstr "осиротілий"
 
-#: pikaur/print_department.py:317 pikaur/print_department.py:907
+#: pikaur/print_department.py:315 pikaur/print_department.py:905
 msgid "outofdate"
 msgstr "застарілий"
 
-#: pikaur/print_department.py:367
+#: pikaur/print_department.py:365
 #, python-brace-format
 msgid "required by {pkg}"
 msgstr "необхідний для {pkg}"
 
-#: pikaur/print_department.py:371
+#: pikaur/print_department.py:369
 #, python-brace-format
 msgid "optional for {pkg}"
 msgstr "необов'язковий для {pkg}"
 
-#: pikaur/print_department.py:502
+#: pikaur/print_department.py:500
 msgid "WARNING about package installation:"
 msgid_plural "WARNING about packages installation:"
 msgstr[0] "ПОПЕРЕДЖЕННЯ щодо встановлення пакунка:"
 msgstr[1] "ПОПЕРЕДЖЕННЯ щодо встановлення пакунків:"
 
-#: pikaur/print_department.py:519
+#: pikaur/print_department.py:517
 msgid "Repository package suggested as a replacement:"
 msgid_plural "Repository packages suggested as a replacement:"
 msgstr[0] "Пакунок з офіційного репозиторію запропоновано в якості заміни:"
 msgstr[1] "Пакунки з офіційних репозиторіїв запропоновані в якості заміни:"
 
-#: pikaur/print_department.py:532
+#: pikaur/print_department.py:530
 msgid "Third-party repository package suggested as a replacement:"
 msgid_plural "Third-party repository packages suggested as a replacement:"
 msgstr[0] "Пакунок зі стороннього репозиторію запропоновано в якості заміни:"
 msgstr[1] "Пакунки зі сторонніх репозиторіїв запропоновані в якості заміни:"
 
-#: pikaur/print_department.py:547
+#: pikaur/print_department.py:545
 msgid "Repository package will be installed:"
 msgid_plural "Repository packages will be installed:"
 msgstr[0] "Буде встановлено пакунок з офіційного репозиторію:"
 msgstr[1] "Будуть встановлені пакунки з офіційних репозиторіїв:"
 
-#: pikaur/print_department.py:560
+#: pikaur/print_department.py:558
 msgid "New dependency will be installed from repository:"
 msgid_plural "New dependencies will be installed from repository:"
 msgstr[0] "Буде встановлено ​​нову залежність з офіційного репозиторію:"
 msgstr[1] "Будуть встановлені нові залежності з офіційних репозиторіїв:"
 
-#: pikaur/print_department.py:575
+#: pikaur/print_department.py:573
 msgid "Third-party repository package will be installed:"
 msgid_plural "Third-party repository packages will be installed:"
 msgstr[0] "Буде встановлено пакунок зі стороннього репозиторію:"
 msgstr[1] "Будуть встановлені пакунки зі сторонніх репозиторіїв:"
 
-#: pikaur/print_department.py:589
+#: pikaur/print_department.py:587
 msgid "New dependency will be installed from third-party repository:"
 msgid_plural "New dependencies will be installed from third-party repository:"
 msgstr[0] "Буде встановлено нову залежність зі стороннього репозиторію:"
 msgstr[1] "Будуть встановлені нові залежності зі сторонніх репозиторіїв:"
 
-#: pikaur/print_department.py:604
+#: pikaur/print_department.py:602
 msgid "AUR package will be installed:"
 msgid_plural "AUR packages will be installed:"
 msgstr[0] "Буде встановлено пакунок з AUR:"
 msgstr[1] "Будуть встановлені пакунки з AUR:"
 
-#: pikaur/print_department.py:618
+#: pikaur/print_department.py:616
 msgid "New dependency will be installed from AUR:"
 msgid_plural "New dependencies will be installed from AUR:"
 msgstr[0] "Буде встановлено нову залежність з AUR:"
 msgstr[1] "Будуть встановлені нові залежності з AUR:"
 
-#: pikaur/print_department.py:635
+#: pikaur/print_department.py:633
 msgid "Total Download Size:"
 msgstr "Загальний обсяг для завантаження:"
 
-#: pikaur/print_department.py:638
+#: pikaur/print_department.py:636
 msgid "Total Installed Size:"
 msgstr "Загальний обсяг після встановлення:"
 
-#: pikaur/print_department.py:722
+#: pikaur/print_department.py:720
 #, python-brace-format
 msgid "Ignoring package update {}"
 msgstr "Ігнорування оновлення пакунка {}"
 
-#: pikaur/print_department.py:730
+#: pikaur/print_department.py:728
 #, python-brace-format
 msgid "Ignoring package {}"
 msgstr "Ігнорування пакунка {}"
 
-#: pikaur/print_department.py:755
+#: pikaur/print_department.py:753
 #, python-brace-format
 msgid "{name} {version} AUR package marked as 'outofdate' - skipping"
 msgstr "Пакунок {name} {version} з AUR позначено як застарілий - пропускається"
 
-#: pikaur/print_department.py:764
+#: pikaur/print_department.py:762
 msgid "Stable versions of the following devel packages have newer versions:"
 msgstr "Стабільні версії наступних пакунків мають новіші версії:"
 
-#: pikaur/print_department.py:876
+#: pikaur/print_department.py:874
 #, python-brace-format
 msgid "[installed: {version}]"
 msgstr "[встановлено: {version}]"
 
-#: pikaur/print_department.py:880
+#: pikaur/print_department.py:878
 msgid "[installed]"
 msgstr "[встановлено]"
 

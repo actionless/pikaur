@@ -44,187 +44,199 @@ msgstr "a következő argumentumok egyikének megadása szükséges: %s"
 msgid "error:"
 msgstr "hiba:"
 
-#: pikaur/args.py:174
+#: pikaur/args.py:183
 msgid "use pacman-cli-based fallback alpm database reader"
 msgstr "pacman-cli alapú tartalék ALPM-adatbázis-olvasó használata"
 
-#: pikaur/args.py:185
+#: pikaur/args.py:194
 msgid "query packages from AUR only"
 msgstr "csomagok lekérdezése csak az AUR-tárolóból"
 
-#: pikaur/args.py:192
+#: pikaur/args.py:201
 msgid "don't remove build dir after the build"
 msgstr "összeállítási könyvtár megőrzése az összeállítás után"
 
-#: pikaur/args.py:196
+#: pikaur/args.py:205
 msgid "don't remove build dependencies between and after the builds"
 msgstr "összeállítási függőségek megőrzése az összeállítások közben és után"
 
-#: pikaur/args.py:199 pikaur/args.py:245
+#: pikaur/args.py:208 pikaur/args.py:254
 msgid "query packages from repository only"
 msgstr "csomagok lekérdezése csak a tárolóból"
 
-#: pikaur/args.py:203
+#: pikaur/args.py:212
 msgid "don't prompt to edit PKGBUILDs and other build files"
 msgstr ""
 "rákérdezés kihagyása a PKGBUILD-fájlok és egyéb összeállítási fájlok "
 "szerkesztésére"
 
-#: pikaur/args.py:207
+#: pikaur/args.py:216
 msgid "prompt to edit PKGBUILDs and other build files"
 msgstr ""
 "rákérdezés a PKGBUILD-fájlok és egyéb összeállítási fájlok szerkesztésére"
 
-#: pikaur/args.py:211
+#: pikaur/args.py:220
 msgid "always rebuild AUR packages"
 msgstr "AUR-csomagok újraösszeállítása minden esetben"
 
-#: pikaur/args.py:215
+#: pikaur/args.py:224
 msgid "skip failed builds"
 msgstr "sikertelen összeállítások kihagyása"
 
-#: pikaur/args.py:219
+#: pikaur/args.py:228
 msgid "hide build log"
 msgstr "összeállítási napló elrejtése"
 
-#: pikaur/args.py:223
+#: pikaur/args.py:232
 msgid "don't pull already cloned PKGBUILD"
 msgstr "a már klónozott PKGBUILD-fájlok lekérdezésének kihagyása"
 
-#: pikaur/args.py:230
+#: pikaur/args.py:239
 msgid "search only in package names"
 msgstr "keresés csak a csomagnevekben"
 
-#: pikaur/args.py:234
+#: pikaur/args.py:243
 msgid "don't prompt to show the build files diff"
 msgstr ""
 "rákérdezés kihagyása az összeállítási fájlok összehasonlításainak "
 "megjelenítésére"
 
-#: pikaur/args.py:238
+#: pikaur/args.py:247
 msgid "ignore AUR packages' updates which marked 'outofdate'"
 msgstr ""
 "a(z) „elavult” jelölésű AUR-csomagok frissítéseinek figyelmen kívül hagyása"
 
-#: pikaur/args.py:252
+#: pikaur/args.py:261
 msgid "download also AUR dependencies"
 msgstr "letöltés az AUR-függőségekkel együtt"
 
-#: pikaur/args.py:259
+#: pikaur/args.py:268
 msgid "install built package"
 msgstr "összeállított csomag telepítése"
 
-#: pikaur/args.py:267
+#: pikaur/args.py:276
 msgid "visualize package dependency tree"
 msgstr "csomag függőségi fájának megjelenítése"
 
-#: pikaur/args.py:271
+#: pikaur/args.py:281
+#, fuzzy
+msgid "visualize package requirements tree"
+msgstr "csomag függőségi fájának megjelenítése"
+
+#: pikaur/args.py:285
 msgid "less verbose output"
 msgstr "kevésbé részletes kimenet"
 
-#: pikaur/args.py:278
+#: pikaur/args.py:292
+#, python-brace-format
+msgid ""
+"pika-print message in decorated balloon. See `{pikaur} -Xsh` for more "
+"options."
+msgstr ""
+
+#: pikaur/args.py:299
 msgid "print spawned by pikaur subshell commands"
 msgstr "a pikaur által indított al-parancsértelmező parancsok kiírása"
 
-#: pikaur/args.py:282
+#: pikaur/args.py:303
 msgid "show only debug messages specific to pikaur"
 msgstr "csak a pikaur saját hibakeresési üzeneteinek megjelenítése"
 
-#: pikaur/args.py:316
+#: pikaur/args.py:337
 msgid "alternative home directory location"
 msgstr "alternatív home könyvtár helye"
 
-#: pikaur/args.py:322
+#: pikaur/args.py:343
 msgid "alternative package cache directory location"
 msgstr "alternatív könyvtár helye a csomag-gyorsítótárhoz"
 
-#: pikaur/args.py:328
+#: pikaur/args.py:349
 msgid "alternative configuration file directory location"
 msgstr "alternatív könyvtár helye a konfigurációs fájlokhoz"
 
-#: pikaur/args.py:334
+#: pikaur/args.py:355
 msgid "alternative database directory location"
 msgstr "alternatív adatbázis-könyvtár helye"
 
-#: pikaur/args.py:340
+#: pikaur/args.py:361
 msgid "preserve environment variables (comma-separated) or '*' to preserve all"
 msgstr ""
 "környezeti változók megőrzése (vesszővel elválasztva) vagy „*” az összes "
 "megőrzéséhez"
 
-#: pikaur/args.py:346
+#: pikaur/args.py:367
 msgid "override path to pacman executable"
 msgstr "pacman futtatható fájl elérési útjának felülbírálása"
 
-#: pikaur/args.py:355
+#: pikaur/args.py:376
 msgid "override path to pacman-conf executable"
 msgstr "pacman-conf futtatható fájl elérési útjának felülbírálása"
 
-#: pikaur/args.py:368
+#: pikaur/args.py:389
 msgid "cli args to pass to makepkg"
 msgstr "a makepkg részére átadandó parancssori argumentumok"
 
-#: pikaur/args.py:374
+#: pikaur/args.py:395
 msgid "path to custom makepkg config"
 msgstr "egyedi makepkg konfigurációs fájl útvonala"
 
-#: pikaur/args.py:380
+#: pikaur/args.py:401
 msgid "override path to makepkg executable"
 msgstr "makepkg futtatható fájl elérési útjának felülbírálása"
 
-#: pikaur/args.py:386
+#: pikaur/args.py:407
 msgid "path to custom pikaur config"
 msgstr "egyéni pikaur konfigurációs fájl elérési útvonala"
 
-#: pikaur/args.py:392
+#: pikaur/args.py:413
 msgid "set GnuPG home directory used when validating package sources"
 msgstr "csomagforrások ellenőrzésekor használt GnuPG home könyvtár beállítása"
 
-#: pikaur/args.py:407
+#: pikaur/args.py:428
 msgid "path where to clone PKGBUILDs"
 msgstr "elérési útvonal, ahová a PKGBUILD-fájlok lesznek klónozva"
 
-#: pikaur/args.py:424
+#: pikaur/args.py:445
 msgid "user ID to run makepkg if pikaur started from root"
 msgstr ""
 "felhasználói azonosító (UID) a makepkg futtatásához, ha a pikaur "
 "rendszergazdaként indult"
 
-#: pikaur/args.py:428
+#: pikaur/args.py:449
 msgid "group ID to run makepkg if pikaur started from root"
 msgstr ""
 "csoportazonosító (GID) a makepkg futtatásához, ha a pikaur rendszergazdaként "
 "indult"
 
-#: pikaur/args.py:432
+#: pikaur/args.py:453
 #, fuzzy
 msgid "how many simultaneous API queries to do from AUR"
 msgstr "az AUR-tárolóból végzett git-klónozások/-lekérdezések száma"
 
-#: pikaur/args.py:437
+#: pikaur/args.py:458
 #, fuzzy
 msgid "how many simultaneous git-clones/pulls to do from AUR"
 msgstr "az AUR-tárolóból végzett git-klónozások/-lekérdezések száma"
 
-#: pikaur/args.py:446
+#: pikaur/args.py:467
 msgid "dependency tree level"
 msgstr "függőségi fa szintje"
 
-#: pikaur/args.py:492
+#: pikaur/args.py:513
 msgid "always sysupgrade '-git', '-svn' and other dev packages"
 msgstr "a „-git”, „-svn” és egyéb fejlesztői csomagok mindig frissüljenek"
 
-#: pikaur/args.py:632
+#: pikaur/args.py:654
 #, python-brace-format
 msgid "WARNING, unknown args: {}"
 msgstr "FIGYELEM! Ismeretlen argumentumok: {}"
 
-#: pikaur/args.py:841
+#: pikaur/args.py:863
 #, python-brace-format
 msgid "options {} can't be used together."
 msgstr "a következő kapcsolók nem használhatók együtt: {}"
 
-#: pikaur/args.py:849
+#: pikaur/args.py:871
 #, python-brace-format
 msgid "option {} can't be used without {}."
 msgid_plural "options {} can't be used without {}."
@@ -250,7 +262,7 @@ msgstr "Nem sikerült a másolás innen: „{from_path}” ide: „{to_path}”.
 msgid "Can't get package name from PKGBUILD"
 msgstr "Nem sikerült lekérni a csomag nevét a PKGBUILD-fájlból"
 
-#: pikaur/build.py:211 pikaur/print_department.py:710 pikaur/srcinfo.py:54
+#: pikaur/build.py:211 pikaur/print_department.py:708 pikaur/srcinfo.py:54
 #, python-brace-format
 msgid "Either `{prop1}` or `{prop2}` should be set"
 msgstr "Vagy a(z) `{prop1}`, vagy a(z) `{prop2}` beállítása szükséges"
@@ -427,7 +439,7 @@ msgid "f"
 msgstr "f"
 
 #: pikaur/build.py:933 pikaur/build.py:953 pikaur/install_cli.py:602
-#: pikaur/main.py:213 pikaur/prompt.py:49
+#: pikaur/main.py:214 pikaur/prompt.py:49
 msgid "n"
 msgstr "n"
 
@@ -465,7 +477,7 @@ msgid "Migrating [{}]{}=\"{}\" config option to =\"{}\"..."
 msgstr ""
 "A(z) [{}]{}=„{}” konfigurációs kapcsoló átköltöztetése a következőre: =„{}”…"
 
-#: pikaur/extras/dep_tree.py:149
+#: pikaur/extras/dep_tree.py:216
 #, python-brace-format
 msgid "{pkg} is not installed"
 msgstr "A(z) {pkg} nincs telepítve"
@@ -476,35 +488,35 @@ msgid "Package '{name}' going to be cloned into '{repo_path}'..."
 msgstr ""
 "A(z) „{name}” csomag klónozásra kerül a következő könyvtárba: „{repo_path}”…"
 
-#: pikaur/help_cli.py:57
+#: pikaur/help_cli.py:61
 msgid "No response from Pacman"
 msgstr "A pacman nem válaszol"
 
-#: pikaur/help_cli.py:62
+#: pikaur/help_cli.py:67
 msgid "Common pacman options:"
 msgstr "Általános pacman kapcsolók:"
 
-#: pikaur/help_cli.py:70
+#: pikaur/help_cli.py:75
 msgid "pikaur-specific operations:"
 msgstr "A pikaur saját műveletei:"
 
-#: pikaur/help_cli.py:71
+#: pikaur/help_cli.py:76
 msgid "pikaur {-P --pkgbuild}    [options] [file(s)]"
 msgstr "pikaur {-P --pkgbuild}    [kapcsolók] [fájl(ok)]"
 
-#: pikaur/help_cli.py:72
+#: pikaur/help_cli.py:77
 msgid "pikaur {-G --getpkgbuild} [options] <package(s)>"
 msgstr "pikaur {-G --getpkgbuild} [kapcsolók] <csomag(ok)>"
 
-#: pikaur/help_cli.py:73
+#: pikaur/help_cli.py:78
 msgid "pikaur {-X --extras}      [options] [package(s)]"
 msgstr "pikaur {-X --extras}      [kapcsolók] [csomag(ok)]"
 
-#: pikaur/help_cli.py:77
+#: pikaur/help_cli.py:82
 msgid "usage:  pikaur {-P --pkgbuild} [options] <file(s)>"
 msgstr "használat:  pikaur {-P --pkgbuild} [kapcsolók] <fájl(ok)>"
 
-#: pikaur/help_cli.py:79
+#: pikaur/help_cli.py:84
 msgid ""
 "All common pacman options as when doing `pacman -U <pkg_file>`. See `pacman "
 "-Uh`."
@@ -512,15 +524,15 @@ msgstr ""
 "Minden általános pacman kapcsoló, mint a `pacman -U <pkg_file>` esetén. "
 "Tekintse meg: `pacman -Uh`."
 
-#: pikaur/help_cli.py:84
+#: pikaur/help_cli.py:89
 msgid "usage:  pikaur {-G --getpkgbuild} [options] <package(s)>"
 msgstr "használat:  pikaur {-G --getpkgbuild} [kapcsolók] <csomag(ok)>"
 
-#: pikaur/help_cli.py:88
+#: pikaur/help_cli.py:93
 msgid "usage:  pikaur {-X --extras} [options] [package(s)]"
 msgstr "használat:  pikaur {-X --extras} [kapcsolók] [csomag(ok)]"
 
-#: pikaur/help_cli.py:95
+#: pikaur/help_cli.py:101
 msgid "Pikaur-specific options:"
 msgstr "A pikaur saját kapcsolói:"
 
@@ -900,7 +912,7 @@ msgstr "hibakeresés:"
 msgid "pikaur debug:"
 msgstr "pikaur hibakeresés:"
 
-#: pikaur/main.py:195
+#: pikaur/main.py:196
 #, python-brace-format
 msgid ""
 "Please enter the number of the package(s) you want to install and press "
@@ -909,34 +921,34 @@ msgstr ""
 "Adja meg a telepítendő csomag(ok) sorszámát, majd nyomja meg az [Enter] "
 "billentyűt (alapértelmezett={}):"
 
-#: pikaur/main.py:205
+#: pikaur/main.py:206
 #, python-brace-format
 msgid "invalid value: {} is not between {} and {}"
 msgstr "érvénytelen érték: {} nincs {} és {} között"
 
-#: pikaur/main.py:215
+#: pikaur/main.py:216
 #, python-brace-format
 msgid "invalid number: {}"
 msgstr "érvénytelen szám: {}"
 
-#: pikaur/main.py:255
+#: pikaur/main.py:256
 msgid "User ID should be set if running Pikaur as root."
 msgstr ""
 "A felhasználói azonosító (UID) megadása szükséges, ha a pikaurt "
 "rendszergazdaként futtatja."
 
-#: pikaur/main.py:280
+#: pikaur/main.py:283
 msgid "no package(s) specified"
 msgstr "nincs csomag megadva"
 
-#: pikaur/main.py:381
+#: pikaur/main.py:385
 #, python-brace-format
 msgid "AUR repos dir has been moved from '{old}' to '{new}'."
 msgstr ""
 "Az AUR-tárolók könyvtára át lett helyezve a(z) „{old}” helyről a "
 "következőre: „{new}”."
 
-#: pikaur/main.py:430
+#: pikaur/main.py:434
 msgid "pikaur requires Python >= 3.7 to run."
 msgstr "a pikaur futtatásához Python >= 3.7 verzió szükséges."
 
@@ -945,12 +957,12 @@ msgstr "a pikaur futtatásához Python >= 3.7 verzió szükséges."
 # This file is distributed under the same license as the PIKAUR package.
 # Automatically generated, 2026
 #
-#: pikaur/main.py:443 pikaur/main.py:457
+#: pikaur/main.py:447 pikaur/main.py:461
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 14:14+0100\n"
+"POT-Creation-Date: 2026-12-25 15:19+0100\n"
 "PO-Revision-Date: 2026-12-06 18:50+0100\n"
 "Last-Translator: summoner <summoner@disroot.org>\n"
 "Language-Team: none\n"
@@ -961,7 +973,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.10\n"
 
-#: pikaur/main.py:467
+#: pikaur/main.py:471
 #, python-brace-format
 msgid ""
 "{privilege_escalation_tool} is not part of minimal Arch default setup, be "
@@ -1008,19 +1020,19 @@ msgstr ""
 "Nem sikerült módosítani a tulajdonost a következőre: {user_id}:{group_id}: "
 "{exc}"
 
-#: pikaur/pacman.py:302
+#: pikaur/pacman.py:306
 msgid "Reading local package database..."
 msgstr "Helyi csomagadatbázis olvasása…"
 
-#: pikaur/pacman.py:361
+#: pikaur/pacman.py:365
 msgid "Reading repository package databases..."
 msgstr "Tárolói csomagadatbázisok olvasása…"
 
-#: pikaur/pacman.py:594
+#: pikaur/pacman.py:598
 msgid "Dependencies can't be satisfied for the following packages:"
 msgstr "Nem teljesíthetők a következő csomagok függőségei:"
 
-#: pikaur/pacman.py:601
+#: pikaur/pacman.py:605
 msgid "Because of:"
 msgstr "A következő okból:"
 
@@ -1061,66 +1073,66 @@ msgid_plural "Following packages cannot be found in AUR:"
 msgstr[0] "Nem található a következő csomag az AUR-tárolóban:"
 msgstr[1] "A következő csomagok nem találhatók az AUR-tárolóban:"
 
-#: pikaur/print_department.py:224
+#: pikaur/print_department.py:222
 #, python-brace-format
 msgid "for {pkg}"
 msgstr "a következőhöz: {pkg}"
 
-#: pikaur/print_department.py:238
+#: pikaur/print_department.py:236
 msgid "as dep"
 msgstr "függőségként"
 
-#: pikaur/print_department.py:240
+#: pikaur/print_department.py:238
 msgid "as opt dep"
 msgstr "nem kötelező függőségként"
 
-#: pikaur/print_department.py:243
+#: pikaur/print_department.py:241
 msgid "explicit"
 msgstr "kifejezetten"
 
-#: pikaur/print_department.py:274
+#: pikaur/print_department.py:272
 #, python-brace-format
 msgid "{grp} group"
 msgid_plural "{grp} groups"
 msgstr[0] "{grp} csoport"
 msgstr[1] "{grp} csoport"
 
-#: pikaur/print_department.py:298
+#: pikaur/print_department.py:296
 #, python-brace-format
 msgid "({} days old)"
 msgstr "({} napos)"
 
-#: pikaur/print_department.py:304
+#: pikaur/print_department.py:302
 msgid "orphaned"
 msgstr "árva"
 
-#: pikaur/print_department.py:317 pikaur/print_department.py:907
+#: pikaur/print_department.py:315 pikaur/print_department.py:905
 msgid "outofdate"
 msgstr "elavult"
 
-#: pikaur/print_department.py:367
+#: pikaur/print_department.py:365
 #, python-brace-format
 msgid "required by {pkg}"
 msgstr "szükséges a következőhöz: {pkg}"
 
-#: pikaur/print_department.py:371
+#: pikaur/print_department.py:369
 #, python-brace-format
 msgid "optional for {pkg}"
 msgstr "nem kötelező a következőhöz: {pkg}"
 
-#: pikaur/print_department.py:502
+#: pikaur/print_department.py:500
 msgid "WARNING about package installation:"
 msgid_plural "WARNING about packages installation:"
 msgstr[0] "FIGYELMEZTETÉS a csomag telepítésével kapcsolatban:"
 msgstr[1] "FIGYELMEZTETÉS a csomagok telepítésével kapcsolatban:"
 
-#: pikaur/print_department.py:519
+#: pikaur/print_department.py:517
 msgid "Repository package suggested as a replacement:"
 msgid_plural "Repository packages suggested as a replacement:"
 msgstr[0] "Tárolóbeli csomag használata javasolt helyettesítésképpen:"
 msgstr[1] "Tárolóbeli csomagok használata javasolt helyettesítésképpen:"
 
-#: pikaur/print_department.py:532
+#: pikaur/print_department.py:530
 msgid "Third-party repository package suggested as a replacement:"
 msgid_plural "Third-party repository packages suggested as a replacement:"
 msgstr[0] ""
@@ -1130,76 +1142,76 @@ msgstr[1] ""
 "Harmadik féltől származó tárolóbeli csomagok használata javasolt "
 "helyettesítésképpen:"
 
-#: pikaur/print_department.py:547
+#: pikaur/print_department.py:545
 msgid "Repository package will be installed:"
 msgid_plural "Repository packages will be installed:"
 msgstr[0] "Tárolóbeli csomag lesz telepítve:"
 msgstr[1] "Tárolóbeli csomagok lesznek telepítve:"
 
-#: pikaur/print_department.py:560
+#: pikaur/print_department.py:558
 msgid "New dependency will be installed from repository:"
 msgid_plural "New dependencies will be installed from repository:"
 msgstr[0] "Új függőség lesz telepítve a tárolóból:"
 msgstr[1] "Új függőségek lesznek telepítve a tárolóból:"
 
-#: pikaur/print_department.py:575
+#: pikaur/print_department.py:573
 msgid "Third-party repository package will be installed:"
 msgid_plural "Third-party repository packages will be installed:"
 msgstr[0] "Harmadik féltől származó tárolóbeli csomag lesz telepítve:"
 msgstr[1] "Harmadik féltől származó tárolóbeli csomagok lesznek telepítve:"
 
-#: pikaur/print_department.py:589
+#: pikaur/print_department.py:587
 msgid "New dependency will be installed from third-party repository:"
 msgid_plural "New dependencies will be installed from third-party repository:"
 msgstr[0] "Új függőség lesz telepítve harmadik féltől származó tárolóból:"
 msgstr[1] "Új függőségek lesznek telepítve harmadik féltől származó tárolóból:"
 
-#: pikaur/print_department.py:604
+#: pikaur/print_department.py:602
 msgid "AUR package will be installed:"
 msgid_plural "AUR packages will be installed:"
 msgstr[0] "AUR-csomag lesz telepítve:"
 msgstr[1] "AUR-csomagok lesznek telepítve:"
 
-#: pikaur/print_department.py:618
+#: pikaur/print_department.py:616
 msgid "New dependency will be installed from AUR:"
 msgid_plural "New dependencies will be installed from AUR:"
 msgstr[0] "Új függőség lesz telepítve az AUR-tárolóból:"
 msgstr[1] "Új függőségek lesznek telepítve az AUR-tárolóból:"
 
-#: pikaur/print_department.py:635
+#: pikaur/print_department.py:633
 msgid "Total Download Size:"
 msgstr "Teljes letöltési méret:"
 
-#: pikaur/print_department.py:638
+#: pikaur/print_department.py:636
 msgid "Total Installed Size:"
 msgstr "Teljes telepített méret:"
 
-#: pikaur/print_department.py:722
+#: pikaur/print_department.py:720
 #, python-brace-format
 msgid "Ignoring package update {}"
 msgstr "A(z) {} csomagfrissítés figyelmen kívül hagyása"
 
-#: pikaur/print_department.py:730
+#: pikaur/print_department.py:728
 #, python-brace-format
 msgid "Ignoring package {}"
 msgstr "A(z) {} csomag figyelmen kívül hagyása"
 
-#: pikaur/print_department.py:755
+#: pikaur/print_department.py:753
 #, python-brace-format
 msgid "{name} {version} AUR package marked as 'outofdate' - skipping"
 msgstr "A(z) {name} {version} AUR-csomag „elavult” jelölésű - kihagyás"
 
-#: pikaur/print_department.py:764
+#: pikaur/print_department.py:762
 msgid "Stable versions of the following devel packages have newer versions:"
 msgstr ""
 "Újabb változat érhető el a következő fejlesztői csomagok stabil verzióiból:"
 
-#: pikaur/print_department.py:876
+#: pikaur/print_department.py:874
 #, python-brace-format
 msgid "[installed: {version}]"
 msgstr "[telepítve: {version}]"
 
-#: pikaur/print_department.py:880
+#: pikaur/print_department.py:878
 msgid "[installed]"
 msgstr "[telepítve]"
 

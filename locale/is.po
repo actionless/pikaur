@@ -39,7 +39,7 @@ msgstr ""
 msgid "one of the arguments %s is required"
 msgstr ""
 
-#: pikaur/args.py:131 pikaur/config.py:59 pikaur/pikaprint.py:240
+#: pikaur/args.py:131 pikaur/config.py:61 pikaur/pikaprint.py:240
 msgid "error:"
 msgstr "Villa:"
 
@@ -127,90 +127,94 @@ msgstr ""
 msgid "show only debug messages specific to pikaur"
 msgstr ""
 
-#: pikaur/args.py:315
+#: pikaur/args.py:316
 msgid "alternative home directory location"
 msgstr ""
 
-#: pikaur/args.py:321
+#: pikaur/args.py:322
 msgid "alternative package cache directory location"
 msgstr ""
 
-#: pikaur/args.py:327
+#: pikaur/args.py:328
 msgid "alternative configuration file directory location"
 msgstr ""
 
-#: pikaur/args.py:333
+#: pikaur/args.py:334
 msgid "alternative database directory location"
 msgstr ""
 
-#: pikaur/args.py:339
+#: pikaur/args.py:340
 msgid "preserve environment variables (comma-separated) or '*' to preserve all"
 msgstr ""
 
-#: pikaur/args.py:345
+#: pikaur/args.py:346
 msgid "override path to pacman executable"
 msgstr ""
 
-#: pikaur/args.py:354
+#: pikaur/args.py:355
 msgid "override path to pacman-conf executable"
 msgstr ""
 
-#: pikaur/args.py:367
+#: pikaur/args.py:368
 msgid "cli args to pass to makepkg"
 msgstr ""
 
-#: pikaur/args.py:373
+#: pikaur/args.py:374
 msgid "path to custom makepkg config"
 msgstr ""
 
-#: pikaur/args.py:379
+#: pikaur/args.py:380
 msgid "override path to makepkg executable"
 msgstr ""
 
-#: pikaur/args.py:385
+#: pikaur/args.py:386
 msgid "path to custom pikaur config"
 msgstr ""
 
-#: pikaur/args.py:391
+#: pikaur/args.py:392
 msgid "set GnuPG home directory used when validating package sources"
 msgstr ""
 
-#: pikaur/args.py:406
+#: pikaur/args.py:407
 msgid "path where to clone PKGBUILDs"
 msgstr ""
 
-#: pikaur/args.py:422
+#: pikaur/args.py:424
 msgid "user ID to run makepkg if pikaur started from root"
 msgstr ""
 
-#: pikaur/args.py:426
+#: pikaur/args.py:428
 msgid "group ID to run makepkg if pikaur started from root"
 msgstr ""
 
-#: pikaur/args.py:433
-msgid "how many git-clones/pulls to do from AUR"
+#: pikaur/args.py:432
+msgid "how many simultaneous API queries to do from AUR"
 msgstr ""
 
-#: pikaur/args.py:442
+#: pikaur/args.py:437
+msgid "how many simultaneous git-clones/pulls to do from AUR"
+msgstr ""
+
+#: pikaur/args.py:446
 msgid "dependency tree level"
 msgstr ""
 
-#: pikaur/args.py:488
+#: pikaur/args.py:492
 #, fuzzy
 msgid "always sysupgrade '-git', '-svn' and other dev packages"
 msgstr "sysupgrade '-git' og aðrir dev pakkar eru eldri enn 1 dagur"
 
-#: pikaur/args.py:627
+#: pikaur/args.py:632
 #, python-brace-format
 msgid "WARNING, unknown args: {}"
 msgstr ""
 
-#: pikaur/args.py:829
+#: pikaur/args.py:841
 #, python-brace-format
 msgid "options {} can't be used together."
 msgstr ""
 
-#: pikaur/args.py:837
+#: pikaur/args.py:849
 #, python-brace-format
 msgid "option {} can't be used without {}."
 msgid_plural "options {} can't be used without {}."
@@ -222,112 +226,112 @@ msgstr[1] ""
 msgid "Can't resolve dependencies for AUR package '{pkg}':"
 msgstr ""
 
-#: pikaur/build.py:102
+#: pikaur/build.py:101
 #, python-brace-format
 msgid "Can't create destination directory '{to_path}'."
 msgstr ""
 
-#: pikaur/build.py:131
+#: pikaur/build.py:130
 #, python-brace-format
 msgid "Can't copy '{from_path}' to '{to_path}'."
 msgstr ""
 
-#: pikaur/build.py:201
+#: pikaur/build.py:200
 msgid "Can't get package name from PKGBUILD"
 msgstr ""
 
-#: pikaur/build.py:212 pikaur/print_department.py:710 pikaur/srcinfo.py:55
+#: pikaur/build.py:211 pikaur/print_department.py:710 pikaur/srcinfo.py:54
 #, python-brace-format
 msgid "Either `{prop1}` or `{prop2}` should be set"
 msgstr ""
 
-#: pikaur/build.py:343
+#: pikaur/build.py:342
 #, python-brace-format
 msgid "Downloading the latest sources for a devel package {}"
 msgid_plural "Downloading the latest sources for devel packages {}"
 msgstr[0] "Niðurhleðsla af frumkóta í gángi fyrir devel pakkan {}"
 msgstr[1] "Niðurhleðsla af frumkóta í gángi fyrir devel pakka {}"
 
-#: pikaur/build.py:360
+#: pikaur/build.py:359
 msgid "failed to retrieve latest dev sources:"
 msgstr ""
 
-#: pikaur/build.py:367 pikaur/build.py:390 pikaur/build.py:907
-#: pikaur/build.py:938 pikaur/install_cli.py:359 pikaur/install_cli.py:367
-#: pikaur/install_cli.py:385 pikaur/install_cli.py:390
-#: pikaur/install_cli.py:801 pikaur/install_cli.py:816
+#: pikaur/build.py:366 pikaur/build.py:389 pikaur/build.py:906
+#: pikaur/build.py:937 pikaur/install_cli.py:374 pikaur/install_cli.py:382
+#: pikaur/install_cli.py:400 pikaur/install_cli.py:405
+#: pikaur/install_cli.py:816 pikaur/install_cli.py:831
 msgid "s"
 msgstr "h"
 
-#: pikaur/build.py:369 pikaur/build.py:391 pikaur/build.py:418
-#: pikaur/build.py:909 pikaur/build.py:939 pikaur/build.py:976
-#: pikaur/install_cli.py:359 pikaur/install_cli.py:385
-#: pikaur/install_cli.py:781 pikaur/install_cli.py:801
-#: pikaur/install_cli.py:822
+#: pikaur/build.py:368 pikaur/build.py:390 pikaur/build.py:417
+#: pikaur/build.py:908 pikaur/build.py:938 pikaur/build.py:975
+#: pikaur/install_cli.py:374 pikaur/install_cli.py:400
+#: pikaur/install_cli.py:796 pikaur/install_cli.py:816
+#: pikaur/install_cli.py:837
 msgid "a"
 msgstr "s"
 
-#: pikaur/build.py:373 pikaur/build.py:913 pikaur/install_cli.py:786
+#: pikaur/build.py:372 pikaur/build.py:912 pikaur/install_cli.py:801
 msgid "Try recovering?"
 msgstr "Prufa að endurétta?"
 
-#: pikaur/build.py:375
+#: pikaur/build.py:374
 msgid "[R] retry clone"
 msgstr ""
 
-#: pikaur/build.py:376 pikaur/build.py:921
+#: pikaur/build.py:375 pikaur/build.py:920
 #, fuzzy
 msgid "[d] delete build dir and try again"
 msgstr "[f] fjarlægja efnisskrá og klóna aftur"
 
-#: pikaur/build.py:377 pikaur/build.py:922 pikaur/install_cli.py:348
-#: pikaur/install_cli.py:375
+#: pikaur/build.py:376 pikaur/build.py:921 pikaur/install_cli.py:363
+#: pikaur/install_cli.py:390
 msgid "[e] edit PKGBUILD"
 msgstr ""
 
-#: pikaur/build.py:378
+#: pikaur/build.py:377
 msgid "[i] ignore the error"
 msgstr ""
 
-#: pikaur/build.py:380 pikaur/build.py:924
+#: pikaur/build.py:379 pikaur/build.py:923
 #, fuzzy
 msgid "[s] skip building this package"
 msgstr "[h] hoppa yfir pakka"
 
-#: pikaur/build.py:381 pikaur/build.py:925
+#: pikaur/build.py:380 pikaur/build.py:924
 #, fuzzy
 msgid "[a] abort building all the packages"
 msgstr "Mistókst að smíða eftirfarandi pakka:"
 
-#: pikaur/build.py:386 pikaur/build.py:395 pikaur/build.py:930
-#: pikaur/build.py:943 pikaur/install_cli.py:588 pikaur/install_cli.py:613
-#: pikaur/install_cli.py:627 pikaur/install_cli.py:800
-#: pikaur/install_cli.py:814
+#: pikaur/build.py:385 pikaur/build.py:394 pikaur/build.py:929
+#: pikaur/build.py:942 pikaur/install_cli.py:603 pikaur/install_cli.py:628
+#: pikaur/install_cli.py:642 pikaur/install_cli.py:815
+#: pikaur/install_cli.py:829
 msgid "r"
 msgstr "f"
 
-#: pikaur/build.py:387 pikaur/build.py:398 pikaur/build.py:936
-#: pikaur/build.py:960 pikaur/install_cli.py:799 pikaur/install_cli.py:805
+#: pikaur/build.py:386 pikaur/build.py:397 pikaur/build.py:935
+#: pikaur/build.py:959 pikaur/install_cli.py:814 pikaur/install_cli.py:820
 msgid "d"
 msgstr ""
 
-#: pikaur/build.py:388 pikaur/build.py:402 pikaur/build.py:937
-#: pikaur/build.py:963 pikaur/install_cli.py:359 pikaur/install_cli.py:361
-#: pikaur/install_cli.py:385 pikaur/install_cli.py:387
+#: pikaur/build.py:387 pikaur/build.py:401 pikaur/build.py:936
+#: pikaur/build.py:962 pikaur/install_cli.py:374 pikaur/install_cli.py:376
+#: pikaur/install_cli.py:400 pikaur/install_cli.py:402
 msgid "e"
 msgstr ""
 
-#: pikaur/build.py:389 pikaur/build.py:416 pikaur/build.py:935
-#: pikaur/build.py:957
+#: pikaur/build.py:388 pikaur/build.py:415 pikaur/build.py:934
+#: pikaur/build.py:956
 msgid "i"
 msgstr ""
 
-#: pikaur/build.py:524
+#: pikaur/build.py:523
 #, python-brace-format
 msgid "Installing already built dependencies for {}"
 msgstr "Set upp smíðuð ákvæði fyrir {}"
 
-#: pikaur/build.py:625
+#: pikaur/build.py:624
 #, python-brace-format
 msgid ""
 "Package {pkg} is already built. Pass '--rebuild' flag to force the build."
@@ -336,105 +340,110 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: pikaur/build.py:700
+#: pikaur/build.py:699
 #, python-brace-format
 msgid "Installing repository dependencies for {}"
 msgstr "Set upp gagnahírslu ákvæði fyrir {}"
 
-#: pikaur/build.py:766
+#: pikaur/build.py:765
 #, python-brace-format
 msgid "Failed to remove installed dependencies, packages inconsistency: {}"
 msgstr "Mistókst að fjarlægja uppsett ákvæði, pakka ósamræmi: {}"
 
-#: pikaur/build.py:776
+#: pikaur/build.py:775
 #, fuzzy, python-brace-format
 msgid "Removing already installed dependencies for {}"
 msgstr "Fjarlægir uppsetta gagnahirslu ákvæði fyrir {}"
 
-#: pikaur/build.py:806
+#: pikaur/build.py:805
 #, python-brace-format
 msgid ""
 "{name} can't be built on the current arch ({arch}). Supported: {suparch}"
 msgstr ""
 "{name} getur ekki smíðast á þessari högund ({arch}). Annast í: {suparch}"
 
-#: pikaur/build.py:876
+#: pikaur/build.py:875
 msgid "Starting the build"
 msgstr ""
 
-#: pikaur/build.py:898 pikaur/prompt.py:243
+#: pikaur/build.py:897 pikaur/prompt.py:242
 #, python-brace-format
 msgid "Command '{}' failed to execute."
 msgstr "Inning af skipun '{}' mistókst."
 
-#: pikaur/build.py:915
+#: pikaur/build.py:914
 msgid "[R] retry build"
 msgstr ""
 
-#: pikaur/build.py:916
+#: pikaur/build.py:915
 msgid "[p] PGP check skip"
 msgstr ""
 
-#: pikaur/build.py:917
+#: pikaur/build.py:916
 msgid "[c] checksums skip"
 msgstr ""
 
-#: pikaur/build.py:918 pikaur/install_cli.py:349
+#: pikaur/build.py:917 pikaur/install_cli.py:364
 msgid "[f] skip 'check()' function of PKGBUILD"
 msgstr ""
 
-#: pikaur/build.py:919
+#: pikaur/build.py:918
 msgid "[n] skip 'prepare()' function of PKGBUILD"
 msgstr ""
 
-#: pikaur/build.py:920
+#: pikaur/build.py:919
 msgid "[i] ignore architecture"
 msgstr ""
 
-#: pikaur/build.py:931 pikaur/build.py:945 pikaur/install_cli.py:811
+#: pikaur/build.py:930 pikaur/build.py:944 pikaur/install_cli.py:826
 msgid "p"
 msgstr ""
 
-#: pikaur/build.py:932 pikaur/build.py:948 pikaur/install_cli.py:596
-#: pikaur/install_cli.py:639 pikaur/install_cli.py:800
-#: pikaur/install_cli.py:809
+#: pikaur/build.py:931 pikaur/build.py:947 pikaur/install_cli.py:611
+#: pikaur/install_cli.py:654 pikaur/install_cli.py:815
+#: pikaur/install_cli.py:824
 msgid "c"
 msgstr "c"
 
-#: pikaur/build.py:933 pikaur/build.py:951 pikaur/install_cli.py:359
-#: pikaur/install_cli.py:364
+#: pikaur/build.py:932 pikaur/build.py:950 pikaur/install_cli.py:374
+#: pikaur/install_cli.py:379
 msgid "f"
 msgstr ""
 
-#: pikaur/build.py:934 pikaur/build.py:954 pikaur/install_cli.py:587
-#: pikaur/main.py:215 pikaur/prompt.py:50
+#: pikaur/build.py:933 pikaur/build.py:953 pikaur/install_cli.py:602
+#: pikaur/main.py:213 pikaur/prompt.py:49
 msgid "n"
 msgstr "n"
 
-#: pikaur/config.py:68 pikaur/pikaprint.py:222
+#: pikaur/config.py:70 pikaur/pikaprint.py:222
 msgid "warning:"
 msgstr "Viðvörun:"
 
-#: pikaur/config.py:619
+#: pikaur/config.py:668
 msgid "Either both UserId and GroupId or neither of them should be set"
 msgstr ""
 
-#: pikaur/config.py:639
+#: pikaur/config.py:688
 #, python-brace-format
 msgid "'{key}' is '{actual}' instead of '{expected}', value='{value}'"
 msgstr ""
 
-#: pikaur/config.py:762
+#: pikaur/config.py:800
+#, python-brace-format
+msgid "Removing [{}]{}=\"{}\" config option..."
+msgstr ""
+
+#: pikaur/config.py:843
 #, python-brace-format
 msgid "Migrating [{}]{}=\"{}\" config option to [{}]{}=\"{}\"..."
 msgstr ""
 
-#: pikaur/config.py:790
+#: pikaur/config.py:871
 #, python-brace-format
 msgid "Migrating [{}]{}=\"{}\" config option to =\"{}\"..."
 msgstr ""
 
-#: pikaur/extras/dep_tree.py:150
+#: pikaur/extras/dep_tree.py:149
 #, fuzzy, python-brace-format
 msgid "{pkg} is not installed"
 msgstr "AUR pakki verður sett upp:"
@@ -627,188 +636,194 @@ msgstr ""
 msgid "Starting full AUR upgrade..."
 msgstr "Byrja heila AUR uppfærslu..."
 
-#: pikaur/install_cli.py:339
+#: pikaur/install_cli.py:321
+msgid ""
+"Building from PKGBUILD within Pikaur's build directory is likely to fail as "
+"that directory would be cleaned during the build."
+msgstr ""
+
+#: pikaur/install_cli.py:354
 msgid "PKGBUILD appears unchanged after editing"
 msgstr ""
 
 #. pragma: no cover
-#: pikaur/install_cli.py:346 pikaur/install_cli.py:373
+#: pikaur/install_cli.py:361 pikaur/install_cli.py:388
 #, fuzzy, python-brace-format
 msgid "Try recovering {pkg_name}?"
 msgstr "Prufa að endurétta?"
 
-#: pikaur/install_cli.py:350 pikaur/install_cli.py:376
-#: pikaur/install_cli.py:793
+#: pikaur/install_cli.py:365 pikaur/install_cli.py:391
+#: pikaur/install_cli.py:808
 msgid "[s] skip this package"
 msgstr "[h] hoppa yfir pakka"
 
-#: pikaur/install_cli.py:351 pikaur/install_cli.py:377
+#: pikaur/install_cli.py:366 pikaur/install_cli.py:392
 #, fuzzy
 msgid "[A] abort"
 msgstr "[s] slíta vinnslu"
 
-#: pikaur/install_cli.py:424
+#: pikaur/install_cli.py:439
 #, python-brace-format
 msgid "Dependencies missing for {}"
 msgstr "Ákvæði vantar fyrir {}"
 
-#: pikaur/install_cli.py:434 pikaur/install_info_fetcher.py:635
+#: pikaur/install_cli.py:449 pikaur/install_info_fetcher.py:635
 msgid "Version mismatch:"
 msgstr "Útgáfu misræmi:"
 
-#: pikaur/install_cli.py:505
+#: pikaur/install_cli.py:520
 msgid "Nothing to do."
 msgstr "Ekkert að gera."
 
-#: pikaur/install_cli.py:569
+#: pikaur/install_cli.py:584
 msgid "Proceed with installation? [Y/n] "
 msgstr "Halda áfram með upsettjíngu? [J/n] "
 
-#: pikaur/install_cli.py:571
+#: pikaur/install_cli.py:586
 msgid "[v]iew package details   [m]anually select packages"
 msgstr "[s]oða pakka upplýsingar   [v]elja pakka handvirkt"
 
-#: pikaur/install_cli.py:572
+#: pikaur/install_cli.py:587
 msgid "[r] show if packages are required by already installed packages"
 msgstr ""
 
-#: pikaur/install_cli.py:587 pikaur/install_cli.py:633
+#: pikaur/install_cli.py:602 pikaur/install_cli.py:648
 msgid "m"
 msgstr "v"
 
-#: pikaur/install_cli.py:587 pikaur/install_cli.py:613
-#: pikaur/install_cli.py:621
+#: pikaur/install_cli.py:602 pikaur/install_cli.py:628
+#: pikaur/install_cli.py:636
 msgid "v"
 msgstr "s"
 
-#: pikaur/install_cli.py:587 pikaur/install_cli.py:609 pikaur/prompt.py:49
+#: pikaur/install_cli.py:602 pikaur/install_cli.py:624 pikaur/prompt.py:48
 msgid "y"
 msgstr "j"
 
-#: pikaur/install_cli.py:591
+#: pikaur/install_cli.py:606
 msgid "[c]onfirm Arch NEWS as read"
 msgstr ""
 
-#: pikaur/install_cli.py:728
+#: pikaur/install_cli.py:743
 #, python-brace-format
 msgid "New build deps found for {pkg} package: {deps}"
 msgstr ""
 
-#: pikaur/install_cli.py:735
+#: pikaur/install_cli.py:750
 #, python-brace-format
 msgid "Some build deps removed for {pkg} package: {deps}"
 msgstr ""
 
-#: pikaur/install_cli.py:769
+#: pikaur/install_cli.py:784
 #, python-brace-format
 msgid "Can't clone '{name}' in '{path}' from AUR:"
 msgstr "Get ekki klónað '{name}' í '{path}' frá AUR:"
 
-#: pikaur/install_cli.py:771
+#: pikaur/install_cli.py:786
 #, python-brace-format
 msgid "Can't pull '{name}' in '{path}' from AUR:"
 msgstr "Get ekki togað '{name}' í '{path}' frá AUR:"
 
-#: pikaur/install_cli.py:787
+#: pikaur/install_cli.py:802
 msgid "[T] try again"
 msgstr ""
 
-#: pikaur/install_cli.py:788
+#: pikaur/install_cli.py:803
 msgid "[d] git diff"
 msgstr ""
 
-#: pikaur/install_cli.py:789
+#: pikaur/install_cli.py:804
 msgid "[c] git checkout -- '*'"
 msgstr "[c] git checkout -- '*'"
 
 #. translate("[c] git checkout -- '*' ; git clean -f -d -x"),
-#: pikaur/install_cli.py:791
+#: pikaur/install_cli.py:806
 msgid "[r] remove dir and clone again"
 msgstr "[f] fjarlægja efnisskrá og klóna aftur"
 
-#: pikaur/install_cli.py:792
+#: pikaur/install_cli.py:807
 msgid "[p] git stash && ... && git stash pop"
 msgstr ""
 
-#: pikaur/install_cli.py:794
+#: pikaur/install_cli.py:809
 msgid "[a] abort"
 msgstr "[s] slíta vinnslu"
 
-#: pikaur/install_cli.py:799
+#: pikaur/install_cli.py:814
 msgid "t"
 msgstr ""
 
-#: pikaur/install_cli.py:883
+#: pikaur/install_cli.py:898
 msgid "looking for conflicting AUR packages..."
 msgstr "leita eftir pakka sem eru í árekstri..."
 
-#: pikaur/install_cli.py:898
+#: pikaur/install_cli.py:913
 #, python-brace-format
 msgid "New packages '{new}' and '{other}' are in conflict."
 msgstr "Nýir pakkar '{new}' og '{other}' eru í árekstri."
 
-#: pikaur/install_cli.py:905
+#: pikaur/install_cli.py:920
 #, python-brace-format
 msgid "{new} and {installed} are in conflict. Remove {installed}?"
 msgstr ""
 
-#: pikaur/install_cli.py:924
+#: pikaur/install_cli.py:939
 #, python-brace-format
 msgid "Skipping review of {file} for {name} package ({flag})"
 msgstr "Hleyp yfir könnun af {file} fyrir {name} pakka ({flag})"
 
-#: pikaur/install_cli.py:932
+#: pikaur/install_cli.py:947
 #, python-brace-format
 msgid "Do you want to {edit} {file} for {name} package?"
 msgstr "Vilt þú {edit} {file} fyrir {name} pakkan?"
 
-#: pikaur/install_cli.py:933
+#: pikaur/install_cli.py:948
 msgid "edit"
 msgstr "Ritvinna"
 
-#: pikaur/install_cli.py:1019
+#: pikaur/install_cli.py:1034
 #, python-brace-format
 msgid "Not showing diff for {pkg} package ({reason})"
 msgstr ""
 
-#: pikaur/install_cli.py:1026 pikaur/install_cli.py:1088
+#: pikaur/install_cli.py:1041 pikaur/install_cli.py:1103
 msgid "already reviewed"
 msgstr ""
 
-#: pikaur/install_cli.py:1045
+#: pikaur/install_cli.py:1060
 #, python-brace-format
 msgid "Do you want to see build files {diff} for {name} package?"
 msgstr "Vilt þú sjá smíðaskrá {diff} fyrir {name} pakkan?"
 
-#: pikaur/install_cli.py:1047
+#: pikaur/install_cli.py:1062
 msgid "diff"
 msgstr "Breytingar"
 
-#: pikaur/install_cli.py:1083
+#: pikaur/install_cli.py:1098
 msgid "installing for the first time"
 msgstr ""
 
-#: pikaur/install_cli.py:1126 pikaur/install_cli.py:1142
+#: pikaur/install_cli.py:1141 pikaur/install_cli.py:1157
 #, python-brace-format
 msgid "Installation info changed (or new deps found) for {pkg} package"
 msgstr ""
 
-#: pikaur/install_cli.py:1191
+#: pikaur/install_cli.py:1206
 #, python-brace-format
 msgid "Can't build '{name}'."
 msgstr "Get ekki smíðað '{name}'."
 
-#: pikaur/install_cli.py:1214
+#: pikaur/install_cli.py:1229
 #, python-brace-format
 msgid "Dependency cycle detected between {}"
 msgstr "Ákvæðis hringbraut uppgötvað á milli {}"
 
-#: pikaur/install_cli.py:1257
+#: pikaur/install_cli.py:1272
 #, python-brace-format
 msgid "Reverting {target} transaction..."
 msgstr "Sný {target} hreyfingu..."
 
-#: pikaur/install_cli.py:1370
+#: pikaur/install_cli.py:1385
 msgid "Failed to build following packages:"
 msgstr "Mistókst að smíða eftirfarandi pakka:"
 
@@ -844,37 +859,37 @@ msgstr ""
 msgid "pikaur debug:"
 msgstr ""
 
-#: pikaur/main.py:197
+#: pikaur/main.py:195
 #, python-brace-format
 msgid ""
 "Please enter the number of the package(s) you want to install and press "
 "[Enter] (default={}):"
 msgstr ""
 
-#: pikaur/main.py:207
+#: pikaur/main.py:205
 #, python-brace-format
 msgid "invalid value: {} is not between {} and {}"
 msgstr ""
 
-#: pikaur/main.py:217
+#: pikaur/main.py:215
 #, python-brace-format
 msgid "invalid number: {}"
 msgstr ""
 
-#: pikaur/main.py:257
+#: pikaur/main.py:255
 msgid "User ID should be set if running Pikaur as root."
 msgstr ""
 
-#: pikaur/main.py:279
+#: pikaur/main.py:280
 msgid "no package(s) specified"
 msgstr ""
 
-#: pikaur/main.py:376
+#: pikaur/main.py:381
 #, python-brace-format
 msgid "AUR repos dir has been moved from '{old}' to '{new}'."
 msgstr ""
 
-#: pikaur/main.py:425
+#: pikaur/main.py:430
 #, fuzzy
 msgid "pikaur requires Python >= 3.7 to run."
 msgstr ""
@@ -885,12 +900,12 @@ msgstr ""
 # This file is distributed under the same license as the PACKAGE package.
 # Automatically generated, 2018.
 #
-#: pikaur/main.py:438 pikaur/main.py:452
+#: pikaur/main.py:443 pikaur/main.py:457
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 00:59+0100\n"
+"POT-Creation-Date: 2026-12-24 14:14+0100\n"
 "PO-Revision-Date: 2018-04-16 18:27+0000\n"
 "Last-Translator: Andri Viðar Tryggvason (andri@arivarton.com)\n"
 "Language-Team: none\n"
@@ -900,7 +915,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: pikaur/main.py:462
+#: pikaur/main.py:467
 #, python-brace-format
 msgid ""
 "{privilege_escalation_tool} is not part of minimal Arch default setup, be "
@@ -964,23 +979,23 @@ msgstr ""
 msgid "`{var_name}` should be list."
 msgstr ""
 
-#: pikaur/pkg_cache_cli.py:19
+#: pikaur/pkg_cache_cli.py:18
 msgid "Build directory"
 msgstr ""
 
-#: pikaur/pkg_cache_cli.py:20
+#: pikaur/pkg_cache_cli.py:19
 msgid "Packages directory"
 msgstr ""
 
-#: pikaur/pkg_cache_cli.py:23
+#: pikaur/pkg_cache_cli.py:22
 msgid "Do you want to remove all files?"
 msgstr "Vilt þú fjarlægja allar skrár?"
 
-#: pikaur/pkg_cache_cli.py:27
+#: pikaur/pkg_cache_cli.py:26
 msgid "Directory is empty."
 msgstr ""
 
-#: pikaur/pkg_cache_cli.py:34
+#: pikaur/pkg_cache_cli.py:33
 msgid "removing all files from cache..."
 msgstr ""
 
@@ -1031,7 +1046,7 @@ msgstr "({} dagar gamall)"
 msgid "orphaned"
 msgstr ""
 
-#: pikaur/print_department.py:317 pikaur/print_department.py:901
+#: pikaur/print_department.py:317 pikaur/print_department.py:907
 msgid "outofdate"
 msgstr "Úrelt"
 
@@ -1130,33 +1145,33 @@ msgstr "{name} {version} {package_source} pakki er uppfærður - hoppa yfir"
 msgid "Stable versions of the following devel packages have newer versions:"
 msgstr ""
 
-#: pikaur/print_department.py:870
+#: pikaur/print_department.py:876
 #, python-brace-format
 msgid "[installed: {version}]"
 msgstr "[upsett: {version}]"
 
-#: pikaur/print_department.py:874
+#: pikaur/print_department.py:880
 msgid "[installed]"
 msgstr "[uppsett]"
 
-#: pikaur/prompt.py:196
+#: pikaur/prompt.py:195
 msgid "Do you want to proceed?"
 msgstr "Vilt þú halda áfram?"
 
-#: pikaur/prompt.py:200
+#: pikaur/prompt.py:199
 #, python-brace-format
 msgid "[Y]es ({reason})"
 msgstr ""
 
-#: pikaur/prompt.py:249 pikaur/urllib_helper.py:43 pikaur/urllib_helper.py:73
+#: pikaur/prompt.py:248 pikaur/urllib_helper.py:97 pikaur/urllib_helper.py:132
 msgid "Do you want to retry?"
 msgstr "Vilt þú reyna aftur?"
 
-#: pikaur/prompt.py:290
+#: pikaur/prompt.py:289
 msgid "no editor found. Try setting $VISUAL or $EDITOR."
 msgstr "engin ritill fundinn. Prufaðu að skrá $VISUAL eða $EDITOR."
 
-#: pikaur/prompt.py:292
+#: pikaur/prompt.py:291
 msgid "Do you want to proceed without editing?"
 msgstr "Vilt þú halda áfram án þess að ritvinna?"
 
@@ -1192,26 +1207,26 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: pikaur/search_cli.py:88
+#: pikaur/search_cli.py:85
 #, python-brace-format
 msgid "AUR: Too many package results for '{query}'"
 msgstr ""
 
-#: pikaur/search_cli.py:95
+#: pikaur/search_cli.py:92
 #, python-brace-format
 msgid "AUR: Query arg too small '{query}'"
 msgstr ""
 
-#: pikaur/search_cli.py:202
+#: pikaur/search_cli.py:199
 #, python-brace-format
 msgid "Searching... [{bar}]"
 msgstr "Leitra... [{bar}]"
 
-#: pikaur/search_cli.py:222
+#: pikaur/search_cli.py:219
 msgid "AUR returned error:"
 msgstr ""
 
-#: pikaur/srcinfo.py:140
+#: pikaur/srcinfo.py:139
 #, python-brace-format
 msgid "failed to generate .SRCINFO from {}:"
 msgstr ""
@@ -1226,12 +1241,17 @@ msgstr[1] "Les AUR pakka upplýsingar..."
 msgid "(ignored in Pacman config)"
 msgstr ""
 
-#: pikaur/urllib_helper.py:46 pikaur/urllib_helper.py:77
+#: pikaur/urllib_helper.py:64
+#, python-brace-format
+msgid "URL worker exited with status {returncode}"
+msgstr ""
+
+#: pikaur/urllib_helper.py:100 pikaur/urllib_helper.py:136
 #, python-brace-format
 msgid "Sleeping for {} seconds..."
 msgstr ""
 
-#: pikaur/urllib_helper.py:106
+#: pikaur/urllib_helper.py:165
 #, fuzzy
 msgid "pikaur requires python-pysocks to use a socks5 proxy."
 msgstr ""

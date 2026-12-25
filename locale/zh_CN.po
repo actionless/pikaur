@@ -40,7 +40,7 @@ msgstr "需要下列参数: %s"
 msgid "one of the arguments %s is required"
 msgstr "需要下列参数之一 %s "
 
-#: pikaur/args.py:131 pikaur/config.py:59 pikaur/pikaprint.py:240
+#: pikaur/args.py:131 pikaur/config.py:61 pikaur/pikaprint.py:240
 msgid "error:"
 msgstr "错误:"
 
@@ -125,93 +125,97 @@ msgstr ""
 msgid "show only debug messages specific to pikaur"
 msgstr ""
 
-#: pikaur/args.py:315
+#: pikaur/args.py:316
 msgid "alternative home directory location"
 msgstr ""
 
-#: pikaur/args.py:321
+#: pikaur/args.py:322
 msgid "alternative package cache directory location"
 msgstr ""
 
-#: pikaur/args.py:327
+#: pikaur/args.py:328
 msgid "alternative configuration file directory location"
 msgstr ""
 
-#: pikaur/args.py:333
+#: pikaur/args.py:334
 msgid "alternative database directory location"
 msgstr ""
 
-#: pikaur/args.py:339
+#: pikaur/args.py:340
 #, fuzzy
 msgid "preserve environment variables (comma-separated) or '*' to preserve all"
 msgstr "保留环境变量 (逗号隔开)"
 
-#: pikaur/args.py:345
+#: pikaur/args.py:346
 #, fuzzy
 msgid "override path to pacman executable"
 msgstr "覆盖 makepkg 可执行程序的路径"
 
-#: pikaur/args.py:354
+#: pikaur/args.py:355
 #, fuzzy
 msgid "override path to pacman-conf executable"
 msgstr "覆盖 makepkg 可执行程序的路径"
 
-#: pikaur/args.py:367
+#: pikaur/args.py:368
 msgid "cli args to pass to makepkg"
 msgstr "传递给 makepkg 的命令行参数"
 
-#: pikaur/args.py:373
+#: pikaur/args.py:374
 msgid "path to custom makepkg config"
 msgstr "自定义 makepkg 配置文件的路径"
 
-#: pikaur/args.py:379
+#: pikaur/args.py:380
 msgid "override path to makepkg executable"
 msgstr "覆盖 makepkg 可执行程序的路径"
 
-#: pikaur/args.py:385
+#: pikaur/args.py:386
 #, fuzzy
 msgid "path to custom pikaur config"
 msgstr "自定义 pikaur 配置文件的路径"
 
-#: pikaur/args.py:391
+#: pikaur/args.py:392
 msgid "set GnuPG home directory used when validating package sources"
 msgstr "设置验证软件包源时使用的 GnuPG 主目录"
 
-#: pikaur/args.py:406
+#: pikaur/args.py:407
 msgid "path where to clone PKGBUILDs"
 msgstr "自定义 PKGBUILDs 的下载路径"
 
-#: pikaur/args.py:422
+#: pikaur/args.py:424
 msgid "user ID to run makepkg if pikaur started from root"
 msgstr ""
 
-#: pikaur/args.py:426
+#: pikaur/args.py:428
 msgid "group ID to run makepkg if pikaur started from root"
 msgstr ""
 
-#: pikaur/args.py:433
-msgid "how many git-clones/pulls to do from AUR"
+#: pikaur/args.py:432
+msgid "how many simultaneous API queries to do from AUR"
 msgstr ""
 
-#: pikaur/args.py:442
+#: pikaur/args.py:437
+msgid "how many simultaneous git-clones/pulls to do from AUR"
+msgstr ""
+
+#: pikaur/args.py:446
 msgid "dependency tree level"
 msgstr ""
 
-#: pikaur/args.py:488
+#: pikaur/args.py:492
 msgid "always sysupgrade '-git', '-svn' and other dev packages"
 msgstr "始终全面更新 '-git', '-svn' 和其他 dev 包"
 
-#: pikaur/args.py:627
+#: pikaur/args.py:632
 #, python-brace-format
 msgid "WARNING, unknown args: {}"
 msgstr "警告, 未知参数: {}"
 
-#: pikaur/args.py:829
+#: pikaur/args.py:841
 #, fuzzy, python-brace-format
 msgid "options {} can't be used together."
 msgstr ":: 错误: 选项 {} 不能一起使用."
 
-#: pikaur/args.py:837
+#: pikaur/args.py:849
 #, fuzzy, python-brace-format
 msgid "option {} can't be used without {}."
 msgid_plural "options {} can't be used without {}."
@@ -223,111 +227,111 @@ msgstr[1] ":: 错误: 选项 {} 不能脱离 {} 使用."
 msgid "Can't resolve dependencies for AUR package '{pkg}':"
 msgstr "无法解决 AUR 软件包 '{pkg}' 的依赖关系:"
 
-#: pikaur/build.py:102
+#: pikaur/build.py:101
 #, python-brace-format
 msgid "Can't create destination directory '{to_path}'."
 msgstr "无法创建目标目录 '{to_path}'."
 
-#: pikaur/build.py:131
+#: pikaur/build.py:130
 #, python-brace-format
 msgid "Can't copy '{from_path}' to '{to_path}'."
 msgstr "无法复制 '{from_path}' 到 '{to_path}'."
 
-#: pikaur/build.py:201
+#: pikaur/build.py:200
 msgid "Can't get package name from PKGBUILD"
 msgstr "无法从 PKGBUILD 中获取包名"
 
-#: pikaur/build.py:212 pikaur/print_department.py:710 pikaur/srcinfo.py:55
+#: pikaur/build.py:211 pikaur/print_department.py:710 pikaur/srcinfo.py:54
 #, python-brace-format
 msgid "Either `{prop1}` or `{prop2}` should be set"
 msgstr "必须设置 `{prop1}` 或 `{prop2}`"
 
-#: pikaur/build.py:343
+#: pikaur/build.py:342
 #, python-brace-format
 msgid "Downloading the latest sources for a devel package {}"
 msgid_plural "Downloading the latest sources for devel packages {}"
 msgstr[0] "下载devel包 {} 的最新源码"
 msgstr[1] "下载devel包 {} 的最新源码"
 
-#: pikaur/build.py:360
+#: pikaur/build.py:359
 msgid "failed to retrieve latest dev sources:"
 msgstr "获取最新的 dev 源码失败:"
 
-#: pikaur/build.py:367 pikaur/build.py:390 pikaur/build.py:907
-#: pikaur/build.py:938 pikaur/install_cli.py:359 pikaur/install_cli.py:367
-#: pikaur/install_cli.py:385 pikaur/install_cli.py:390
-#: pikaur/install_cli.py:801 pikaur/install_cli.py:816
+#: pikaur/build.py:366 pikaur/build.py:389 pikaur/build.py:906
+#: pikaur/build.py:937 pikaur/install_cli.py:374 pikaur/install_cli.py:382
+#: pikaur/install_cli.py:400 pikaur/install_cli.py:405
+#: pikaur/install_cli.py:816 pikaur/install_cli.py:831
 msgid "s"
 msgstr "s"
 
-#: pikaur/build.py:369 pikaur/build.py:391 pikaur/build.py:418
-#: pikaur/build.py:909 pikaur/build.py:939 pikaur/build.py:976
-#: pikaur/install_cli.py:359 pikaur/install_cli.py:385
-#: pikaur/install_cli.py:781 pikaur/install_cli.py:801
-#: pikaur/install_cli.py:822
+#: pikaur/build.py:368 pikaur/build.py:390 pikaur/build.py:417
+#: pikaur/build.py:908 pikaur/build.py:938 pikaur/build.py:975
+#: pikaur/install_cli.py:374 pikaur/install_cli.py:400
+#: pikaur/install_cli.py:796 pikaur/install_cli.py:816
+#: pikaur/install_cli.py:837
 msgid "a"
 msgstr "a"
 
-#: pikaur/build.py:373 pikaur/build.py:913 pikaur/install_cli.py:786
+#: pikaur/build.py:372 pikaur/build.py:912 pikaur/install_cli.py:801
 msgid "Try recovering?"
 msgstr "尝试恢复?"
 
-#: pikaur/build.py:375
+#: pikaur/build.py:374
 #, fuzzy
 msgid "[R] retry clone"
 msgstr "[R] 重新构建"
 
-#: pikaur/build.py:376 pikaur/build.py:921
+#: pikaur/build.py:375 pikaur/build.py:920
 msgid "[d] delete build dir and try again"
 msgstr "[d] 删除构建目录并重试"
 
-#: pikaur/build.py:377 pikaur/build.py:922 pikaur/install_cli.py:348
-#: pikaur/install_cli.py:375
+#: pikaur/build.py:376 pikaur/build.py:921 pikaur/install_cli.py:363
+#: pikaur/install_cli.py:390
 msgid "[e] edit PKGBUILD"
 msgstr "[e] 编辑 PKGBUILD"
 
-#: pikaur/build.py:378
+#: pikaur/build.py:377
 #, fuzzy
 msgid "[i] ignore the error"
 msgstr "[i] 忽略构架"
 
-#: pikaur/build.py:380 pikaur/build.py:924
+#: pikaur/build.py:379 pikaur/build.py:923
 msgid "[s] skip building this package"
 msgstr "[s] 跳过此软件包的构建"
 
-#: pikaur/build.py:381 pikaur/build.py:925
+#: pikaur/build.py:380 pikaur/build.py:924
 msgid "[a] abort building all the packages"
 msgstr "[a] 取消构建所有软件包"
 
-#: pikaur/build.py:386 pikaur/build.py:395 pikaur/build.py:930
-#: pikaur/build.py:943 pikaur/install_cli.py:588 pikaur/install_cli.py:613
-#: pikaur/install_cli.py:627 pikaur/install_cli.py:800
-#: pikaur/install_cli.py:814
+#: pikaur/build.py:385 pikaur/build.py:394 pikaur/build.py:929
+#: pikaur/build.py:942 pikaur/install_cli.py:603 pikaur/install_cli.py:628
+#: pikaur/install_cli.py:642 pikaur/install_cli.py:815
+#: pikaur/install_cli.py:829
 msgid "r"
 msgstr "r"
 
-#: pikaur/build.py:387 pikaur/build.py:398 pikaur/build.py:936
-#: pikaur/build.py:960 pikaur/install_cli.py:799 pikaur/install_cli.py:805
+#: pikaur/build.py:386 pikaur/build.py:397 pikaur/build.py:935
+#: pikaur/build.py:959 pikaur/install_cli.py:814 pikaur/install_cli.py:820
 msgid "d"
 msgstr "d"
 
-#: pikaur/build.py:388 pikaur/build.py:402 pikaur/build.py:937
-#: pikaur/build.py:963 pikaur/install_cli.py:359 pikaur/install_cli.py:361
-#: pikaur/install_cli.py:385 pikaur/install_cli.py:387
+#: pikaur/build.py:387 pikaur/build.py:401 pikaur/build.py:936
+#: pikaur/build.py:962 pikaur/install_cli.py:374 pikaur/install_cli.py:376
+#: pikaur/install_cli.py:400 pikaur/install_cli.py:402
 msgid "e"
 msgstr ""
 
-#: pikaur/build.py:389 pikaur/build.py:416 pikaur/build.py:935
-#: pikaur/build.py:957
+#: pikaur/build.py:388 pikaur/build.py:415 pikaur/build.py:934
+#: pikaur/build.py:956
 msgid "i"
 msgstr "i"
 
-#: pikaur/build.py:524
+#: pikaur/build.py:523
 #, python-brace-format
 msgid "Installing already built dependencies for {}"
 msgstr "为 {} 安装已构建的依赖"
 
-#: pikaur/build.py:625
+#: pikaur/build.py:624
 #, python-brace-format
 msgid ""
 "Package {pkg} is already built. Pass '--rebuild' flag to force the build."
@@ -336,104 +340,109 @@ msgid_plural ""
 msgstr[0] "包 {pkg} 已被构建. 使用 '--rebuild' 来强制构建."
 msgstr[1] "包 {pkg} 已被构建. 使用 '--rebuild' 来强制构建."
 
-#: pikaur/build.py:700
+#: pikaur/build.py:699
 #, python-brace-format
 msgid "Installing repository dependencies for {}"
 msgstr "为 {} 安装软件仓库中的依赖"
 
-#: pikaur/build.py:766
+#: pikaur/build.py:765
 #, python-brace-format
 msgid "Failed to remove installed dependencies, packages inconsistency: {}"
 msgstr "移除已安装的依赖包失败, 软件包矛盾: {}"
 
-#: pikaur/build.py:776
+#: pikaur/build.py:775
 #, fuzzy, python-brace-format
 msgid "Removing already installed dependencies for {}"
 msgstr "移除为 {} 安装的来自仓库的依赖"
 
-#: pikaur/build.py:806
+#: pikaur/build.py:805
 #, python-brace-format
 msgid ""
 "{name} can't be built on the current arch ({arch}). Supported: {suparch}"
 msgstr "{name} 无法在当前构架 ({arch}) 上构建. 支持的构架: {suparch}"
 
-#: pikaur/build.py:876
+#: pikaur/build.py:875
 msgid "Starting the build"
 msgstr "开始构建"
 
-#: pikaur/build.py:898 pikaur/prompt.py:243
+#: pikaur/build.py:897 pikaur/prompt.py:242
 #, python-brace-format
 msgid "Command '{}' failed to execute."
 msgstr "命令 '{}' 执行失败."
 
-#: pikaur/build.py:915
+#: pikaur/build.py:914
 msgid "[R] retry build"
 msgstr "[R] 重新构建"
 
-#: pikaur/build.py:916
+#: pikaur/build.py:915
 msgid "[p] PGP check skip"
 msgstr "[p] 跳过 PGP 检查"
 
-#: pikaur/build.py:917
+#: pikaur/build.py:916
 msgid "[c] checksums skip"
 msgstr "[c] 跳过 checksum 检查"
 
-#: pikaur/build.py:918 pikaur/install_cli.py:349
+#: pikaur/build.py:917 pikaur/install_cli.py:364
 msgid "[f] skip 'check()' function of PKGBUILD"
 msgstr "[f] 跳过 PKGBUILD 中的 'check()' 函数"
 
-#: pikaur/build.py:919
+#: pikaur/build.py:918
 msgid "[n] skip 'prepare()' function of PKGBUILD"
 msgstr "[n] 跳过 PKGBUILD 中的 'prepare()' 函数"
 
-#: pikaur/build.py:920
+#: pikaur/build.py:919
 msgid "[i] ignore architecture"
 msgstr "[i] 忽略构架"
 
-#: pikaur/build.py:931 pikaur/build.py:945 pikaur/install_cli.py:811
+#: pikaur/build.py:930 pikaur/build.py:944 pikaur/install_cli.py:826
 msgid "p"
 msgstr "p"
 
-#: pikaur/build.py:932 pikaur/build.py:948 pikaur/install_cli.py:596
-#: pikaur/install_cli.py:639 pikaur/install_cli.py:800
-#: pikaur/install_cli.py:809
+#: pikaur/build.py:931 pikaur/build.py:947 pikaur/install_cli.py:611
+#: pikaur/install_cli.py:654 pikaur/install_cli.py:815
+#: pikaur/install_cli.py:824
 msgid "c"
 msgstr "c"
 
-#: pikaur/build.py:933 pikaur/build.py:951 pikaur/install_cli.py:359
-#: pikaur/install_cli.py:364
+#: pikaur/build.py:932 pikaur/build.py:950 pikaur/install_cli.py:374
+#: pikaur/install_cli.py:379
 msgid "f"
 msgstr ""
 
-#: pikaur/build.py:934 pikaur/build.py:954 pikaur/install_cli.py:587
-#: pikaur/main.py:215 pikaur/prompt.py:50
+#: pikaur/build.py:933 pikaur/build.py:953 pikaur/install_cli.py:602
+#: pikaur/main.py:213 pikaur/prompt.py:49
 msgid "n"
 msgstr "n"
 
-#: pikaur/config.py:68 pikaur/pikaprint.py:222
+#: pikaur/config.py:70 pikaur/pikaprint.py:222
 msgid "warning:"
 msgstr "警告:"
 
-#: pikaur/config.py:619
+#: pikaur/config.py:668
 msgid "Either both UserId and GroupId or neither of them should be set"
 msgstr ""
 
-#: pikaur/config.py:639
+#: pikaur/config.py:688
 #, python-brace-format
 msgid "'{key}' is '{actual}' instead of '{expected}', value='{value}'"
 msgstr ""
 
-#: pikaur/config.py:762
+#: pikaur/config.py:800
+#, python-brace-format
+msgid "Removing [{}]{}=\"{}\" config option..."
+msgstr ""
+
+#: pikaur/config.py:843
 #, python-brace-format
 msgid "Migrating [{}]{}=\"{}\" config option to [{}]{}=\"{}\"..."
 msgstr ""
 
-#: pikaur/config.py:790
+#: pikaur/config.py:871
 #, python-brace-format
 msgid "Migrating [{}]{}=\"{}\" config option to =\"{}\"..."
 msgstr ""
 
-#: pikaur/extras/dep_tree.py:150
+#: pikaur/extras/dep_tree.py:149
 #, fuzzy, python-brace-format
 msgid "{pkg} is not installed"
 msgstr "将被安装的 AUR 软件包:"
@@ -630,188 +639,194 @@ msgstr ""
 msgid "Starting full AUR upgrade..."
 msgstr "进行全面 AUR 更新..."
 
-#: pikaur/install_cli.py:339
+#: pikaur/install_cli.py:321
+msgid ""
+"Building from PKGBUILD within Pikaur's build directory is likely to fail as "
+"that directory would be cleaned during the build."
+msgstr ""
+
+#: pikaur/install_cli.py:354
 msgid "PKGBUILD appears unchanged after editing"
 msgstr "编辑后的 PKGBUILD 保持不变"
 
 #. pragma: no cover
-#: pikaur/install_cli.py:346 pikaur/install_cli.py:373
+#: pikaur/install_cli.py:361 pikaur/install_cli.py:388
 #, fuzzy, python-brace-format
 msgid "Try recovering {pkg_name}?"
 msgstr "尝试恢复?"
 
-#: pikaur/install_cli.py:350 pikaur/install_cli.py:376
-#: pikaur/install_cli.py:793
+#: pikaur/install_cli.py:365 pikaur/install_cli.py:391
+#: pikaur/install_cli.py:808
 msgid "[s] skip this package"
 msgstr "[s] 跳过此包"
 
-#: pikaur/install_cli.py:351 pikaur/install_cli.py:377
+#: pikaur/install_cli.py:366 pikaur/install_cli.py:392
 #, fuzzy
 msgid "[A] abort"
 msgstr "[a] 取消"
 
-#: pikaur/install_cli.py:424
+#: pikaur/install_cli.py:439
 #, python-brace-format
 msgid "Dependencies missing for {}"
 msgstr "{} 缺失依赖"
 
-#: pikaur/install_cli.py:434 pikaur/install_info_fetcher.py:635
+#: pikaur/install_cli.py:449 pikaur/install_info_fetcher.py:635
 msgid "Version mismatch:"
 msgstr "版本不对应:"
 
-#: pikaur/install_cli.py:505
+#: pikaur/install_cli.py:520
 msgid "Nothing to do."
 msgstr "无事可做."
 
-#: pikaur/install_cli.py:569
+#: pikaur/install_cli.py:584
 msgid "Proceed with installation? [Y/n] "
 msgstr "继续安装吗? [Y/n] "
 
-#: pikaur/install_cli.py:571
+#: pikaur/install_cli.py:586
 msgid "[v]iew package details   [m]anually select packages"
 msgstr "[v] 查看软件包细节   [m] 手动选择软件包"
 
-#: pikaur/install_cli.py:572
+#: pikaur/install_cli.py:587
 msgid "[r] show if packages are required by already installed packages"
 msgstr ""
 
-#: pikaur/install_cli.py:587 pikaur/install_cli.py:633
+#: pikaur/install_cli.py:602 pikaur/install_cli.py:648
 msgid "m"
 msgstr "m"
 
-#: pikaur/install_cli.py:587 pikaur/install_cli.py:613
-#: pikaur/install_cli.py:621
+#: pikaur/install_cli.py:602 pikaur/install_cli.py:628
+#: pikaur/install_cli.py:636
 msgid "v"
 msgstr "v"
 
-#: pikaur/install_cli.py:587 pikaur/install_cli.py:609 pikaur/prompt.py:49
+#: pikaur/install_cli.py:602 pikaur/install_cli.py:624 pikaur/prompt.py:48
 msgid "y"
 msgstr "y"
 
-#: pikaur/install_cli.py:591
+#: pikaur/install_cli.py:606
 msgid "[c]onfirm Arch NEWS as read"
 msgstr ""
 
-#: pikaur/install_cli.py:728
+#: pikaur/install_cli.py:743
 #, python-brace-format
 msgid "New build deps found for {pkg} package: {deps}"
 msgstr "{pkg} 软件包发现新的生成依赖: {deps}"
 
-#: pikaur/install_cli.py:735
+#: pikaur/install_cli.py:750
 #, python-brace-format
 msgid "Some build deps removed for {pkg} package: {deps}"
 msgstr "{pkg} 软件包的一些生成依赖已移除: {deps}"
 
-#: pikaur/install_cli.py:769
+#: pikaur/install_cli.py:784
 #, python-brace-format
 msgid "Can't clone '{name}' in '{path}' from AUR:"
 msgstr "无法在 '{path}' 处从 AUR 获取（clone） '{name}':"
 
-#: pikaur/install_cli.py:771
+#: pikaur/install_cli.py:786
 #, python-brace-format
 msgid "Can't pull '{name}' in '{path}' from AUR:"
 msgstr "无法在 '{path}' 处从 AUR 拉取（pull） '{name}':"
 
-#: pikaur/install_cli.py:787
+#: pikaur/install_cli.py:802
 msgid "[T] try again"
 msgstr ""
 
-#: pikaur/install_cli.py:788
+#: pikaur/install_cli.py:803
 msgid "[d] git diff"
 msgstr ""
 
-#: pikaur/install_cli.py:789
+#: pikaur/install_cli.py:804
 msgid "[c] git checkout -- '*'"
 msgstr "[c] git checkout -- '*'"
 
 #. translate("[c] git checkout -- '*' ; git clean -f -d -x"),
-#: pikaur/install_cli.py:791
+#: pikaur/install_cli.py:806
 msgid "[r] remove dir and clone again"
 msgstr "[r] 删除目录并重新 clone"
 
-#: pikaur/install_cli.py:792
+#: pikaur/install_cli.py:807
 msgid "[p] git stash && ... && git stash pop"
 msgstr ""
 
-#: pikaur/install_cli.py:794
+#: pikaur/install_cli.py:809
 msgid "[a] abort"
 msgstr "[a] 取消"
 
-#: pikaur/install_cli.py:799
+#: pikaur/install_cli.py:814
 msgid "t"
 msgstr ""
 
-#: pikaur/install_cli.py:883
+#: pikaur/install_cli.py:898
 msgid "looking for conflicting AUR packages..."
 msgstr "查找冲突的 AUR 包..."
 
-#: pikaur/install_cli.py:898
+#: pikaur/install_cli.py:913
 #, python-brace-format
 msgid "New packages '{new}' and '{other}' are in conflict."
 msgstr "新的软件包 '{new}' 与 '{other}' 冲突."
 
-#: pikaur/install_cli.py:905
+#: pikaur/install_cli.py:920
 #, python-brace-format
 msgid "{new} and {installed} are in conflict. Remove {installed}?"
 msgstr "{new} 与 {installed} 冲突. 移除 {installed}?"
 
-#: pikaur/install_cli.py:924
+#: pikaur/install_cli.py:939
 #, python-brace-format
 msgid "Skipping review of {file} for {name} package ({flag})"
 msgstr "跳过对包 {name} 中 {file} 的审查 ({flag})"
 
-#: pikaur/install_cli.py:932
+#: pikaur/install_cli.py:947
 #, python-brace-format
 msgid "Do you want to {edit} {file} for {name} package?"
 msgstr "您想要 {edit} 包 {name} 的 {file} 吗?"
 
-#: pikaur/install_cli.py:933
+#: pikaur/install_cli.py:948
 msgid "edit"
 msgstr "编辑"
 
-#: pikaur/install_cli.py:1019
+#: pikaur/install_cli.py:1034
 #, python-brace-format
 msgid "Not showing diff for {pkg} package ({reason})"
 msgstr ""
 
-#: pikaur/install_cli.py:1026 pikaur/install_cli.py:1088
+#: pikaur/install_cli.py:1041 pikaur/install_cli.py:1103
 msgid "already reviewed"
 msgstr ""
 
-#: pikaur/install_cli.py:1045
+#: pikaur/install_cli.py:1060
 #, python-brace-format
 msgid "Do you want to see build files {diff} for {name} package?"
 msgstr "您想要查看包 {name} 的build files的 {diff} 吗?"
 
-#: pikaur/install_cli.py:1047
+#: pikaur/install_cli.py:1062
 msgid "diff"
 msgstr "diff"
 
-#: pikaur/install_cli.py:1083
+#: pikaur/install_cli.py:1098
 msgid "installing for the first time"
 msgstr "首次安装"
 
-#: pikaur/install_cli.py:1126 pikaur/install_cli.py:1142
+#: pikaur/install_cli.py:1141 pikaur/install_cli.py:1157
 #, python-brace-format
 msgid "Installation info changed (or new deps found) for {pkg} package"
 msgstr "{pkg} 软件包的安装信息已更改 (或发现了新的依赖)"
 
-#: pikaur/install_cli.py:1191
+#: pikaur/install_cli.py:1206
 #, python-brace-format
 msgid "Can't build '{name}'."
 msgstr "无法构建 '{name}'."
 
-#: pikaur/install_cli.py:1214
+#: pikaur/install_cli.py:1229
 #, python-brace-format
 msgid "Dependency cycle detected between {}"
 msgstr "检测到 {} 之间存在循环依赖"
 
-#: pikaur/install_cli.py:1257
+#: pikaur/install_cli.py:1272
 #, python-brace-format
 msgid "Reverting {target} transaction..."
 msgstr "还原 {target} 更改..."
 
-#: pikaur/install_cli.py:1370
+#: pikaur/install_cli.py:1385
 msgid "Failed to build following packages:"
 msgstr "构建下列包失败:"
 
@@ -847,37 +862,37 @@ msgstr ""
 msgid "pikaur debug:"
 msgstr ""
 
-#: pikaur/main.py:197
+#: pikaur/main.py:195
 #, python-brace-format
 msgid ""
 "Please enter the number of the package(s) you want to install and press "
 "[Enter] (default={}):"
 msgstr "请输入您想安装的软件包的编号, 然后按 [Enter] 键(默认={}):"
 
-#: pikaur/main.py:207
+#: pikaur/main.py:205
 #, python-brace-format
 msgid "invalid value: {} is not between {} and {}"
 msgstr "无效值: {} 不在 {} 和 {} 之间"
 
-#: pikaur/main.py:217
+#: pikaur/main.py:215
 #, python-brace-format
 msgid "invalid number: {}"
 msgstr "无效数字: {}"
 
-#: pikaur/main.py:257
+#: pikaur/main.py:255
 msgid "User ID should be set if running Pikaur as root."
 msgstr ""
 
-#: pikaur/main.py:279
+#: pikaur/main.py:280
 msgid "no package(s) specified"
 msgstr ""
 
-#: pikaur/main.py:376
+#: pikaur/main.py:381
 #, python-brace-format
 msgid "AUR repos dir has been moved from '{old}' to '{new}'."
 msgstr "AUR 仓库目录已从 '{old}' 移动至 '{new}'."
 
-#: pikaur/main.py:425
+#: pikaur/main.py:430
 msgid "pikaur requires Python >= 3.7 to run."
 msgstr "pikaur 需要运行于 Python >= 3.7."
 
@@ -886,12 +901,12 @@ msgstr "pikaur 需要运行于 Python >= 3.7."
 # This file is distributed under the same license as the PACKAGE package.
 # Automatically generated, 2018.
 #
-#: pikaur/main.py:438 pikaur/main.py:452
+#: pikaur/main.py:443 pikaur/main.py:457
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 00:59+0100\n"
+"POT-Creation-Date: 2026-12-24 14:14+0100\n"
 "PO-Revision-Date: 2018-09-04 17:36+0800\n"
 "Last-Translator: Amane <tobiichiamane@outlook.com>\n"
 "Language-Team: none\n"
@@ -901,7 +916,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: pikaur/main.py:462
+#: pikaur/main.py:467
 #, python-brace-format
 msgid ""
 "{privilege_escalation_tool} is not part of minimal Arch default setup, be "
@@ -965,23 +980,23 @@ msgstr "因为:"
 msgid "`{var_name}` should be list."
 msgstr ""
 
-#: pikaur/pkg_cache_cli.py:19
+#: pikaur/pkg_cache_cli.py:18
 msgid "Build directory"
 msgstr "Build 目录"
 
-#: pikaur/pkg_cache_cli.py:20
+#: pikaur/pkg_cache_cli.py:19
 msgid "Packages directory"
 msgstr "Packages目录"
 
-#: pikaur/pkg_cache_cli.py:23
+#: pikaur/pkg_cache_cli.py:22
 msgid "Do you want to remove all files?"
 msgstr "您想要删除所有文件吗?"
 
-#: pikaur/pkg_cache_cli.py:27
+#: pikaur/pkg_cache_cli.py:26
 msgid "Directory is empty."
 msgstr "目录为空."
 
-#: pikaur/pkg_cache_cli.py:34
+#: pikaur/pkg_cache_cli.py:33
 msgid "removing all files from cache..."
 msgstr "从缓存中删除所有文件..."
 
@@ -1030,7 +1045,7 @@ msgstr "({} 天之前)"
 msgid "orphaned"
 msgstr ""
 
-#: pikaur/print_department.py:317 pikaur/print_department.py:901
+#: pikaur/print_department.py:317 pikaur/print_department.py:907
 msgid "outofdate"
 msgstr "过期"
 
@@ -1125,33 +1140,33 @@ msgstr "{name} {version} {package_source} 包是最新的 - 跳过"
 msgid "Stable versions of the following devel packages have newer versions:"
 msgstr ""
 
-#: pikaur/print_department.py:870
+#: pikaur/print_department.py:876
 #, python-brace-format
 msgid "[installed: {version}]"
 msgstr "[已安装: {version}]"
 
-#: pikaur/print_department.py:874
+#: pikaur/print_department.py:880
 msgid "[installed]"
 msgstr "[已安装]"
 
-#: pikaur/prompt.py:196
+#: pikaur/prompt.py:195
 msgid "Do you want to proceed?"
 msgstr "您想要继续执行吗?"
 
-#: pikaur/prompt.py:200
+#: pikaur/prompt.py:199
 #, python-brace-format
 msgid "[Y]es ({reason})"
 msgstr ""
 
-#: pikaur/prompt.py:249 pikaur/urllib_helper.py:43 pikaur/urllib_helper.py:73
+#: pikaur/prompt.py:248 pikaur/urllib_helper.py:97 pikaur/urllib_helper.py:132
 msgid "Do you want to retry?"
 msgstr "您想要重试吗?"
 
-#: pikaur/prompt.py:290
+#: pikaur/prompt.py:289
 msgid "no editor found. Try setting $VISUAL or $EDITOR."
 msgstr "未找到编辑器. 尝试设置 $VISUAL 或 $EDITOR."
 
-#: pikaur/prompt.py:292
+#: pikaur/prompt.py:291
 msgid "Do you want to proceed without editing?"
 msgstr "您想要不编辑而继续执行吗?"
 
@@ -1187,26 +1202,26 @@ msgid_plural ""
 msgstr[0] "'{packages}' 在库中但无法被安装"
 msgstr[1] "'{packages}' 在库中但无法被安装"
 
-#: pikaur/search_cli.py:88
+#: pikaur/search_cli.py:85
 #, python-brace-format
 msgid "AUR: Too many package results for '{query}'"
 msgstr "AUR: '{query}' 的软件包结果过多"
 
-#: pikaur/search_cli.py:95
+#: pikaur/search_cli.py:92
 #, python-brace-format
 msgid "AUR: Query arg too small '{query}'"
 msgstr ""
 
-#: pikaur/search_cli.py:202
+#: pikaur/search_cli.py:199
 #, python-brace-format
 msgid "Searching... [{bar}]"
 msgstr "搜索中... [{bar}]"
 
-#: pikaur/search_cli.py:222
+#: pikaur/search_cli.py:219
 msgid "AUR returned error:"
 msgstr ""
 
-#: pikaur/srcinfo.py:140
+#: pikaur/srcinfo.py:139
 #, python-brace-format
 msgid "failed to generate .SRCINFO from {}:"
 msgstr ""
@@ -1221,12 +1236,17 @@ msgstr[1] "读取 AUR 包信息..."
 msgid "(ignored in Pacman config)"
 msgstr "(在 Pacman 配置中被忽略)"
 
-#: pikaur/urllib_helper.py:46 pikaur/urllib_helper.py:77
+#: pikaur/urllib_helper.py:64
+#, python-brace-format
+msgid "URL worker exited with status {returncode}"
+msgstr ""
+
+#: pikaur/urllib_helper.py:100 pikaur/urllib_helper.py:136
 #, python-brace-format
 msgid "Sleeping for {} seconds..."
 msgstr "等待 {} 秒"
 
-#: pikaur/urllib_helper.py:106
+#: pikaur/urllib_helper.py:165
 #, fuzzy
 msgid "pikaur requires python-pysocks to use a socks5 proxy."
 msgstr "pikaur 需要运行于 Python >= 3.7."

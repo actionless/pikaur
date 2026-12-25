@@ -18,7 +18,7 @@ class MarkDependentTest(PikaurTestCase):
             aur_updates: list[AURInstallInfo],
             aur_deps: list[AURInstallInfo],
     ) -> None:
-        nodejs = self.make_repo_package("nodejs")
+        nodejs = self.create_repo_package("nodejs")
         with (
             patch("pikaur.install_info_fetcher.parse_args", return_value=MagicMock(sysupgrade=0)),
             patch.object(InstallInfoFetcher, "get_all_packages_info"),
@@ -48,7 +48,7 @@ class MarkDependentTest(PikaurTestCase):
 
     def test_aur_dep_keeps_its_name(self) -> None:
         """AUR dep also providing a repo dep should not be renamed to it (issue #938)."""
-        yarn = RepoInstallInfo(package=self.make_repo_package("yarn", depends=("nodejs", )))
+        yarn = RepoInstallInfo(package=self.create_repo_package("yarn", depends=("nodejs", )))
         arduino = AURInstallInfo(package=AURPackageInfo(
             packagebase="arduino-ide", name="arduino-ide", version="2.3.11-1",
             makedepends=["nodejs-lts-iron-bin", "yarn"],
@@ -68,7 +68,7 @@ class MarkDependentTest(PikaurTestCase):
     def test_repo_provider_is_marked(self) -> None:
         """Repo package chosen as a provider should be shown under the requested name."""
         nodejs_lts = RepoInstallInfo(
-            package=self.make_repo_package("nodejs-lts-jod", provides=("nodejs=22.0.0", )),
+            package=self.create_repo_package("nodejs-lts-jod", provides=("nodejs=22.0.0", )),
         )
         arduino = AURInstallInfo(package=AURPackageInfo(
             packagebase="arduino-ide", name="arduino-ide", version="2.3.11-1",

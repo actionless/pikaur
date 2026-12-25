@@ -18,7 +18,7 @@ class PacmanTestCase(PikaurTestCase):
             stdout_text="reponame/jdk-openjdk", returncode=0,
         )
         pyalpm_pkgs = {
-            "reponame/jdk-openjdk": self.make_repo_package(
+            "reponame/jdk-openjdk": self.create_repo_package(
                 "jdk-openjdk", provides=("java-runtime",),
             ),
         }

@@ -328,7 +328,7 @@ class PikaurTestCase(TestCase):
         )
 
     @staticmethod
-    def make_repo_package(
+    def create_repo_package(
             name: str,
             *,
             version: str = "1-1", depends: tuple[str, ...] = (), provides: tuple[str, ...] = (),

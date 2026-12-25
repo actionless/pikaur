@@ -65,3 +65,9 @@ package() {
 	cp -R ./packaging/usr "${pkgdir}"
 	cp -R ./dist/usr "${pkgdir}"
 }
+
+check() {
+	cd "${srcdir}/${pkgname}" || exit 2
+	PYTHONPATH="${pkgdir}/usr/lib/python$(python3 -c 'import sys ; print(f"{sys.version_info.major}.{sys.version_info.minor}")')/site-packages/:${PYTHONPATH}" \
+		make unit
+}

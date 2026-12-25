@@ -179,8 +179,6 @@ def pretty_format_upgradeable(  # pylint: disable=too-many-statements  # ruff: i
     def _bold_line(line: str) -> str:
         return bold_line(line) if parent_color else line
 
-    # @TODO: python 3.11
-    # type_sort_key = tuple[str, *tuple[int, ...]] | str
     type_sort_key = (
         tuple[str, str] | tuple[str, int] |
         tuple[int, str] | str

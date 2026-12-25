@@ -71,11 +71,11 @@ from .urllib_helper import wrap_proxy_env
 from .version import VersionMatcher, compare_versions
 
 if TYPE_CHECKING:
-    from typing import Final
+    from typing import Final, Unpack  # noqa: V104
 
     from .args import PikaurArgs
     from .pacman import ProvidedDependency
-    from .spawn import InteractiveSpawn, SpawnArgs
+    from .spawn import InteractiveSpawn, InteractiveSpawnArgs, SpawnArgs
 
 logger = create_logger("build")
 
@@ -88,8 +88,18 @@ class PkgbuildChanged(Exception):  # ruff: ignore[exception-class-without-error-
     pass
 
 
-def _shell(cmds: list[str]) -> "InteractiveSpawn":
-    return interactive_spawn(isolate_root_cmd(wrap_proxy_env(cmds)))
+def _spawn(cmds: list[str], **kwargs: "Unpack[SpawnArgs]") -> "InteractiveSpawn":
+    return spawn(isolate_root_cmd(wrap_proxy_env(cmds)), **kwargs)
+
+
+def _interactive_spawn(
+        cmds: list[str], **kwargs: "Unpack[InteractiveSpawnArgs]",
+) -> "InteractiveSpawn":
+    return interactive_spawn(isolate_root_cmd(wrap_proxy_env(cmds)), **kwargs)
+
+
+def _joined_spawn(cmds: list[str], **kwargs: "Unpack[SpawnArgs]") -> "InteractiveSpawn":
+    return joined_spawn(isolate_root_cmd(wrap_proxy_env(cmds)), **kwargs)
 
 
 def isolated_mkdir(to_path: Path) -> None:
@@ -104,7 +114,7 @@ def isolated_mkdir(to_path: Path) -> None:
         )
 
 
-def copy_aur_repo(from_path: Path, to_path: Path) -> None:
+def copy_files(from_path: Path, to_path: Path) -> None:
     from_path = from_path.resolve()
     to_path = to_path.resolve()
     if not to_path.exists():
@@ -240,14 +250,14 @@ class PackageBuild(ComparableType):
         self._local_provided_pkgs_with_build_deps = {}
 
     def git_diff(self) -> "InteractiveSpawn":
-        return _shell([
+        return _interactive_spawn([
             "git",
             "-C", str(self.repo_path),
             "diff",
         ])
 
     def git_reset_changed(self) -> "InteractiveSpawn":
-        return _shell([
+        return _interactive_spawn([
             "git",
             "-C", str(self.repo_path),
             "checkout",
@@ -256,14 +266,14 @@ class PackageBuild(ComparableType):
         ])
 
     def git_stash(self) -> "InteractiveSpawn":
-        return _shell([
+        return _interactive_spawn([
             "git",
             "-C", str(self.repo_path),
             "stash",
         ])
 
     def git_stash_pop(self) -> "InteractiveSpawn":
-        return _shell([
+        return _interactive_spawn([
             "git",
             "-C", str(self.repo_path),
             "stash",
@@ -290,7 +300,7 @@ class PackageBuild(ComparableType):
             ]
         result: InteractiveSpawn | None = None
         if cmd_args:
-            result = spawn(isolate_root_cmd(wrap_proxy_env(cmd_args)))
+            result = _spawn(cmd_args)
         self.reviewed = self.current_hash == self.last_installed_hash
         return result
 
@@ -349,10 +359,8 @@ class PackageBuild(ComparableType):
             f"{color_line(DECORATION, ColorsHighlight.white)} {message}...",
             tty_restore=tty_restore,
         )
-        pkgver_result = joined_spawn(
-            isolate_root_cmd(
-                [*MakePkgCommand.get(), "--nobuild", "--nocheck", "--nodeps"],
-            ),
+        pkgver_result = _joined_spawn(
+            [*MakePkgCommand.get(), "--nobuild", "--nocheck", "--nodeps"],
             cwd=self.build_dir,
         )
         if pkgver_result.returncode != 0:
@@ -404,11 +412,10 @@ class PackageBuild(ComparableType):
                     interactive_spawn(
                         [*editor_cmd, str(self.pkgbuild_path)],
                     )
-                    interactive_spawn(isolate_root_cmd([
-                        "cp",
-                        str(self.pkgbuild_path),
-                        str(self.build_dir / DEFAULT_PKGBUILD_BASENAME),
-                    ]))
+                    copy_files(
+                        self.pkgbuild_path,
+                        self.build_dir / DEFAULT_PKGBUILD_BASENAME,
+                    )
                     raise PkgbuildChanged
                 self.get_latest_dev_sources(check_dev_pkgs=check_dev_pkgs)
                 return
@@ -544,10 +551,8 @@ class PackageBuild(ComparableType):
             PackageDB.discard_local_cache()
 
     def set_built_package_path(self) -> None:  # pylint: disable=too-many-branches
-        pkg_paths_spawn = spawn(
-            isolate_root_cmd(
-                [*MakePkgCommand.get(), "--packagelist"],
-            ),
+        pkg_paths_spawn = _spawn(
+            [*MakePkgCommand.get(), "--packagelist"],
             cwd=self.build_dir,
         )
         if pkg_paths_spawn.returncode != 0:
@@ -639,7 +644,7 @@ class PackageBuild(ComparableType):
             return
         if self.build_dir.exists() and not self.keep_build_dir:
             remove_dir(self.build_dir)
-        copy_aur_repo(self.repo_path, self.build_dir)
+        copy_files(self.repo_path, self.build_dir)
 
         pkgbuild_name = self.pkgbuild_path.name
         if pkgbuild_name != DEFAULT_PKGBUILD_BASENAME:
@@ -843,8 +848,7 @@ class PackageBuild(ComparableType):
         if self.build_gpgdir:
             env["GNUPGHOME"] = self.build_gpgdir
 
-        cmd_args = isolate_root_cmd(cmd_args, env=env)
-        spawn_kwargs: SpawnArgs = {
+        spawn_kwargs: InteractiveSpawnArgs = {
             "cwd": str(self.build_dir),
             "env": {**os.environ, **env},
         }
@@ -854,7 +858,7 @@ class PackageBuild(ComparableType):
                 "stderr": PIPE,
             })
 
-        result = interactive_spawn(
+        result = _interactive_spawn(
             cmd_args,
             **spawn_kwargs,
         )
@@ -965,11 +969,10 @@ class PackageBuild(ComparableType):
                     interactive_spawn(
                         [*editor_cmd, str(self.pkgbuild_path)],
                     )
-                    interactive_spawn(isolate_root_cmd([
-                        "cp",
-                        str(self.pkgbuild_path),
-                        str(self.build_dir / DEFAULT_PKGBUILD_BASENAME),
-                    ]))
+                    copy_files(
+                        self.pkgbuild_path,
+                        self.build_dir / DEFAULT_PKGBUILD_BASENAME,
+                    )
                     raise PkgbuildChanged
                 continue
             if answer == translate("a"):

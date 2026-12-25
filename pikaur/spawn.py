@@ -18,10 +18,12 @@ if TYPE_CHECKING:
     IOStream = IO[bytes] | int | None
 
     class SpawnArgs(TypedDict):
+        cwd: NotRequired[str | Path]
+        env: NotRequired[dict[str, str]]
+
+    class InteractiveSpawnArgs(SpawnArgs):
         stdout: NotRequired["IOStream"]
         stderr: NotRequired["IOStream"]
-        cwd: NotRequired[str]
-        env: NotRequired[dict[str, str]]
 
 
 PIPE: "Final" = subprocess.PIPE
@@ -77,7 +79,7 @@ def interactive_spawn(
         cwd: str | Path | None = None,
         env: dict[str, str] | None = None,
 ) -> InteractiveSpawn:
-    kwargs: SpawnArgs = {}
+    kwargs: InteractiveSpawnArgs = {}
     if stdout:
         kwargs["stdout"] = stdout
     if stderr:

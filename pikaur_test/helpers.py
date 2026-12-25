@@ -332,10 +332,11 @@ class PikaurTestCase(TestCase):
             name: str,
             *,
             version: str = "1-1", depends: tuple[str, ...] = (), provides: tuple[str, ...] = (),
+            repository: str = "pikaur_unit_test",
     ) -> mock.MagicMock:
         package = mock.MagicMock(version=version, depends=list(depends), provides=list(provides))
         package.name = name
-        package.db.name = "extra"
+        package.db.name = repository
         return package
 
 

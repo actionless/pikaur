@@ -19,7 +19,7 @@ class PacmanTestCase(PikaurTestCase):
         )
         pyalpm_pkgs = {
             "reponame/jdk-openjdk": self.create_repo_package(
-                "jdk-openjdk", provides=("java-runtime",),
+                "jdk-openjdk", provides=("java-runtime",), repository="reponame",
             ),
         }
 
@@ -32,6 +32,7 @@ class PacmanTestCase(PikaurTestCase):
 
             found_pkg = PackageDB.find_repo_package("java-runtime")
             self.assertIn("jdk-openjdk", found_pkg.name)
+            self.assertEqual("reponame", found_pkg.db.name)
 
             # not sure whatever we need this one though 🤔
             # spawn_mock.assert_called_with([

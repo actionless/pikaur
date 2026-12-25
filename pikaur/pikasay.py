@@ -240,7 +240,7 @@ def pikasay_cli(
         help="default or cat",
     )
     if is_pikaur_embed:
-        parser.prog += " -Xs"  # noqa: vulture
+        parser.prog += " -Xs"  # noqa: V101
         args, _unknown = parser.parse_known_args()
     else:
         args = parser.parse_args()

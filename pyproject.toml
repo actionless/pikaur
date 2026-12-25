@@ -189,6 +189,18 @@ external = [
   # flake8:
   "F821",
   # vulture:
+  #    ERROR_CODES = {
+  #        "attribute": "V101",
+  #        "class": "V102",
+  #        "function": "V103",
+  #        "import": "V104",
+  #        "method": "V105",
+  #        "property": "V106",
+  #        "variable": "V107",
+  #        "unreachable_code": "V201",
+  #    }
+  "V101",
+  "V104",
   "V201",
 ]
 

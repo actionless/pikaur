@@ -287,6 +287,26 @@ def pkg_is_installed(pkg_name: str) -> bool:
     ]
 
 
+class PyAlpmPackageMock(mock.MagicMock):
+    name: str
+
+
+class PyAlpmHandleMock:
+    def __init__(self, data: list[PyAlpmPackageMock]) -> None:
+        self.data = data
+
+    def search(self, *_args: "Any", **_kwargs: "Any") -> list[PyAlpmPackageMock]:
+        return self.data
+
+
+class PyAlpmMock:
+    def __init__(self, data: list[PyAlpmPackageMock]) -> None:
+        self.data = data
+
+    def get_syncdbs(self) -> list[PyAlpmHandleMock]:
+        return [PyAlpmHandleMock(self.data)]
+
+
 class PikaurTestCase(TestCase):
     # pylint: disable=invalid-name
 
@@ -333,8 +353,8 @@ class PikaurTestCase(TestCase):
             *,
             version: str = "1-1", depends: tuple[str, ...] = (), provides: tuple[str, ...] = (),
             repository: str = "pikaur_unit_test",
-    ) -> mock.MagicMock:
-        package = mock.MagicMock(version=version, depends=list(depends), provides=list(provides))
+    ) -> PyAlpmPackageMock:
+        package = PyAlpmPackageMock(version=version, depends=list(depends), provides=list(provides))
         package.name = name
         package.db.name = repository
         return package

@@ -4,7 +4,7 @@
 from unittest import mock
 
 from pikaur.pacman import PackageDB, RepositoryNotFoundError
-from pikaur_test.helpers import PikaurTestCase
+from pikaur_test.helpers import PikaurTestCase, PyAlpmMock, PyAlpmPackageMock
 
 
 class PacmanTestCase(PikaurTestCase):
@@ -17,16 +17,20 @@ class PacmanTestCase(PikaurTestCase):
         pacman_reply = mock.MagicMock(
             stdout_text="reponame/jdk-openjdk", returncode=0,
         )
-        pyalpm_pkgs = {
-            "reponame/jdk-openjdk": self.create_repo_package(
+        pyalpm_pkgs = [
+            self.create_repo_package(
                 "jdk-openjdk", provides=("java-runtime",), repository="reponame",
             ),
-        }
+        ]
 
         with (
             mock.patch.object(PackageDB, "_pacman_pformat_cache", new={}),
             mock.patch("pikaur.pacman.spawn", return_value=pacman_reply),  # as spawn_mock,
-            mock.patch.object(PackageDB, "get_repo_dict", return_value=pyalpm_pkgs),
+
+            mock.patch.object(PackageDB, "_packages_list_cache", new={}),
+            mock.patch.object(PackageDB, "_packages_dict_cache", new={}),
+            mock.patch.object(PackageDB, "get_alpm_handle", return_value=PyAlpmMock(pyalpm_pkgs)),
+            mock.patch("pikaur.pacman.pyalpm.Package", new=PyAlpmPackageMock),
         ):
             # Actual testcase starts here 😸
 

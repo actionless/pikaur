@@ -10,39 +10,43 @@ from .args import (
     reconstruct_args,
 )
 from .i18n import PIKAUR_NAME, translate
-from .pikaprint import print_stdout
+from .pikaprint import (
+    ColorsHighlight,
+    color_line,
+    print_stdout,
+)
 from .spawn import spawn
 
 if TYPE_CHECKING:
     from typing import Final
 
 FIRST_COLUMN_MARGIN: "Final" = 5
-FIRST_COLUMN_WIDTH: "Final" = 16
+FIRST_COLUMN_WIDTH: "Final" = 18
 
 
 def _format_options_help(options: list[HelpMessage]) -> str:
-    lines = []
+    parts: list[str] = []
+    indent = "\n" + " " * (FIRST_COLUMN_MARGIN + FIRST_COLUMN_WIDTH)
+
     for help_msg in options:
         if not help_msg.doc:
             continue
-        short_opt = (help_msg.short and ("-" + help_msg.short + ",")) or ""
-        long_opt = (
-            (help_msg.long and ("--" + help_msg.long)) or ""
-        ) + (
-            f" <{help_msg.placeholder}>" if help_msg.placeholder else ""
-        )
-        lines.append(
-            "{:>{first_column_margin}} {:<{first_column_width}} {}".format(
-                short_opt,
-                long_opt,
-                help_msg.doc if (
-                    (len(short_opt) + 1 + len(long_opt) + 2) < FIRST_COLUMN_WIDTH
-                ) else f"\n{(FIRST_COLUMN_MARGIN + FIRST_COLUMN_WIDTH + 2) * ' '}{help_msg.doc}",
-                first_column_margin=FIRST_COLUMN_MARGIN,
-                first_column_width=FIRST_COLUMN_WIDTH,
-            ),
-        )
-    return "\n".join(lines)
+
+        short_opt = f"-{help_msg.short}," if help_msg.short else ""
+        long_opt = f" --{help_msg.long}" if help_msg.long else ""
+        placeholder = f" <{help_msg.placeholder}>" if help_msg.placeholder else ""
+        padding = FIRST_COLUMN_WIDTH - len(long_opt) - len(placeholder)
+
+        parts.extend([
+            "\n" if parts else "",
+            color_line(f"{short_opt:>{FIRST_COLUMN_MARGIN}}", ColorsHighlight.green),
+            color_line(long_opt, ColorsHighlight.cyan),
+            color_line(placeholder, ColorsHighlight.yellow),
+            " " * padding if padding > 0 else indent,
+            help_msg.doc,
+        ])
+
+    return "".join(parts)
 
 
 def cli_print_help() -> None:
@@ -59,7 +63,8 @@ def cli_print_help() -> None:
         pacman_help = proc.stdout_text.replace(
             "pacman", PIKAUR_NAME,
         ).replace(
-            "options:", "\n" + translate("Common pacman options:"),
+            "options:",
+            "\n" + color_line(translate("Common pacman options:"), ColorsHighlight.blue),
         )
     else:
         pacman_help = ""
@@ -92,6 +97,10 @@ def cli_print_help() -> None:
 
     print_stdout("".join([
         pacman_help,
-        "\n\n" + translate("Pikaur-specific options:") + "\n" if pikaur_options_help else "",
+        (
+            "\n" + color_line(translate("Pikaur-specific options:"), ColorsHighlight.blue) + "\n"
+            if pikaur_options_help else
+            ""
+        ),
         _format_options_help(pikaur_options_help),
     ]))

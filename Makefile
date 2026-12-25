@@ -211,9 +211,7 @@ mypy:
 
 vulture:
 	# Running vulture:
-	$(PYTHON) -m vulture $(TARGETS) \
-		--min-confidence=1 \
-		--sort-by-size
+	$(PYTHON) -m vulture $(TARGETS)
 	# :: vulture passed ::
 
 shellcheck:

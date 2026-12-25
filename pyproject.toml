@@ -76,6 +76,10 @@ max-complexity = 19
 [tool.pyrefly]
 search-path = ["./maintenance_scripts/mypy_stubs"]
 
+[tool.vulture]
+min_confidence = 1
+sort_by_size = true
+
 [tool.ruff.format]
 preview = true
 

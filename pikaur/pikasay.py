@@ -195,7 +195,7 @@ def pikasay(
 
 def pikasay_cli(
     *,
-    allow_unknown_args: bool = False,
+    is_pikaur_embed: bool = False,
 ) -> None:
     parser = argparse.ArgumentParser(
         description="⚡️PikaSay",
@@ -239,7 +239,8 @@ def pikasay_cli(
         default="default",
         help="default or cat",
     )
-    if allow_unknown_args:
+    if is_pikaur_embed:
+        parser.prog += " -Xs"
         args, _unknown = parser.parse_known_args()
     else:
         args = parser.parse_args()

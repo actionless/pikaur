@@ -277,7 +277,7 @@ def execute_pikaur_operation(
 def cli_extras() -> None:
     args = parse_args()
     if args.say:
-        pikasay_cli(allow_unknown_args=True)
+        pikasay_cli(is_pikaur_embed=True)
     elif args.dep_tree or args.req_tree:
         if not args.positional:
             print_error(translate("no package(s) specified"))

@@ -8,6 +8,7 @@ import sys
 from abc import ABC, abstractmethod
 from collections import UserDict
 from collections.abc import Callable
+from functools import lru_cache
 from pathlib import Path
 from tempfile import gettempdir
 from typing import ClassVar, Final, NotRequired, TypedDict
@@ -24,13 +25,7 @@ BOOL: "Final" = "bool"
 INT: "Final" = "int"
 STR: "Final" = "str"
 
-
-# DECORATION: "Final" = "::"
-# DECORATION: "Final" = "△ "
-# DECORATION: "Final" = "🛴"
-DECORATION: "Final" = "🚛"
-# DECORATION: "Final" = "⚡️"
-# @TODO: make it configurable later on
+_DECORATION_FALLBACK: "Final" = "::"
 
 
 class DeprecatedConfigValue(TypedDict):
@@ -57,7 +52,7 @@ class ConfigValueType(TypedDict):
 
 def _err_write(message: str) -> None:
     sys.stderr.write(" ".join([
-        DECORATION,
+        _DECORATION_FALLBACK,
         translate("error:"),
         message,
         "\n",
@@ -66,7 +61,7 @@ def _err_write(message: str) -> None:
 
 def _warn_write(message: str) -> None:
     sys.stderr.write(" ".join([
-        DECORATION,
+        _DECORATION_FALLBACK,
         translate("warning:"),
         message,
         "\n",
@@ -527,6 +522,12 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                         "data_type": BOOL,
                         "default": "yes",
                     },
+                    "Decoration": {
+                        "data_type": STR,
+                        # "default": "::",
+                        "default": "🎄",
+                        # "default": "⚡️",
+                    },
                 },
                 "misc": {
                     "AurHost": {
@@ -911,3 +912,8 @@ class PikaurConfig:
                 option_schema["warning"]["message"],
                 "\n",
             ]))
+
+
+@lru_cache
+def decoration() -> str:
+    return PikaurConfig().ui.Decoration.get_str()

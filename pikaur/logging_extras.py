@@ -4,7 +4,7 @@ from logging import Logger
 from typing import TYPE_CHECKING
 
 from .args import parse_args
-from .config import DECORATION
+from .config import decoration
 from .i18n import translate
 from .pikaprint import Colors, ColorsHighlight, color_line, print_stderr
 
@@ -52,7 +52,7 @@ def print_debug(message: "Any", *, lock: bool = True) -> None:
         # to avoid mixing together with pacman's debug messages:
         prefix = translate("pikaur debug:")
     print_stderr(" ".join((
-        color_line(f"{DECORATION} {prefix}", Colors.cyan),
+        color_line(f"{decoration()} {prefix}", Colors.cyan),
         str(message),
     )), lock=lock)
 

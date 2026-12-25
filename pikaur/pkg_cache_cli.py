@@ -1,5 +1,5 @@
 from .args import parse_args, reconstruct_args
-from .config import DECORATION, BuildCachePath, PackageCachePath
+from .config import BuildCachePath, PackageCachePath, decoration
 from .i18n import translate
 from .logging_extras import create_logger
 from .os_utils import remove_dir
@@ -26,7 +26,7 @@ def clean_aur_cache() -> None:
             print_stdout(translate("Directory is empty."))
         elif ask_to_continue(
             text=(
-                f"{color_line(DECORATION, ColorsHighlight.blue)}"
+                f"{color_line(decoration(), ColorsHighlight.blue)}"
                 f" {bold_line(question)}"
             ),
         ):

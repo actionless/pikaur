@@ -6,7 +6,7 @@ from pprint import pformat
 from typing import TYPE_CHECKING, Any, Final, NamedTuple, NoReturn
 
 from .argparse_extras import ArgumentParserWithUnknowns
-from .config import DECORATION, PikaurConfig
+from .config import PikaurConfig, decoration
 from .i18n import PIKAUR_NAME, translate, translate_many
 
 if TYPE_CHECKING:
@@ -127,7 +127,7 @@ def pprint_stderr(msg: "Any") -> None:
 def print_error(message: str = "") -> None:
     print_stderr(
         " ".join((
-            DECORATION,
+            decoration(),
             translate("error:"),
             message,
         )),

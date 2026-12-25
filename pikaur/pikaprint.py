@@ -10,7 +10,7 @@ from itertools import zip_longest
 from typing import TYPE_CHECKING
 
 from .args import ColorFlagValues, parse_args
-from .config import DECORATION
+from .config import decoration
 from .i18n import translate
 from .lock import FancyLock
 
@@ -219,7 +219,9 @@ def print_warning(
 ) -> None:
     print_stderr(
         " ".join([
-            color_line(" ".join((DECORATION, translate("warning:"))), ColorsHighlight.yellow),
+            color_line(" ".join((
+                decoration(), translate("warning:"),
+            )), ColorsHighlight.yellow),
             message,
         ]),
         lock=lock,
@@ -237,7 +239,9 @@ def print_error(
 ) -> None:
     print_stderr(
         " ".join([
-            color_line(" ".join((DECORATION, translate("error:"))), ColorsHighlight.red),
+            color_line(" ".join((
+                decoration(), translate("error:"),
+            )), ColorsHighlight.red),
             message,
         ]),
         lock=lock,

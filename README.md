@@ -218,6 +218,9 @@ Comma-separated list of packages names or globs, which upgrade should have addit
 ##### WarnAboutNonDefaultPrivilegeEscalationTool (default: yes)
 Print warning when using privilege escalation tool other than `sudo`.
 
+##### Decoration (default: 🎄)
+Terminal decoration displayed before Pikaur's UI messages.
+
 
 #### [misc]
 

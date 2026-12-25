@@ -14,11 +14,11 @@ from .args import parse_args, reconstruct_args
 from .aur import find_aur_packages
 from .build import PackageBuild, PkgbuildChanged, clone_aur_repos
 from .config import (
-    DECORATION,
     DEFAULT_CONFIG_ENCODING,
     BuildCachePath,
     DiffPagerValues,
     PikaurConfig,
+    decoration,
 )
 from .conflicts import find_aur_conflicts
 from .exceptions import (
@@ -227,7 +227,7 @@ class InstallPackagesCLI:
         if self.args.sysupgrade and not self.args.repo:
             message = translate("Starting full AUR upgrade...")
             print_stderr(
-                f"{color_line(DECORATION, ColorsHighlight.blue)}"
+                f"{color_line(decoration(), ColorsHighlight.blue)}"
                 f" {bold_line(message)}",
             )
         if self.args.aur:
@@ -367,7 +367,7 @@ class InstallPackagesCLI:
         ]
         answer = get_input(
             (
-                f"{color_line(DECORATION, ColorsHighlight.yellow)}"
+                f"{color_line(decoration(), ColorsHighlight.yellow)}"
                 f" {question}\n"
                 f"{NEWLINE.join(options)}\n> "
             ),
@@ -393,7 +393,7 @@ class InstallPackagesCLI:
         ]
         answer = get_input(
             (
-                f"{color_line(DECORATION, ColorsHighlight.yellow)}"
+                f"{color_line(decoration(), ColorsHighlight.yellow)}"
                 f" {question}\n"
                 f"{NEWLINE.join(options)}\n> "
             ),
@@ -516,7 +516,7 @@ class InstallPackagesCLI:
                 self.install_repo_packages()
             else:
                 print_stdout(" ".join((
-                    color_line(DECORATION, ColorsHighlight.green),
+                    color_line(decoration(), ColorsHighlight.green),
                     translate("Nothing to do."),
                 )))
             raise SystemExit(0)
@@ -529,7 +529,7 @@ class InstallPackagesCLI:
                 line = raw_line.lstrip()
                 if not line:
                     continue
-                if not line.startswith(DECORATION) and not line.startswith("#"):
+                if not line.startswith(decoration()) and not line.startswith("#"):
                     pkg_name = line.split()[0]
                     # for provided package selection: (mb later for optional deps)
                     pkg_name = pkg_name.split("#")[0].strip()
@@ -588,11 +588,11 @@ class InstallPackagesCLI:
             )
             prompt = "".join((
                 (
-                    f"{color_line(DECORATION, ColorsHighlight.blue)}"
+                    f"{color_line(decoration(), ColorsHighlight.blue)}"
                     f" {bold_line(question)}"
                 ),
                 *(
-                    f"\n{color_line(DECORATION, ColorsHighlight.blue)}"
+                    f"\n{color_line(decoration(), ColorsHighlight.blue)}"
                     f" {bold_line(options_line)}"
                     for options_line
                     in options_lines
@@ -605,7 +605,7 @@ class InstallPackagesCLI:
             if self.news and self.news.any_news:
                 options_news = translate("[c]onfirm Arch NEWS as read")
                 prompt += (
-                    f"\n{color_line(DECORATION, ColorsHighlight.blue)}"
+                    f"\n{color_line(decoration(), ColorsHighlight.blue)}"
                     f" {bold_line(options_news)}"
                 )
                 answers += translate("c")
@@ -796,7 +796,7 @@ class InstallPackagesCLI:
                     answer = translate("a")
                 else:  # pragma: no cover
                     prompt = "{} {}\n> ".format(
-                        color_line(DECORATION, ColorsHighlight.yellow),
+                        color_line(decoration(), ColorsHighlight.yellow),
                         "\n".join((
                             translate("Try recovering?"),
                             translate("[T] try again"),
@@ -922,7 +922,7 @@ class InstallPackagesCLI:
                     new=new_pkg_name, installed=pkg_conflict,
                 )
                 answer = ask_to_continue(
-                    f"{color_line(DECORATION, ColorsHighlight.yellow)} {bold_line(question)}",
+                    f"{color_line(decoration(), ColorsHighlight.yellow)} {bold_line(question)}",
                     default_yes=False,
                 )
                 if not answer:
@@ -941,7 +941,7 @@ class InstallPackagesCLI:
                 name=", ".join(package_build.package_names),
                 flag=(noedit and "--noedit") or (self.args.noconfirm and "--noconfirm"),
             )
-            print_stderr(f"{color_line(DECORATION, ColorsHighlight.yellow)} {message}")
+            print_stderr(f"{color_line(decoration(), ColorsHighlight.yellow)} {message}")
             return False
         if not ask_to_continue(
                 translate("Do you want to {edit} {file} for {name} package?").format(

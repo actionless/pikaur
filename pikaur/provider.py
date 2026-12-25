@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING, ClassVar, cast
 
-from .config import DECORATION
+from .config import decoration
 from .i18n import translate
 from .pikaprint import Colors, bold_line, color_line, print_error, print_stdout
 from .pikatypes import AURPackageInfo, SamePackageT
@@ -37,7 +37,7 @@ class Provider:
 
         print_stdout(
             "\n"
-            + color_line(f"{DECORATION} ", Colors.cyan)
+            + color_line(f"{decoration()} ", Colors.cyan)
             + translate("Choose a package provider for {dependency}:").format(
                 dependency=bold_line(dependency),
             ),
@@ -62,7 +62,7 @@ class Provider:
         )
         if not verbose:
             print_stdout(
-                color_line(f"{DECORATION} ", Colors.cyan)
+                color_line(f"{decoration()} ", Colors.cyan)
                 + translate("[v]iew package details"),
             )
 

@@ -285,6 +285,13 @@ def get_pikaur_bool_opts(action: str | None = None) -> ArgSchema:
                 translate("less verbose output"),
                 help_only=True,
             ),
+            Arg(
+                "s", "say",
+                None,
+                translate(
+                    "pika-print message in decorated balloon. See `{arg0} -Xsh` for more options.",
+                ).format(arg0=_get_app_name()),
+            ),
         ]
     result += [
         Arg(
@@ -582,6 +589,7 @@ class PikaurArgs(argparse.Namespace):
     skip_aur_pull: bool | None
     print_commands: bool = False
     pikaur_debug: bool = False
+    say: bool = False
 
     def __init__(self) -> None:
         self.positional = []

@@ -193,7 +193,10 @@ def pikasay(
     print_stdout(message)
 
 
-def pikasay_cli() -> None:
+def pikasay_cli(
+    *,
+    allow_unknown_args: bool = False,
+) -> None:
     parser = argparse.ArgumentParser(
         description="⚡️PikaSay",
     )
@@ -236,7 +239,10 @@ def pikasay_cli() -> None:
         default="default",
         help="default or cat",
     )
-    args = parser.parse_args()
+    if allow_unknown_args:
+        args, _unknown = parser.parse_known_args()
+    else:
+        args = parser.parse_args()
 
     text = " ".join(args.text)
     if args.stdin:

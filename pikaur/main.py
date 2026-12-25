@@ -39,6 +39,7 @@ from .os_utils import (
 )
 from .pacman import PackageDB
 from .pikaprint import TTYRestore, bold_line, print_error, print_stderr, print_warning
+from .pikasay import pikasay_cli
 from .pikatypes import AURPackageInfo
 from .pikspect import PikspectSignalHandler
 from .pkg_cache_cli import cli_clean_packages_cache
@@ -275,7 +276,9 @@ def execute_pikaur_operation(
 
 def cli_extras() -> None:
     args = parse_args()
-    if args.dep_tree or args.req_tree:
+    if args.say:
+        pikasay_cli(allow_unknown_args=True)
+    elif args.dep_tree or args.req_tree:
         if not args.positional:
             print_error(translate("no package(s) specified"))
         for pkg in args.positional:
@@ -308,7 +311,7 @@ def cli_entry_point() -> None:  # pylint: disable=too-many-statements  # ruff: i
         url_worker()
         raise SystemExit(0)
 
-    if args.help:
+    if args.help and not args.say:
         pikaur_operation = cli_print_help
 
     elif args.version:

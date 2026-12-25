@@ -30,6 +30,7 @@ COPY ./locale/. /opt/app-build/locale
 COPY ./PKGBUILD ./PKGBUILD_dev_deps ./Makefile ./README.md ./pyproject.toml ./.flake8 ./LICENSE /opt/app-build/
 COPY ./pikaur_static/. /opt/app-build/pikaur_static
 COPY ./pikaur/. /opt/app-build/pikaur
+COPY ./pikaur_test /opt/app-build/pikaur_test
 RUN echo ">>>> Preparing build directory:" && \
 	chown -R user /opt/app-build/ && \
 	echo ">>>> Fetching git tags:" && \
@@ -48,7 +49,6 @@ RUN echo ">>>> Installing test deps using Pikaur itself:" && \
 	sudo -u user pikaur --noconfirm --needed --color=always \
 		-Pi ./PKGBUILD_dev_deps
 
-COPY ./pikaur_test /opt/app-build/pikaur_test
 COPY ./maintenance_scripts /opt/app-build/maintenance_scripts/
 ARG SKIP_LINTING=0
 RUN echo ">>>> Starting CI linting:" && \

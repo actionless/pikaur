@@ -372,11 +372,11 @@ class PackageDB(PackageDBCommon, PyAlpmWrapper):
     def get_last_installed_package_date(cls) -> int:
         repo_names = [
             repo.name
-            for repo in PackageDB.get_repo_list()
+            for repo in cls.get_repo_list()
         ]
         packages = [
             package
-            for package in PackageDB.get_local_list()
+            for package in cls.get_local_list()
             if package.name in repo_names
         ]
         packages_by_date = sorted(packages, key=lambda x: -x.installdate)
@@ -537,7 +537,7 @@ class PackageDB(PackageDBCommon, PyAlpmWrapper):
 
         if cls._pacman_repo_pkg_present_cache.get(pkg_name) is False:
             raise PackagesNotFoundInRepoError(packages=[pkg_name])
-        all_repo_pkgs = PackageDB.get_repo_dict()
+        all_repo_pkgs = cls.get_repo_dict()
         try:
             results = cls.get_sync_print_format_output(
                 pkg_names=pkg_name.split(","),

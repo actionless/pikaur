@@ -327,6 +327,17 @@ class PikaurTestCase(TestCase):
             provider_name,
         )
 
+    @staticmethod
+    def make_repo_package(
+            name: str,
+            *,
+            version: str = "1-1", depends: tuple[str, ...] = (), provides: tuple[str, ...] = (),
+    ) -> mock.MagicMock:
+        package = mock.MagicMock(version=version, depends=list(depends), provides=list(provides))
+        package.name = name
+        package.db.name = "extra"
+        return package
+
 
 class PikaurDbTestCase(PikaurTestCase):
     """Tests which are modifying local package DB."""

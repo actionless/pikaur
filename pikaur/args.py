@@ -140,27 +140,32 @@ def get_pacman_bool_opts(action: str | None = None) -> ArgSchema:
         for each_action in ALL_PACMAN_ACTIONS:
             result += get_pacman_bool_opts(each_action)
         return list(set(result))
-    result = [
-        # sync options
-        Arg("g", "groups", None, None),
-        Arg("w", "downloadonly", None, None),
-        Arg("q", "quiet", default=False, doc=None),
-        Arg("s", "search", None, None),
-        # universal options
-        Arg("v", "verbose", None, None),
-        Arg(None, "debug", None, None),
-        Arg(None, "noconfirm", None, None),
-        Arg(None, "needed", default=False, doc=None),
-    ]
+    result = []
+    if action in {"sync", "interactive_package_select"}:
+        result += [
+            Arg("g", "groups", None, None),
+            Arg("w", "downloadonly", None, None),
+        ]
     if action == "query":
         result += [
             Arg("u", "upgrades", None, None),
             Arg("o", "owns", None, None),
         ]
-    if action in {"sync", "query", "interactive_package_select"}:
+    if action in {"query", "sync"}:
+        result += [
+            Arg("s", "search", None, None),
+        ]
+    if action in {"query", "sync", "interactive_package_select"}:
         result += [
             Arg("l", "list", None, None),
         ]
+    result += [
+        Arg("q", "quiet", default=False, doc=None),
+        Arg("v", "verbose", None, None),
+        Arg(None, "debug", None, None),
+        Arg(None, "noconfirm", None, None),
+        Arg(None, "needed", default=False, doc=None),
+    ]
     return result
 
 

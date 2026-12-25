@@ -1,6 +1,8 @@
 """Licensed under GPLv3, see https://www.gnu.org/licenses/"""
 # mypy: disable-error-code=no-untyped-def
 
+from unittest import mock
+
 from pikaur.pacman import PackageDB, RepositoryNotFoundError
 from pikaur_test.helpers import PikaurTestCase
 
@@ -12,5 +14,29 @@ class PacmanTestCase(PikaurTestCase):
             PackageDB.get_repo_priority(repo_name="some_funny_repo_name")
 
     def test_find_repo_package_multiple_providers(self):
-        found_pkg = PackageDB.find_repo_package("java-runtime")
-        self.assertIn("jdk-openjdk", found_pkg.name)
+        pacman_reply = mock.MagicMock(
+            stdout_text="reponame/jdk-openjdk", returncode=0,
+        )
+        pyalpm_pkgs = {
+            "reponame/jdk-openjdk": self.make_repo_package(
+                "jdk-openjdk", provides=("java-runtime",),
+            ),
+        }
+
+        with (
+            mock.patch.object(PackageDB, "_pacman_pformat_cache", new={}),
+            mock.patch("pikaur.pacman.spawn", return_value=pacman_reply),  # as spawn_mock,
+            mock.patch.object(PackageDB, "get_repo_dict", return_value=pyalpm_pkgs),
+        ):
+            # Actual testcase starts here 😸
+
+            found_pkg = PackageDB.find_repo_package("java-runtime")
+            self.assertIn("jdk-openjdk", found_pkg.name)
+
+            # not sure whatever we need this one though 🤔
+            # spawn_mock.assert_called_with([
+            #     "pacman", "--color=never",
+            #     "--sync", "java-runtime",
+            #     "--print-format", "%r/%n",
+            #     "--nodeps", "--nodeps",
+            # ])

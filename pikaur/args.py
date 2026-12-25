@@ -267,6 +267,11 @@ def get_pikaur_bool_opts(action: str | None = None) -> ArgSchema:
                 translate("visualize package dependency tree"),
             ),
             Arg(
+                "t", "req-tree",
+                None,
+                translate("visualize package requirements tree"),
+            ),
+            Arg(
                 "q", "quiet", None,
                 translate("less verbose output"),
                 help_only=True,

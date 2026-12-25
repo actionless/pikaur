@@ -275,12 +275,13 @@ def execute_pikaur_operation(
 
 def cli_extras() -> None:
     args = parse_args()
-    if args.dep_tree:
+    if args.dep_tree or args.req_tree:
         if not args.positional:
             print_error(translate("no package(s) specified"))
         for pkg in args.positional:
             extras.dep_tree.cli(
                 pkgname=pkg, max_level=args.level, description=not args.quiet,
+                reverse_lookup=bool(args.req_tree),
             )
     else:
         cli_print_help()

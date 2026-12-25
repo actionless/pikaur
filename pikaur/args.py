@@ -134,6 +134,10 @@ def print_error(message: str = "") -> None:
     )
 
 
+def _get_app_name() -> str:
+    return sys.argv[0] if sys.argv else "pikaur"
+
+
 def get_pacman_bool_opts(action: str | None = None) -> ArgSchema:
     if action == LIST_ALL_ACTIONS:
         result = []
@@ -829,7 +833,7 @@ def get_parser_for_action(
 
 def _parse_args(args: list[str] | None = None) -> tuple[PikaurArgs, list[HelpMessage]]:
     args = args or sys.argv[1:]
-    app_name = sys.argv[0] if sys.argv else "pikaur"
+    app_name = _get_app_name()
     parser, help_msgs = get_parser_for_action(app=app_name, args=args)
     parsed_args = parser.parse_pikaur_args(args)
 

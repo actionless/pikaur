@@ -245,7 +245,11 @@ class PackageDBCommon(ABC):
                             ),
                         )
             for what_provides, provided_pkgs in list(provided_pkg_names.items()):
-                if len(provided_pkgs) == 1 and provided_pkgs[0].name == what_provides:
+                if (
+                    (len(provided_pkgs) == 1)
+                    and (provided_pkgs[0].name == what_provides)
+                    and (provided_pkgs[0].package.name == what_provides)
+                ):
                     del provided_pkg_names[what_provides]
             cls._provided_dict_cache[package_source] = provided_pkg_names
         return cls._provided_dict_cache[package_source]

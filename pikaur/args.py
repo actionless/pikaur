@@ -289,8 +289,8 @@ def get_pikaur_bool_opts(action: str | None = None) -> ArgSchema:
                 "s", "say",
                 None,
                 translate(
-                    "pika-print message in decorated balloon. See `{arg0} -Xsh` for more options.",
-                ).format(arg0=_get_app_name()),
+                    "pika-print message in decorated balloon. See `{pikaur} -Xsh` for more options.",
+                ).format(pikaur=_get_app_name()),
             ),
         ]
     result += [

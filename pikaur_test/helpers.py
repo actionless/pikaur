@@ -300,11 +300,81 @@ class PyAlpmHandleMock:
 
 
 class PyAlpmMock:
-    def __init__(self, data: list[PyAlpmPackageMock]) -> None:
-        self.data = data
+    def __init__(self, repo_data: list[PyAlpmPackageMock]) -> None:
+        self.repo_data = repo_data
 
     def get_syncdbs(self) -> list[PyAlpmHandleMock]:
-        return [PyAlpmHandleMock(self.data)]
+        return [PyAlpmHandleMock(self.repo_data)]
+
+
+class MockPackageDbAlpm:
+
+    patchers: "Sequence[mock._patch[Any] | None] | None" = None
+
+    def __init__(
+            self, package_db: type[PackageDB],
+            *,
+            repo_data: list[PyAlpmPackageMock] | None = None,
+            mock_class: type[PyAlpmMock] = PyAlpmMock,
+    ) -> None:
+        self.patchers = [
+            mock.patch.object(package_db, "_packages_list_cache", new={}),
+            mock.patch.object(package_db, "_packages_dict_cache", new={}),
+            mock.patch.object(
+                package_db, "get_alpm_handle", return_value=mock_class(repo_data=repo_data or []),
+            ),
+            mock.patch("pikaur.pacman.pyalpm.Package", new=PyAlpmPackageMock),
+        ]
+
+    def __enter__(self) -> Self:
+        for patcher in self.patchers or []:
+            if patcher:
+                patcher.start()
+        return self
+
+    def __exit__(self, *_exc_details: object) -> None:
+        for patcher in self.patchers or []:
+            if patcher:
+                patcher.stop()
+
+
+class MockPackageDbPacmanSpawn:
+
+    patchers: "Sequence[mock._patch[Any] | None] | None" = None
+
+    def __init__(
+            self, package_db: type[PackageDB],
+            *,
+            stdout_text: str = "", stderr_text: str = "", returncode: int = 0,
+            mock_function: "Callable[[Any], Any] | None" = None,
+    ) -> None:
+
+        def _default_mock_function(*_args: "Any", **_kwargs: "Any") -> "Any":
+            return mock.MagicMock(
+                stdout_text=stdout_text, stderr_text=stderr_text, returncode=returncode,
+            )
+
+        self.spawn_mock = mock.patch(
+            "pikaur.pacman.spawn", side_effect=mock_function or _default_mock_function,
+        )
+        self.patchers = [
+            mock.patch.object(package_db, "_pacman_pformat_cache", new={}),
+            self.spawn_mock,
+        ]
+
+    def __enter__(self) -> "mock._patch[Any] | None":
+        return_result = None
+        for patcher in self.patchers or []:
+            if patcher:
+                result = patcher.start()
+                if patcher is self.spawn_mock:
+                    return_result = result
+        return return_result
+
+    def __exit__(self, *_exc_details: object) -> None:
+        for patcher in self.patchers or []:
+            if patcher:
+                patcher.stop()
 
 
 class PikaurTestCase(TestCase):

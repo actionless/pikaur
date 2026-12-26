@@ -58,8 +58,9 @@ class PackageBuildTest(PikaurTestCase):
                         mock.patch("pikaur.build.BuildCachePath", return_value=temp_path / "build"),
                         mock.patch("pikaur.build.PikaurConfig") as config,
                         mock.patch("pikaur.build.get_repo_url", return_value=repo_url),
-                        mock.patch("pikaur.build.wrap_proxy_env", side_effect=lambda cmd: cmd),
+                        mock.patch("pikaur.git_repo.wrap_proxy_env", side_effect=lambda cmd: cmd),
                         mock.patch("pikaur.build.isolate_root_cmd", side_effect=lambda cmd: cmd),
+                        mock.patch("pikaur.git_repo.isolate_root_cmd", side_effect=lambda cmd: cmd),
                 ):
                     config.return_value.build.KeepDevBuildDir.get_bool.return_value = False
                     config.return_value.build.IgnoreArch.get_bool.return_value = False

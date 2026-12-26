@@ -2,7 +2,6 @@
 # pylint: disable=too-many-lines
 
 import os
-import shutil
 from glob import glob
 from multiprocessing.pool import ThreadPool
 from pathlib import Path
@@ -14,6 +13,7 @@ from .config import (
     AurReposCachePath,
     BuildCachePath,
     BuildDepsLockPath,
+    GitReposPath,
     PackageCachePath,
     PikaurConfig,
     decoration,
@@ -26,6 +26,7 @@ from .exceptions import (
     SkipBuildError,
 )
 from .filelock import FileLock
+from .git_repo import PKGBUILD_BASENAME, GitRepo, ThirdPartyGitRepo
 from .i18n import translate, translate_many
 from .logging_extras import create_logger
 from .makepkg_config import MakePkgCommand, MakepkgConfig, get_pkgdest
@@ -79,7 +80,6 @@ if TYPE_CHECKING:
 
 logger = create_logger("build")
 
-DEFAULT_PKGBUILD_BASENAME: "Final" = "PKGBUILD"
 ARCH_ANY: "Final" = "any"
 IGNORE_PATHS_WHEN_COPYING: "Final[tuple[str]]" = (".git", )
 
@@ -154,6 +154,7 @@ class PackageBuild(ComparableType):
     provides: list[str]
 
     repo_path: Path
+    git_repo: GitRepo
     pkgbuild_path: Path
     build_dir: Path
     build_gpgdir: str
@@ -215,7 +216,7 @@ class PackageBuild(ComparableType):
             self.package_base = aur_pkg.packagebase
             self.provides = aur_pkg.provides
             self.repo_path = AurReposCachePath() / self.package_base
-            self.pkgbuild_path = self.repo_path / DEFAULT_PKGBUILD_BASENAME
+            self.pkgbuild_path = self.repo_path / PKGBUILD_BASENAME
         else:
             missing_property_error = translate(
                 "Either `{prop1}` or `{prop2}` should be set",
@@ -224,6 +225,12 @@ class PackageBuild(ComparableType):
                 prop2="pkgbuild_path",
             )
             raise NotImplementedError(missing_property_error)
+
+        self.git_repo = (
+            ThirdPartyGitRepo(self.repo_path)
+            if self.repo_path.is_relative_to(GitReposPath())
+            else GitRepo(self.repo_path)
+        )
 
         self.build_dir = BuildCachePath() / self.package_base
         logger.debug("Build dir: {}", self.build_dir)
@@ -249,58 +256,12 @@ class PackageBuild(ComparableType):
         self._local_pkgs_with_build_deps = set()
         self._local_provided_pkgs_with_build_deps = {}
 
-    def git_diff(self) -> "InteractiveSpawn":
-        return _interactive_spawn([
-            "git",
-            "-C", str(self.repo_path),
-            "diff",
-        ])
-
-    def git_reset_changed(self) -> "InteractiveSpawn":
-        return _interactive_spawn([
-            "git",
-            "-C", str(self.repo_path),
-            "checkout",
-            "--",
-            "*",
-        ])
-
-    def git_stash(self) -> "InteractiveSpawn":
-        return _interactive_spawn([
-            "git",
-            "-C", str(self.repo_path),
-            "stash",
-        ])
-
-    def git_stash_pop(self) -> "InteractiveSpawn":
-        return _interactive_spawn([
-            "git",
-            "-C", str(self.repo_path),
-            "stash",
-            "pop",
-        ])
-
     def update_aur_repo(self) -> "InteractiveSpawn | None":
-        cmd_args: list[str] | None = None
-        if self.pull and not self.args.skip_aur_pull:
-            cmd_args = [
-                "git",
-                "-C", str(self.repo_path),
-                "pull",
-                "origin",
-                "master",
-            ]
-        if self.clone:
-            cmd_args = [
-                "git",
-                "-C", str(self.repo_path.parent),
-                "clone",
-                get_repo_url(self.package_base),
-                str(self.repo_path),
-            ]
         result: InteractiveSpawn | None = None
-        if cmd_args:
-            result = _spawn(cmd_args)
+        if self.pull and not self.args.skip_aur_pull:
+            result = self.git_repo.pull()
+        if self.clone:
+            result = self.git_repo.clone(get_repo_url(self.package_base))
         self.reviewed = self.current_hash == self.last_installed_hash
         return result
 
@@ -319,22 +280,15 @@ class PackageBuild(ComparableType):
         return None
 
     def update_last_installed_file(self) -> None:
-        git_hash_path = self.repo_path / ".git/refs/heads/master"
-        if git_hash_path.exists():
-            shutil.copy2(
-                git_hash_path,
-                self.last_installed_file_path,
-            )
+        if current_hash := self.current_hash:
+            with open_file(self.last_installed_file_path, "w") as last_installed_file:
+                last_installed_file.write(f"{current_hash}\n")
             chown_to_current(self.last_installed_file_path)
 
     @property
     def current_hash(self) -> str | None:
-        """Commit hash of AUR repo of the pkg."""
-        git_hash_path = self.repo_path / ".git/refs/heads/master"
-        if not git_hash_path.exists():
-            return None
-        with open_file(git_hash_path) as current_hash_file:
-            return current_hash_file.readlines()[0].strip()
+        """Commit hash of the repo of the pkg."""
+        return self.git_repo.current_hash
 
     def get_latest_dev_sources(
             self, *, check_dev_pkgs: bool = True, tty_restore: bool = False,
@@ -414,7 +368,7 @@ class PackageBuild(ComparableType):
                     )
                     copy_files(
                         self.pkgbuild_path,
-                        self.build_dir / DEFAULT_PKGBUILD_BASENAME,
+                        self.build_dir / PKGBUILD_BASENAME,
                     )
                     raise PkgbuildChanged
                 self.get_latest_dev_sources(check_dev_pkgs=check_dev_pkgs)
@@ -647,8 +601,8 @@ class PackageBuild(ComparableType):
         copy_files(self.repo_path, self.build_dir)
 
         pkgbuild_name = self.pkgbuild_path.name
-        if pkgbuild_name != DEFAULT_PKGBUILD_BASENAME:
-            default_pkgbuild_path = self.build_dir / DEFAULT_PKGBUILD_BASENAME
+        if pkgbuild_name != PKGBUILD_BASENAME:
+            default_pkgbuild_path = self.build_dir / PKGBUILD_BASENAME
             custom_pkgbuild_path = self.build_dir / pkgbuild_name
             if default_pkgbuild_path.exists():
                 default_pkgbuild_path.unlink()
@@ -971,7 +925,7 @@ class PackageBuild(ComparableType):
                     )
                     copy_files(
                         self.pkgbuild_path,
-                        self.build_dir / DEFAULT_PKGBUILD_BASENAME,
+                        self.build_dir / PKGBUILD_BASENAME,
                     )
                     raise PkgbuildChanged
                 continue

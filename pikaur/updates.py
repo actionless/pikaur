@@ -8,6 +8,7 @@ from .args import parse_args
 from .aur import find_aur_packages
 from .config import DEFAULT_TIMEZONE, PikaurConfig
 from .exceptions import PackagesNotFoundInRepoError
+from .git_repo import get_configured_git_repos, sync_git_repo
 from .i18n import translate, translate_many
 from .logging_extras import create_logger
 from .pacman import (
@@ -16,23 +17,23 @@ from .pacman import (
     find_upgradeable_packages,
     get_ignored_pkgnames_from_patterns,
 )
-from .pikaprint import print_stderr, print_stdout
-from .pikatypes import AURInstallInfo, InstallInfo, RepoInstallInfo
+from .pikaprint import print_stderr, print_stdout, print_warning
+from .pikatypes import AURInstallInfo, AURPackageInfo, InstallInfo, RepoInstallInfo
 from .print_department import (
     pretty_format_upgradeable,
     print_ignored_package,
     print_ignoring_outofdate_upgrade,
     print_stable_version_upgrades,
 )
+from .srcinfo import SrcInfo
 from .version import VERSION_DEVEL, compare_versions
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
+    from pathlib import Path
     from typing import Final
 
     import pyalpm
-
-    from .pikatypes import AURPackageInfo
 
 logger = create_logger("updates")
 
@@ -108,6 +109,12 @@ def find_repo_upgradeable() -> list[RepoInstallInfo]:
         )
     logger.debug(">> FIND_REPO_UPGRADEABLE: {}", repo_packages_updates)
     return repo_packages_updates
+
+
+def get_devel_packages_expiration() -> int:
+    if parse_args().devel:
+        return 0
+    return PikaurConfig().sync.DevelPkgsExpiration.get_int()
 
 
 def find_aur_devel_updates(
@@ -208,16 +215,79 @@ def find_aur_updates(  # pylint: disable=too-many-branches
             )
 
     if aur_pkgs_up_to_date:
-        sync_config = PikaurConfig().sync
-        devel_packages_expiration = sync_config.DevelPkgsExpiration.get_int()
-        if args.devel:
-            devel_packages_expiration = 0
+        devel_packages_expiration = get_devel_packages_expiration()
         if devel_packages_expiration > -1:
             aur_updates += find_aur_devel_updates(
                 aur_pkgs_up_to_date,
                 package_ttl_days=devel_packages_expiration,
             )
     return aur_updates, not_found_aur_pkgs, stable_versions_updates
+
+
+def get_up_to_date_srcinfo(pkgbuild_path: "Path") -> SrcInfo | None:
+    srcinfo = SrcInfo(pkgbuild_path=pkgbuild_path)
+    if (
+            not srcinfo.path.exists()
+            or srcinfo.path.stat().st_mtime < pkgbuild_path.stat().st_mtime
+    ):
+        try:
+            srcinfo.regenerate()
+        except SystemExit:
+            # one broken PKGBUILD shouldn't prevent from upgrading the rest of the system:
+            print_warning(translate("Skipping {}").format(pkgbuild_path))
+            return None
+    return srcinfo
+
+
+def git_repo_pkg_needs_update(pkgbuild_path: "Path", pkg_name: str) -> bool:
+    srcinfo = SrcInfo(pkgbuild_path=pkgbuild_path, package_name=pkg_name)
+    current_version = PackageDB.get_local_dict()[pkg_name].version
+    if compare_versions(current_version, srcinfo.get_version()) < 0:
+        return True
+    devel_packages_expiration = get_devel_packages_expiration()
+    return devel_packages_expiration > -1 and bool(find_aur_devel_updates(
+        [AURPackageInfo.from_srcinfo(srcinfo)],
+        package_ttl_days=devel_packages_expiration,
+    ))
+
+
+def find_git_repos_updates() -> tuple[dict[str, list[str]], list[str]]:
+    """
+    Find updates for packages from the third-party git repos (`GitRepos` in the config).
+
+    Returns names of the packages to upgrade by path of their PKGBUILD
+    and names of all the installed packages which could be found in those repos.
+    """
+    updates: dict[str, list[str]] = {}
+    found_pkg_names: list[str] = []
+    repo_urls = get_configured_git_repos()
+    if not repo_urls:
+        return updates, found_pkg_names
+
+    installed_pkg_names = find_packages_not_from_repo()
+    ignored_pkg_names = get_ignored_pkgnames_from_patterns(
+        installed_pkg_names,
+        parse_args().ignore + PacmanConfig().options.get("IgnorePkg", []),
+    )
+    for repo_url in repo_urls:
+        # if it failed to pull - use the version which was cloned before:
+        repo, _success = sync_git_repo(repo_url)
+        for pkgbuild_path in repo.find_pkgbuilds():
+            srcinfo = get_up_to_date_srcinfo(pkgbuild_path)
+            if not srcinfo:
+                continue
+            for pkg_name in srcinfo.pkgnames:
+                if pkg_name not in installed_pkg_names or pkg_name in found_pkg_names:
+                    continue
+                found_pkg_names.append(pkg_name)
+                if not git_repo_pkg_needs_update(pkgbuild_path, pkg_name):
+                    continue
+                if pkg_name in ignored_pkg_names:
+                    print_ignored_package(package_name=pkg_name)
+                    continue
+                updates.setdefault(str(pkgbuild_path), []).append(pkg_name)
+    logger.debug("find_git_repos_updates: updates={}, found={}", updates, found_pkg_names)
+    return updates, found_pkg_names
 
 
 def print_upgradeable(

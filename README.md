@@ -93,8 +93,9 @@ python3 ./pikaur.py -S AUR_PACKAGE_NAME
 ├── pkg/  # built packages directory
 ~/.config/pikaur.conf  # config file
 ~/.local/share/pikaur/
-└── aur_repos/  # keep aur repos there; show diff when updating
-    └── last_installed.txt  # aur repo hash of last successfully installed package
+├── aur_repos/  # keep aur repos there; show diff when updating
+│   └── last_installed.txt  # aur repo hash of last successfully installed package
+└── git_repos/  # keep third-party git repos there
 ```
 
 
@@ -123,6 +124,11 @@ When installing repository packages, show their download size.
 
 ##### IgnoreOutofdateAURUpgrades (default: no)
 When doing sysupgrade ignore AUR packages which have `outofdate` mark.
+
+##### GitRepos (default: )
+Comma-separated list of third-party (non-AUR) git repositories with PKGBUILDs.
+When doing sysupgrade, installed packages which are found in those repositories will be upgraded from there instead of AUR.
+See [How to install packages from git repositories outside of AUR?](#how-to-install-packages-from-git-repositories-outside-of-aur)
 
 
 #### [build]
@@ -260,6 +266,10 @@ Path to database location.
 Will be overridden by `--xdg-data-home` argument
 or environment variable `XDG_DATA_HOME`, if set.
 
+##### GitReposPath (default: )
+Path where to keep third-party git repositories.
+If not set, `pikaur/git_repos` inside of `DataPath` is used.
+
 #### [network]
 
 ##### AurUrl (default: https://aur.archlinux.org)
@@ -366,6 +376,26 @@ This will migrate the cache of what AUR packages have been installed, so you can
 mv ~/.cache/yay/* ~/.local/share/pikaur/aur_repos/
 find ~/.local/share/pikaur/aur_repos -mindepth 1 -maxdepth 1 -type d | xargs -r -I '{}' -- sh -c 'cd "{}" && git rev-parse HEAD > last_installed.txt'
 ```
+
+##### How to install packages from git repositories outside of AUR?
+
+```sh
+pikaur -Pi https://github.com/user/repo.git
+```
+
+The repository should have either a single `PKGBUILD` in its root,
+or a directory with `PKGBUILD` for each of the packages.
+
+To also get updates for those packages when running `pikaur -Syu`, add the repository to the config:
+
+```ini
+[sync]
+GitRepos = https://github.com/user/repo.git
+```
+
+Only add repositories you trust: to find out names and versions of the packages, `makepkg` needs to read
+their PKGBUILDs before Pikaur would offer you to review them.
+
 
 ##### How to downgrade a package?
 

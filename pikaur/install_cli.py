@@ -30,6 +30,7 @@ from .exceptions import (
     PackagesNotFoundInAURError,
     SkipBuildError,
 )
+from .git_repo import is_git_url, sync_git_repo
 from .i18n import translate
 from .install_info_fetcher import InstallInfoFetcher, format_version_mismatch_message
 from .logging_extras import create_logger
@@ -76,7 +77,7 @@ from .spawn import (
     interactive_spawn,
 )
 from .srcinfo import SrcInfo
-from .updates import is_devel_pkg
+from .updates import find_git_repos_updates, is_devel_pkg
 from .version import VersionMatcher, compare_versions
 
 if TYPE_CHECKING:
@@ -176,6 +177,8 @@ class InstallPackagesCLI:
     skip_checkfunc_for_pkgnames: list[str]  # skip check() and checkdeps for this pkgs
     # pkgbuild_path: [pkg_name, ...]  -- needed for split pkgs to install only some of them
     pkgbuilds_packagelists: dict[str, list[str]]
+    # installed packages which are maintained in the third-party git repos instead of AUR:
+    git_repos_pkgnames: list[str]
 
     # computed package lists:
     not_found_repo_pkgs_names: list[str]
@@ -204,6 +207,7 @@ class InstallPackagesCLI:
         self.install_package_names = self.args.positional[:]
 
         self.pkgbuilds_packagelists = {}
+        self.git_repos_pkgnames = []
         self.manually_excluded_packages_names = []
         self.resolved_conflicts = []
         self.reviewed_package_bases = []
@@ -235,6 +239,8 @@ class InstallPackagesCLI:
             self.install_package_names = []
         if self.args.pkgbuild:
             self.get_info_from_pkgbuilds()
+        elif self.args.sysupgrade and not self.args.repo:
+            self.pkgbuilds_packagelists, self.git_repos_pkgnames = find_git_repos_updates()
 
         self.main_sequence()
 
@@ -311,10 +317,12 @@ class InstallPackagesCLI:
     def get_info_from_pkgbuilds(self) -> None:
         self.install_package_names = []
         self.not_found_repo_pkgs_names = []
-        pkgbuild_paths = [
-            Path(path).resolve() for path in
-            self.args.positional or ["PKGBUILD"]
-        ]
+        pkgbuild_paths: list[Path] = []
+        for path_or_url in self.args.positional or ["PKGBUILD"]:
+            if is_git_url(path_or_url):
+                pkgbuild_paths += self.get_pkgbuilds_from_git_repo(path_or_url)
+            else:
+                pkgbuild_paths.append(Path(path_or_url).resolve())
         build_cache_path = BuildCachePath().resolve()
         if any(path.is_relative_to(build_cache_path) for path in pkgbuild_paths):
             print_warning(translate(
@@ -326,6 +334,21 @@ class InstallPackagesCLI:
         self.pkgbuilds_packagelists = {
             path.as_posix(): [] for path in pkgbuild_paths
         }
+
+    @staticmethod
+    def get_pkgbuilds_from_git_repo(url: str) -> list[Path]:
+        repo, success = sync_git_repo(url)
+        if not success:
+            raise SystemExit(1)
+        pkgbuild_paths = repo.find_pkgbuilds()
+        if not pkgbuild_paths:
+            print_error(
+                translate("Can't find any PKGBUILD in the git repository {}").format(
+                    bold_line(url),
+                ),
+            )
+            raise SystemExit(1)
+        return pkgbuild_paths
 
     def _get_pkgbuild_for_name_or_provided(self, pkg_name: str) -> PackageBuild:
         return (
@@ -428,6 +451,7 @@ class InstallPackagesCLI:
                     self.ignored_pkgnames
                 ),
                 skip_checkdeps_for_pkgnames=self.skip_checkfunc_for_pkgnames,
+                git_repos_pkgnames=self.git_repos_pkgnames,
             )
         except PackagesNotFoundInAURError as exc:
             logger.debug(
@@ -819,12 +843,12 @@ class InstallPackagesCLI:
                 answer = answer.lower()[0]
                 if answer == translate("d"):  # pragma: no cover
                     print_stdout()
-                    package_build.git_diff()
+                    package_build.git_repo.diff()
                     print_stdout()
                 elif answer == translate("c"):  # pragma: no cover
-                    package_build.git_reset_changed()
+                    package_build.git_repo.reset_changed()
                 elif answer == translate("p"):  # pragma: no cover
-                    package_build.git_stash()
+                    package_build.git_repo.stash()
                     stash_pop_list.append(package_build.package_base)
                 elif answer == translate("r"):  # pragma: no cover
                     remove_dir(package_build.repo_path)
@@ -839,7 +863,7 @@ class InstallPackagesCLI:
             else:
                 for pkg_build in pkgbuild_by_name.values():
                     if pkg_build.package_base in stash_pop_list:
-                        pkg_build.git_stash_pop()
+                        pkg_build.git_repo.stash_pop()
                 return pkgbuild_by_name
 
     def get_package_builds(self) -> None:

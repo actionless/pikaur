@@ -78,3 +78,38 @@ class MarkDependentTest(PikaurTestCase):
         self.assertEqual(nodejs_lts.name, "nodejs")
         self.assertEqual(nodejs_lts.new_version, "")
         self.assertEqual([pkg.name for pkg in nodejs_lts.provided_by or ()], ["nodejs"])
+
+
+class GitReposPackagesTest(PikaurTestCase):
+
+    def test_git_repos_packages_are_not_updated_from_aur(self) -> None:
+        """Packages from the configured git repos should not be looked for in AUR."""
+        updates = [
+            AURInstallInfo(package=AURPackageInfo(packagebase=name, name=name, version="2-1"))
+            for name in ("from-aur", "from-git-repo")
+        ]
+        with (
+            patch("pikaur.install_info_fetcher.parse_args", return_value=MagicMock(sysupgrade=0)),
+            patch.object(InstallInfoFetcher, "get_all_packages_info"),
+            patch.object(InstallInfoFetcher, "exclude_ignored_packages"),
+            patch.object(InstallInfoFetcher, "package_is_ignored", return_value=False),
+            patch.object(PackageDB, "get_local_dict", return_value={}),
+            patch("pikaur.install_info_fetcher.find_aur_packages", return_value=([], [])),
+            patch(
+                "pikaur.install_info_fetcher.find_aur_updates",
+                return_value=(updates, ["not-in-aur", "from-git-repo-only"], {}),
+            ),
+            patch("pikaur.install_info_fetcher.print_not_found_packages") as print_not_found,
+        ):
+            fetcher = InstallInfoFetcher(
+                install_package_names=[],
+                not_found_repo_pkgs_names=[],
+                manually_excluded_packages_names=[],
+                pkgbuilds_packagelists={},
+                git_repos_pkgnames=["from-git-repo", "from-git-repo-only"],
+            )
+            fetcher.aur_updates_install_info = []
+            fetcher.args = MagicMock(sysupgrade=1)
+            fetcher.get_aur_pkgs_info([])
+        self.assertEqual([info.name for info in fetcher.aur_updates_install_info], ["from-aur"])
+        print_not_found.assert_called_once_with(["not-in-aur"])

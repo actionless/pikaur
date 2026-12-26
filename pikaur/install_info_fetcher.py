@@ -79,6 +79,7 @@ class InstallInfoFetcher(ComparableType):
     aur_deps_relations: dict[str, list[str]]
     replacements: dict[str, list[str]]
     skip_checkdeps_for_pkgnames: list[str]
+    git_repos_pkgnames: list[str]
 
     __ignore_in_eq__ = ("args", )
 
@@ -90,6 +91,7 @@ class InstallInfoFetcher(ComparableType):
             manually_excluded_packages_names: list[str],
             pkgbuilds_packagelists: dict[str, list[str]],
             skip_checkdeps_for_pkgnames: list[str] | None = None,
+            git_repos_pkgnames: list[str] | None = None,
     ) -> None:
         logger.debug(
             """
@@ -113,6 +115,7 @@ Gonna fetch install info for:
         self.pkgbuilds_packagelists = pkgbuilds_packagelists
         self.replacements = find_replacements() if self.args.sysupgrade else {}
         self.skip_checkdeps_for_pkgnames = skip_checkdeps_for_pkgnames or []
+        self.git_repos_pkgnames = git_repos_pkgnames or []
 
         self.get_all_packages_info()
         if self.args.sysupgrade:
@@ -533,6 +536,13 @@ Gonna fetch install info for:
                 find_aur_updates(
                     check_stable_versions_of_devel_pkgs=True,
                 )
+            # packages from the configured git repos shouldn't be looked for in AUR:
+            self._all_aur_updates_raw = [
+                upd for upd in self._all_aur_updates_raw if upd.name not in self.git_repos_pkgnames
+            ]
+            not_found_aur_pkgs = [
+                name for name in not_found_aur_pkgs if name not in self.git_repos_pkgnames
+            ]
             self.exclude_ignored_packages(not_found_aur_pkgs, print_packages=False)
             if not_found_aur_pkgs:
                 logger.debug("error code: 789sdfgh789sd6")

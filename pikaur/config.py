@@ -270,6 +270,12 @@ class AurReposCachePath(PathConfig):
         return DataRoot() / "aur_repos"
 
 
+class GitReposPath(FixedPathSingleton):
+    @classmethod
+    def init_value(cls) -> Path:
+        return Path(PikaurConfig().misc.GitReposPath.get_str() or DataRoot() / "git_repos")
+
+
 class BuildDepsLockPath(PathConfig):
     @classmethod
     def get_value(cls) -> Path:
@@ -345,6 +351,10 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                     "IgnoreOutofdateAURUpgrades": {
                         "data_type": BOOL,
                         "default": "no",
+                    },
+                    "GitRepos": {
+                        "data_type": STR,
+                        "default": "",
                     },
                 },
                 "build": {
@@ -554,6 +564,10 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                     "DataPath": {
                         "data_type": STR,
                         "default": str(_DataPathDefault()),
+                    },
+                    "GitReposPath": {
+                        "data_type": STR,
+                        "default": "",
                     },
                     "PacmanPath": {
                         "data_type": STR,

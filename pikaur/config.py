@@ -192,12 +192,14 @@ class _CachePathDefault(FixedPathSingleton):
 class _UserCacheRoot(FixedPathSingleton):
     @classmethod
     def init_value(cls) -> Path:
+        configured_cache_path = PikaurConfig().misc.CachePath.get_str()
         return Path(
             pre_arg_parser("--xdg-cache-home", "")
+            or configured_cache_path
             or os.environ.get(
                 "XDG_CACHE_HOME",
             )
-            or Path(PikaurConfig().misc.CachePath.get_str()),
+            or Home() / ".cache/",
         )
 
 

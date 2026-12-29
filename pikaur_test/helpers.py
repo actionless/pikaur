@@ -432,6 +432,18 @@ class PikaurTestCase(TestCase):
         package.db.name = repository
         return package
 
+    @staticmethod
+    def create_local_package(
+            name: str,
+            *,
+            conflicts: tuple[str, ...] = (), replaces: tuple[str, ...] = (),
+    ) -> PyAlpmPackageMock:
+        package = PyAlpmPackageMock(
+            conflicts=list(conflicts) or None, replaces=list(replaces) or None,
+        )
+        package.name = name
+        return package
+
 
 class PikaurDbTestCase(PikaurTestCase):
     """Tests which are modifying local package DB."""

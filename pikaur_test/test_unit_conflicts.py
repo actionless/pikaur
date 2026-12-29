@@ -1,19 +1,11 @@
 """Licensed under GPLv3, see https://www.gnu.org/licenses/"""
 # mypy: disable-error-code=no-untyped-def
 
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 from pikaur import conflicts
 from pikaur.pikatypes import AURInstallInfo, AURPackageInfo
 from pikaur_test.helpers import PikaurTestCase
-
-
-def local_pkg(name, pkg_conflicts):
-    pkg = MagicMock()
-    pkg.name = name
-    pkg.conflicts = pkg_conflicts
-    pkg.replaces = None
-    return pkg
 
 
 class ConflictsTest(PikaurTestCase):
@@ -29,8 +21,8 @@ class ConflictsTest(PikaurTestCase):
             conflicts=["oldpkg"],
         )
         local_pkgs = {
-            "oldpkg": local_pkg("oldpkg", None),
-            "otherpkg": local_pkg("otherpkg", ["newpkg"]),
+            "oldpkg": self.create_local_package("oldpkg"),
+            "otherpkg": self.create_local_package("otherpkg", conflicts=("newpkg", )),
         }
         with (
             patch.object(conflicts, "find_repo_deps_of_aur_pkgs", return_value=[]),

@@ -142,9 +142,20 @@ def find_aur_conflicts(
     )
     all_local_pgks_conflicts_lists = get_all_local_pkgs_conflicts()
 
-    conflicts_result = {}
+    conflicts_result: dict[str, list[str]] = {}
+
+    def merge_conflicts(found: dict[str, list[str]]) -> None:
+        # A package can conflict in both directions (it conflicts with an
+        # installed package, and another installed package conflicts with
+        # it); merge instead of overwriting so neither direction is lost.
+        for pkg_name, conflicting_names in found.items():
+            merged = conflicts_result.setdefault(pkg_name, [])
+            for conflicting_name in conflicting_names:
+                if conflicting_name not in merged:
+                    merged.append(conflicting_name)
+
     for new_pkg_name, new_pkg_conflicts_list in new_pkgs_conflicts_lists.items():
-        conflicts_result.update(
+        merge_conflicts(
             find_conflicting_with_new_pkgs(
                 new_pkg_name,
                 all_local_pkgs_names + all_pkgs_to_be_installed + repo_packages_names,
@@ -152,7 +163,7 @@ def find_aur_conflicts(
             ),
         )
     for new_pkg_name in all_pkgs_to_be_installed:
-        conflicts_result.update(
+        merge_conflicts(
             find_conflicting_with_local_pkgs(new_pkg_name, all_local_pgks_conflicts_lists),
         )
 

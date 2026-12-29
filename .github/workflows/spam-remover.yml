@@ -20,6 +20,7 @@ jobs:
               labelsToAbort: ['no-bot'],
               commonSpamSentences: [
                 'Read damn arch-wiki before borking your computer',
+                "I couldn't run the full test suite",
               ],
               labelViolation: 'spambot',
               commentsIdentification: {

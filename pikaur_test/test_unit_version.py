@@ -48,3 +48,12 @@ class VersionTest(PikaurTestCase):
         self.assertFalse(
             VersionMatcher(">=12.0.2.u10", is_pkg_deps=True)("12"),
         )
+
+    def test_merged_matcher_keeps_all_constraints(self):
+        combined = VersionMatcher("foo>=1")
+        combined.add_version_matcher(VersionMatcher("foo<3"))
+        merged = VersionMatcher("foo>=0")
+        merged.add_version_matcher(combined)
+        self.assertTrue(merged("2"))
+        self.assertFalse(merged("3"))
+        self.assertFalse(merged("0"))

@@ -621,10 +621,58 @@ def find_upgradeable_packages(*, skip_dep_test: bool = False) -> list[pyalpm.Pac
     ]
 
 
+def _is_conflicting(new_pkg: pyalpm.Package, local_pkg: pyalpm.Package) -> bool:
+    for pkg, other_pkg in ((new_pkg, local_pkg), (local_pkg, new_pkg)):
+        other_names = {other_pkg.name: other_pkg.version}
+        for provided_line in other_pkg.provides or []:
+            provided = VersionMatcher(provided_line, is_pkg_deps=True)
+            other_names[provided.pkg_name] = provided.version
+        for conflict_line in pkg.conflicts or []:
+            conflict = VersionMatcher(conflict_line, is_pkg_deps=True)
+            if conflict.pkg_name in other_names and (
+                    conflict(other_names[conflict.pkg_name] or other_pkg.version)
+            ):
+                return True
+    return False
+
+
+def _find_breaking_conflicts(error_text: str) -> list[tuple[str, str, str]]:
+    """
+    Pacman doesn't check for conflicts when `--print-format` is used,
+    so a package which is going to be removed because of the conflict
+    is reported as the one with broken dependencies.
+
+    Returns list of (new package, conflicting local package, assumed dependency),
+    or empty list if not all of the broken dependencies could be explained by conflicts.
+    """
+    pattern = create_pacman_pattern("installing %s (%s) breaks dependency '%s' required by %s\n")
+    local_pkgs = PackageDB.get_local_dict()
+    results: list[tuple[str, str, str]] = []
+    for new_pkg_name, _version, dep_line, local_pkg_name in pattern.findall(error_text):
+        new_pkg = PackageDB.get_repo_pkg_exact(new_pkg_name)
+        local_pkg = local_pkgs.get(local_pkg_name.strip())
+        if not (new_pkg and local_pkg and _is_conflicting(new_pkg, local_pkg)):
+            return []
+        assumed_dep = dep_line
+        if "<" in dep_line or ">" in dep_line:
+            # `--assume-installed` accepts only exact versions:
+            dep_name = VersionMatcher(dep_line, is_pkg_deps=True).pkg_name
+            if not (installed_dep := local_pkgs.get(dep_name)):
+                return []
+            assumed_dep = f"{dep_name}={installed_dep.version}"
+        results.append((new_pkg.name, local_pkg.name, assumed_dep))
+    return results
+
+
 def find_sysupgrade_packages(
         ignore_pkgs: list[str] | None = None,
         install_pkgs: list[str] | None = None,
+        found_conflicts: dict[str, list[str]] | None = None,
 ) -> list[pyalpm.Package]:
+    """
+    `found_conflicts` is filled with `{new_pkg_name: [local_pkg_name, ...]}`
+    for the local packages which have to be removed to perform the upgrade.
+    """
     all_repo_pkgs = PackageDB.get_repo_dict()
 
     extra_args: list[str] = []
@@ -637,11 +685,32 @@ def find_sysupgrade_packages(
     )
 
     logger.debug("Gonna get sysupgrade info...")
-    results = PackageDB.get_print_format_output(
+    cmd_args = (
         [*get_pacman_command(), "--sync"] +
         ["--sysupgrade"] * parse_args().sysupgrade +
-        extra_args,
+        extra_args
     )
+    assumed_deps: list[str] = []
+    while True:
+        try:
+            results = PackageDB.get_print_format_output(cmd_args)
+        except DependencyError as exc:
+            conflicts = [
+                conflict for conflict in _find_breaking_conflicts(str(exc))
+                if conflict[2] not in assumed_deps
+            ]
+            if not conflicts:
+                raise
+            for new_pkg_name, local_pkg_name, assumed_dep in conflicts:
+                if found_conflicts is not None:
+                    local_names = found_conflicts.setdefault(new_pkg_name, [])
+                    if local_pkg_name not in local_names:
+                        local_names.append(local_pkg_name)
+                if assumed_dep not in assumed_deps:
+                    assumed_deps.append(assumed_dep)
+                    cmd_args += ["--assume-installed", assumed_dep]
+        else:
+            break
     return [
         all_repo_pkgs[result.full_name] for result in results
     ]

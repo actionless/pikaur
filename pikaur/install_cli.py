@@ -894,15 +894,20 @@ class InstallPackagesCLI:
         logger.debug(">> GET_PACKAGE_BUILD")
 
     def ask_about_package_conflicts(self) -> None:
+        self.found_conflicts.update({
+            new_pkg_name: list(local_pkg_names)
+            for new_pkg_name, local_pkg_names in self.install_info.repo_conflicts.items()
+        })
         if self.aur_packages_names or self.aur_deps_names:
             print_stderr(translate("looking for conflicting AUR packages..."))
-            self.found_conflicts.update(
-                find_aur_conflicts(
-                    self.install_info.aur_install_info,
-                    self.install_package_names,
-                    skip_checkdeps_for_pkgnames=self.skip_checkfunc_for_pkgnames,
-                ),
+            aur_conflicts = find_aur_conflicts(
+                self.install_info.aur_install_info,
+                self.install_package_names,
+                skip_checkdeps_for_pkgnames=self.skip_checkfunc_for_pkgnames,
             )
+            for new_pkg_name, local_pkg_names in aur_conflicts.items():
+                known_names = self.found_conflicts.setdefault(new_pkg_name, [])
+                known_names += [name for name in local_pkg_names if name not in known_names]
         if not self.found_conflicts:
             return
         all_new_packages_names = list(self.repo_packages_by_name.keys()) + self.aur_packages_names

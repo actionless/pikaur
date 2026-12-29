@@ -65,6 +65,7 @@ def format_version_mismatch_message(exc: DependencyVersionMismatchError) -> str:
 class InstallInfoFetcher(ComparableType):
 
     repo_packages_install_info: list[RepoInstallInfo]
+    repo_conflicts: dict[str, list[str]]
     new_repo_deps_install_info: list[RepoInstallInfo]
     thirdparty_repo_packages_install_info: list[RepoInstallInfo]
     new_thirdparty_repo_deps_install_info: list[RepoInstallInfo]
@@ -113,6 +114,7 @@ Gonna fetch install info for:
         self.pkgbuilds_packagelists = pkgbuilds_packagelists
         self.replacements = find_replacements() if self.args.sysupgrade else {}
         self.skip_checkdeps_for_pkgnames = skip_checkdeps_for_pkgnames or []
+        self.repo_conflicts = {}
 
         self.get_all_packages_info()
         if self.args.sysupgrade:
@@ -405,6 +407,7 @@ Gonna fetch install info for:
         for pkg in find_sysupgrade_packages(
                 ignore_pkgs=self.manually_excluded_packages_names,
                 install_pkgs=self.install_package_names,
+                found_conflicts=self.repo_conflicts,
         ):
             local_pkg = all_local_pkgs.get(pkg.name)
             install_info = RepoInstallInfo(

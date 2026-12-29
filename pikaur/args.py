@@ -6,7 +6,7 @@ from pprint import pformat
 from typing import TYPE_CHECKING, Any, Final, NamedTuple, NoReturn
 
 from .argparse_extras import ArgumentParserWithUnknowns
-from .config import PikaurConfig, decoration
+from .config import PikaurConfig, UserCacheRoot, UserDataRoot, decoration
 from .i18n import PIKAUR_NAME, translate, translate_many
 
 if TYPE_CHECKING:
@@ -340,7 +340,7 @@ def get_pikaur_str_opts(action: str | None = None) -> ArgSchema:
         ),
         Arg(
             None, "xdg-cache-home",
-            PikaurConfig().misc.CachePath.get_str(),
+            str(UserCacheRoot()),
             translate("alternative package cache directory location"),
             "path",
         ),
@@ -352,7 +352,7 @@ def get_pikaur_str_opts(action: str | None = None) -> ArgSchema:
         ),
         Arg(
             None, "xdg-data-home",
-            PikaurConfig().misc.DataPath.get_str(),
+            str(UserDataRoot()),
             translate("alternative database directory location"),
             "path",
         ),

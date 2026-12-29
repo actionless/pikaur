@@ -21,9 +21,9 @@ from .args import CachedArgs, parse_args
 from .config import (
     DEFAULT_INPUT_ENCODING,
     AurReposCachePath,
-    CacheRoot,
-    DataRoot,
+    PikaurCacheRoot,
     PikaurConfig,
+    PikaurDataRoot,
     RunningAsRoot,
     _OldAurReposCachePath,
 )
@@ -376,7 +376,7 @@ def migrate_old_aur_repos_dir() -> None:
             old_aur_repos_cache_path.exists() and not new_aur_repos_cache_path.exists()
     ):
         return
-    mkdir(DataRoot())
+    mkdir(PikaurDataRoot())
     shutil.move(old_aur_repos_cache_path, new_aur_repos_cache_path)
 
     print_stderr()
@@ -392,7 +392,7 @@ def migrate_old_aur_repos_dir() -> None:
 
 
 def create_dirs() -> None:
-    mkdir(CacheRoot())
+    mkdir(PikaurCacheRoot())
     migrate_old_aur_repos_dir()
     mkdir(AurReposCachePath())
 

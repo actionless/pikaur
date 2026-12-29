@@ -177,7 +177,7 @@ class _UserTempRoot(FixedPathSingleton):
         return Path(gettempdir())
 
 
-class _CachePathDefault(FixedPathSingleton):
+class _UserCacheRootDefault(FixedPathSingleton):
     @classmethod
     def init_value(cls) -> Path:
         return Path(
@@ -189,34 +189,35 @@ class _CachePathDefault(FixedPathSingleton):
         )
 
 
-class _UserCacheRoot(FixedPathSingleton):
+class UserCacheRoot(FixedPathSingleton):
     @classmethod
     def init_value(cls) -> Path:
         return Path(
             pre_arg_parser("--xdg-cache-home", "")
+            or PikaurConfig().misc.CachePath.get_str()
             or os.environ.get(
                 "XDG_CACHE_HOME",
             )
-            or Path(PikaurConfig().misc.CachePath.get_str()),
+            or Home() / ".cache/",
         )
 
 
-class CacheRoot(PathConfig):
+class PikaurCacheRoot(PathConfig):
     @classmethod
     def get_value(cls) -> Path:
-        return _UserCacheRoot() / "pikaur/"
+        return UserCacheRoot() / "pikaur/"
 
 
 class BuildCachePath(PathConfig):
     @classmethod
     def get_value(cls) -> Path:
-        return CacheRoot() / "build"
+        return PikaurCacheRoot() / "build"
 
 
 class PackageCachePath(PathConfig):
     @classmethod
     def get_value(cls) -> Path:
-        return CacheRoot() / "pkg"
+        return PikaurCacheRoot() / "pkg"
 
 
 class ConfigRoot(FixedPathSingleton):
@@ -231,7 +232,7 @@ class ConfigRoot(FixedPathSingleton):
         )
 
 
-class _DataPathDefault(FixedPathSingleton):
+class _UserDataRootDefault(FixedPathSingleton):
     @classmethod
     def init_value(cls) -> Path:
         return Path(
@@ -243,31 +244,36 @@ class _DataPathDefault(FixedPathSingleton):
         )
 
 
-class DataRoot(FixedPathSingleton):
+class UserDataRoot(FixedPathSingleton):
     @classmethod
     def init_value(cls) -> Path:
-        return (
-            Path(
-                pre_arg_parser("--xdg-data-home", "")
-                or os.environ.get(
-                    "XDG_DATA_HOME",
-                )
-                or PikaurConfig().misc.DataPath.get_str(),
-            ) / "pikaur"
+        return Path(
+            pre_arg_parser("--xdg-data-home", "")
+            or PikaurConfig().misc.DataPath.get_str()
+            or os.environ.get(
+                "XDG_DATA_HOME",
+            )
+            or Home() / ".local/share/",
         )
+
+
+class PikaurDataRoot(FixedPathSingleton):
+    @classmethod
+    def init_value(cls) -> Path:
+        return UserDataRoot() / "pikaur"
 
 
 class _OldAurReposCachePath(PathConfig):
     # @TODO: remove this migration thing?
     @classmethod
     def get_value(cls) -> Path:
-        return CacheRoot() / "aur_repos"
+        return PikaurCacheRoot() / "aur_repos"
 
 
 class AurReposCachePath(PathConfig):
     @classmethod
     def get_value(cls) -> Path:
-        return DataRoot() / "aur_repos"
+        return PikaurDataRoot() / "aur_repos"
 
 
 class BuildDepsLockPath(PathConfig):
@@ -549,11 +555,14 @@ class ConfigSchema(UserDict[str, ConfigSection]):
                     },
                     "CachePath": {
                         "data_type": STR,
-                        "default": str(_CachePathDefault()),
+                        "default": "",
+                        "old_default": str(_UserCacheRootDefault()),  # 1.35
                     },
                     "DataPath": {
                         "data_type": STR,
-                        "default": str(_DataPathDefault()),
+                        "default": "",
+                        "old_default": str(_UserDataRootDefault()),   # 1.35
+                        # @TODO: mark version for other old_default-s
                     },
                     "PacmanPath": {
                         "data_type": STR,

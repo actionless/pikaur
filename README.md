@@ -250,12 +250,12 @@ Group ID to run makepkg if pikaur started from root.
 0 - means disabled, not that it will use gid=0.
 The config value would be overriden by `--group-id` flag.
 
-##### CachePath (default: ~/.cache)
+##### CachePath (default: )
 Path to package cache location.
 Will be overridden by `--xdg-cache-home` argument
 or environment variable `XDG_CACHE_HOME`, if set.
 
-##### DataPath (default: ~/.local/share)
+##### DataPath (default: )
 Path to database location.
 Will be overridden by `--xdg-data-home` argument
 or environment variable `XDG_DATA_HOME`, if set.

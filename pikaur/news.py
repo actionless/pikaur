@@ -11,7 +11,7 @@ except ModuleNotFoundError:
         fromstring,  # nosec B405
     )
 
-from .config import DEFAULT_TIMEZONE, CacheRoot, PikaurConfig
+from .config import DEFAULT_TIMEZONE, PikaurCacheRoot, PikaurConfig
 from .i18n import translate
 from .logging_extras import create_logger
 from .os_utils import open_file
@@ -58,7 +58,7 @@ class News:
 
     def __init__(self) -> None:
         self.url = PikaurConfig().network.NewsUrl.get_str()
-        self.cache_file = CacheRoot() / "last_seen_news.dat"
+        self.cache_file = PikaurCacheRoot() / "last_seen_news.dat"
         self._news_feed = None
         self._news_entry_to_update_last_seen_date = None
         logger.debug("init")

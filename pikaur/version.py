@@ -57,7 +57,7 @@ class VersionMatcher:
         """
         if version_matcher.line in self.line.split(","):
             return
-        self.version_matchers.append(version_matcher.version_matchers[0])
+        self.version_matchers.extend(version_matcher.version_matchers)
         self.line += "," + version_matcher.line
         if not self.version:
             self.version = version_matcher.version

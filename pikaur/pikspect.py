@@ -180,6 +180,7 @@ class ReadlineKeycodes:
     CTRL_W: "Final" = 23
     ENTER: "Final" = 13
     BACKSPACE: "Final" = 127
+    BACKSPACE_ALT: "Final" = 8
 
 
 def get_terminal_geometry(rows: int = 80, columns: int = 80) -> os.terminal_size:
@@ -436,6 +437,10 @@ class PikspectPopen:
         try:  # ruff: ignore[too-many-statements-in-try-clause]
             with PrintLock():
                 if len(char) == 1:
+                    if ord(char) == ReadlineKeycodes.BACKSPACE_ALT:
+                        # Some terminal emulators send BS (Ctrl-H) instead of DEL.
+                        # The child PTY uses DEL as its erase character by default.
+                        char = bytes([ReadlineKeycodes.BACKSPACE])
                     if ord(char) == ReadlineKeycodes.BACKSPACE:
                         sys.stdout.write("\b \b")
                     elif ord(char) == ReadlineKeycodes.CTRL_W:

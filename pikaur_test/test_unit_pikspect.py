@@ -14,10 +14,14 @@ class PikspectTest(PikaurTestCase):
     def test_basic(self):
         result = pikspect(cmd=["echo", "test"])
         self.assertEqual(result.output, b"")
+
+    def test_capture_output(self):
         result = pikspect(cmd=["echo", "test"], capture_output=True)
         self.assertEqual(result.output, b"test\r\n")
+
+    def test_shell(self):
         result = pikspect(
-            cmd=["bash", "-c", "echo foo ; sleep 0.1 ; echo bar"],
+            cmd=["bash", "-c", "echo foo ; sleep 0.001 ; echo bar"],
             capture_output=True,
         )
         self.assertEqual(result.output, b"foo\r\nbar\r\n")

@@ -6,11 +6,11 @@ set -x
 MODE="${1:---local}"
 shift
 if [[ "$MODE" == "--help" ]] ; then
-	echo "Usage: $0 [SUBMIT_COVERAGE=--local] [WRITE_DB=--write-db] [TESTSUITE=all]"
+	echo "Usage: $0 [SUBMIT_COVERAGE=--local] [PIKAUR_TESTS_OVERWRITE_SYSTEM_PACKAGE_DB=--write-db] [TESTSUITE=all]"
 	exit 0
 fi
 
-IS_WRITE_DB="${1:---write-db}"
+IS_PIKAUR_TESTS_OVERWRITE_SYSTEM_PACKAGE_DB="${1:---write-db}"
 shift
 
 if [[ "$MODE" == "--worker" ]] ; then
@@ -35,8 +35,8 @@ run_coverage() {
 	coverage run --source=pikaur -m unittest -v --durations 50 "$@"
 }
 
-if [[ "$IS_WRITE_DB" == "--write-db" ]] ; then
-	export WRITE_DB=True
+if [[ "$IS_PIKAUR_TESTS_OVERWRITE_SYSTEM_PACKAGE_DB" == "--write-db" ]] ; then
+	export PIKAUR_TESTS_OVERWRITE_SYSTEM_PACKAGE_DB=True
 	export PATH="${PATH}:/usr/bin/core_perl"
 	echo "PKGEXT='.pkg.tar'" >> ~/.makepkg.conf
 fi

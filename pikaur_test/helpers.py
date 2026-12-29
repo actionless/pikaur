@@ -30,10 +30,12 @@ if TYPE_CHECKING:
     from unittest import TestResult
 
 
-WRITE_DB: bool = bool(os.environ.get("WRITE_DB"))
+PIKAUR_TESTS_OVERWRITE_SYSTEM_PACKAGE_DB: bool = bool(
+    os.environ.get("PIKAUR_TESTS_OVERWRITE_SYSTEM_PACKAGE_DB"),
+)
 
 
-if WRITE_DB:
+if PIKAUR_TESTS_OVERWRITE_SYSTEM_PACKAGE_DB:
     # pylint:disable=protected-access
     import shutil
 
@@ -45,7 +47,8 @@ if WRITE_DB:
         if BACKUP_CONFIG_PATH.exists():
             ERROR_MSG = (
                 f"{BACKUP_CONFIG_PATH} already exists"
-                " - make sure NOT to run WRITE_DB-tests on the real system,"
+                " - make sure NOT to run this with"
+                " PIKAUR_TESTS_OVERWRITE_SYSTEM_PACKAGE_DB-tests on the real system,"
                 " but only inside the container."
             )
             raise RuntimeError(ERROR_MSG)
@@ -434,10 +437,11 @@ class PikaurDbTestCase(PikaurTestCase):
     """Tests which are modifying local package DB."""
 
     def run(self, result: "TestResult | None" = None) -> "TestResult | None":
-        if WRITE_DB:
+        if PIKAUR_TESTS_OVERWRITE_SYSTEM_PACKAGE_DB:
             return super().run(result)
         if result:
-            message = "Not writing to local package DB (env `WRITE_DB`)."
+            message = \
+                "Not writing to local package DB (env `PIKAUR_TESTS_OVERWRITE_SYSTEM_PACKAGE_DB`)."
             if isinstance(result, TextTestResult):
                 message = result.getDescription(self) + f". {message}"
             result.addSkip(self, message)

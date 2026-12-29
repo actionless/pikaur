@@ -618,7 +618,6 @@ def find_upgradeable_packages(*, skip_dep_test: bool = False) -> list[pyalpm.Pac
                 print_stderr(str(exc2))
     return [
         all_repo_pkgs[result.full_name] for result in results
-        if result.name in all_local_pkgs
     ]
 
 

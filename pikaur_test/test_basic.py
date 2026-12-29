@@ -73,17 +73,16 @@ class InstallTest(PikaurDbTestCase):
 
     def test_pkgbuild(self):
         pkg_name = "pikaur-git"
-
         pikaur(f"-R --noconfirm {pkg_name}")
         self.assertNotInstalled(pkg_name)
-
-        pikaur("-P ./PKGBUILD --noconfirm --install")
+        pikaur("-P --noconfirm --install --mflags=--nocheck")
         self.assertInstalled(pkg_name)
 
+    def test_pkgbuild_custom_path(self):
+        pkg_name = "pikaur_dev_deps"
         pikaur(f"-R --noconfirm {pkg_name}")
         self.assertNotInstalled(pkg_name)
-
-        pikaur("-P --noconfirm --install")
+        pikaur("-P ./PKGBUILD_dev_deps --noconfirm --install")
         self.assertInstalled(pkg_name)
 
     def test_pkgbuild_runtime_deps(self):

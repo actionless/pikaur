@@ -3,6 +3,8 @@ name: Spam issues handler
 on:
   issues:
     types: [opened, edited, labeled, unlabeled]
+  pull_request_target:
+      types: [opened, edited, reopened]
     
 jobs:
   check-issue:
@@ -15,7 +17,7 @@ jobs:
             /* https://octokit.github.io/rest.js/v20/#issues */
 
             /* console.log(context); */
-            
+
             const config = {
               labelsToAbort: ['no-bot'],
               commonSpamSentences: [
@@ -29,11 +31,12 @@ jobs:
                 ignoreCommentsOlderThanDays: 60
               }
             };
-                                    
-            const issueTitle = context.payload.issue.title;
-            const issueLabels = context.payload.issue.labels.map(i => i.name);
-            const issueBody = context.payload.issue.body;
-            const issueLocked = context.payload.issue.locked;
+
+            const item = context.payload.issue ?? context.payload.pull_request;
+            const issueTitle = item.title;
+            const issueLabels = item.labels.map(i => i.name);
+            const issueBody = item.body;
+            const issueLocked = item.locked;
             
             console.log('--- Issue Info ---');
             console.log('Title', issueTitle);

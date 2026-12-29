@@ -72,7 +72,7 @@ def get_remote_package(
         new_pkg_name: str,
 ) -> "pyalpm.Package | AURPackageInfo | None":
     try:
-        repo_pkg = PackageDB.find_repo_package(new_pkg_name)
+        repo_pkg = PackageDB.get_repo_pkg_resolve(new_pkg_name)
     except PackagesNotFoundInRepoError:
         aur_packages, _not_found = find_aur_packages([new_pkg_name])
         if aur_packages:
@@ -172,7 +172,7 @@ def find_aur_updates(  # pylint: disable=too-many-branches
             if pkg_name in repo_pkg_names:
                 og_name = stable_to_devel_names[pkg_name]
                 # @TODO: replace to get_repo_package():
-                stable_versions_pkgs[og_name] = PackageDB.find_repo_package(pkg_name)
+                stable_versions_pkgs[og_name] = PackageDB.get_repo_pkg_resolve(pkg_name)
 
     aur_updates = []
     stable_versions_updates = {}

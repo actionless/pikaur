@@ -533,7 +533,7 @@ class PackageDB(PackageDBCommon, PyAlpmWrapper):
         })
 
     @classmethod
-    def find_repo_package(cls, pkg_name: str) -> pyalpm.Package:
+    def get_repo_pkg_resolve(cls, pkg_name: str) -> pyalpm.Package:
 
         if cls._pacman_repo_pkg_present_cache.get(pkg_name) is False:
             raise PackagesNotFoundInRepoError(packages=[pkg_name])
@@ -568,15 +568,15 @@ class PackageDB(PackageDBCommon, PyAlpmWrapper):
         )
 
     @classmethod
-    def get_local_pkg_uncached(cls, name: str) -> pyalpm.Package | None:
-        return cls.get_alpm_handle().get_localdb().get_pkg(name)
-
-    @classmethod
     def get_repo_pkg_exact(cls, name: str) -> pyalpm.Package | None:
         for repo in cls.get_alpm_handle().get_syncdbs():
             if pkg := repo.get_pkg(name):
                 return pkg
         return None
+
+    @classmethod
+    def get_local_pkg_uncached(cls, name: str) -> pyalpm.Package | None:
+        return cls.get_alpm_handle().get_localdb().get_pkg(name)
 
 
 def get_upgradeable_package_names() -> list[str]:

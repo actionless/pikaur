@@ -123,7 +123,7 @@ def handle_not_found_aur_pkgs(
                 version_matcher = version_matchers[not_found_pkg]
 
                 try:
-                    failed_pkg = PackageDB.find_repo_package(not_found_pkg)
+                    failed_pkg = PackageDB.get_repo_pkg_resolve(not_found_pkg)
                 except PackagesNotFoundInRepoError:
                     pass
                 else:
@@ -422,7 +422,7 @@ def _find_repo_deps_of_aur_pkg(
         if dep_name not in not_found_in_requested_pkgs:
             continue
         try:
-            PackageDB.find_repo_package(version_matcher.line)
+            PackageDB.get_repo_pkg_resolve(version_matcher.line)
         except PackagesNotFoundInRepoError:
             continue
         else:

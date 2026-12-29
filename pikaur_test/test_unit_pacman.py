@@ -11,7 +11,7 @@ class PacmanTestCase(PikaurTestCase):
         with self.assertRaises(RepositoryNotFoundError):
             PackageDB.get_repo_priority(repo_name="some_funny_repo_name")
 
-    def test_find_repo_package_multiple_providers(self):
+    def test_get_repo_pkg_resolve_multiple_providers(self):
         with (
             MockPackageDbPacmanSpawn(
                 PackageDB, stdout_text="reponame/jdk-openjdk", returncode=0,
@@ -25,7 +25,7 @@ class PacmanTestCase(PikaurTestCase):
             ),
         ):
 
-            found_pkg = PackageDB.find_repo_package("java-runtime")
+            found_pkg = PackageDB.get_repo_pkg_resolve("java-runtime")
             self.assertIn("jdk-openjdk", found_pkg.name)
             self.assertEqual("reponame", found_pkg.db.name)
 

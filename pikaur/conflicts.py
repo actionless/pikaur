@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 def get_new_repo_pkgs_conflicts(repo_packages: list[str]) -> dict[str, list[str]]:
     new_pkgs_conflicts_lists = {}
     for repo_package_name in repo_packages:
-        repo_pkg = PackageDB.find_repo_package(repo_package_name)
+        repo_pkg = PackageDB.get_repo_pkg_resolve(repo_package_name)
         conflicts: list[str] = []
         if repo_pkg.conflicts:
             conflicts += repo_pkg.conflicts

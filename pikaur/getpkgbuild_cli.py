@@ -84,7 +84,7 @@ def cli_getpkgbuild() -> None:
     not_found_repo_pkgs = []
     for pkg_name in not_found_aur_pkgs:
         try:
-            repo_pkg = PackageDB.find_repo_package(pkg_name)
+            repo_pkg = PackageDB.get_repo_pkg_resolve(pkg_name)
         except PackagesNotFoundInRepoError:
             not_found_repo_pkgs.append(pkg_name)
         else:

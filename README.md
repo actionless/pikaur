@@ -379,7 +379,13 @@ git checkout <commit>
 pikaur -Pi  # build and install older version
 ```
 
+
+
 ## Contributing
+
+Please read the [contribution guidelines](CONTRIBUTING.md) before submitting a pull request.
+
+[Paid development and code review](CONTRIBUTING.md#paid-development-and-code-review) are also available.
 
 
 ### Code

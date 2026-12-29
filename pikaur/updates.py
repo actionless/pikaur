@@ -265,6 +265,7 @@ def print_upgradeable(
     if ignored_only:
         return
     if args.quiet:
+        updates = sorted(updates, key=lambda pkg: pkg.name)
         print_stdout("\n".join([
             pkg_update.name for pkg_update in updates
         ]))

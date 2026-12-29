@@ -571,6 +571,13 @@ class PackageDB(PackageDBCommon, PyAlpmWrapper):
     def get_local_pkg_uncached(cls, name: str) -> pyalpm.Package | None:
         return cls.get_alpm_handle().get_localdb().get_pkg(name)
 
+    @classmethod
+    def get_repo_pkg_exact(cls, name: str) -> pyalpm.Package | None:
+        for repo in cls.get_alpm_handle().get_syncdbs():
+            if pkg := repo.get_pkg(name):
+                return pkg
+        return None
+
 
 def get_upgradeable_package_names() -> list[str]:
     upgradeable_packages_output = spawn([
@@ -590,7 +597,12 @@ def find_upgradeable_packages(*, skip_dep_test: bool = False) -> list[pyalpm.Pac
     if not pkg_names:
         return []
 
-    all_local_pkgs = PackageDB.get_local_dict()
+    if skip_dep_test:
+        return [
+            pkg for name in pkg_names
+            if (pkg := PackageDB.get_repo_pkg_exact(name))
+        ]
+
     results: list[PacmanPrint] = []
     try:
         results = PackageDB.get_sync_print_format_output(pkg_names=pkg_names)
@@ -604,10 +616,6 @@ def find_upgradeable_packages(*, skip_dep_test: bool = False) -> list[pyalpm.Pac
             except DependencyError as exc2:
                 print_stderr(translate("Because of:") + f" {pkg_name}")
                 print_stderr(str(exc2))
-    if skip_dep_test and (len(results) < len(pkg_names)):
-        results = PackageDB.get_sync_print_format_output(
-            pkg_names=pkg_names, skip_dep_test=skip_dep_test,
-        )
     return [
         all_repo_pkgs[result.full_name] for result in results
         if result.name in all_local_pkgs

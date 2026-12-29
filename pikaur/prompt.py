@@ -20,7 +20,7 @@ from .pikaprint import (
     print_warning,
     range_printable,
 )
-from .pikspect import PikspectPopen, ReadlineKeycodes, TTYInputWrapper
+from .pikspect import PikspectPopen, TTYInputWrapper
 from .pikspect import pikspect as pikspect_spawn
 from .privilege import isolate_root_cmd
 from .spawn import InteractiveSpawn, interactive_spawn
@@ -32,6 +32,12 @@ if TYPE_CHECKING:
 
 logger = create_logger("prompt")
 logger_no_lock = create_logger("prompt_nolock", lock=False)
+
+
+class ReadlineKeycodes:
+    CTRL_C: "Final" = 3
+    CTRL_D: "Final" = 4
+    ENTER: "Final" = 13
 
 
 class Answers:

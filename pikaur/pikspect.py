@@ -29,7 +29,6 @@ from .logging_extras import create_logger
 from .pacman_i18n import _p
 from .pikaprint import (
     ColorsHighlight,
-    PrintLock,
     TTYRestore,
     color_line,
     get_term_width,
@@ -174,20 +173,22 @@ def spawn(
     return waitpid(pid, 0)[1]
 
 
-class ReadlineKeycodes:
-    CTRL_C: "Final" = 3
-    CTRL_D: "Final" = 4
-    CTRL_W: "Final" = 23
-    ENTER: "Final" = 13
-    BACKSPACE: "Final" = 127
-
-
 def get_terminal_geometry(rows: int = 80, columns: int = 80) -> os.terminal_size:
     return shutil.get_terminal_size((rows, columns))
 
 
 def set_terminal_geometry(file_descriptor: int, rows: int, columns: int) -> None:
     termios.tcsetwinsize(file_descriptor, (rows, columns))
+
+
+def get_erase_char(file_descriptor: int, *, canonical_only: bool = False) -> bytes | None:
+    attrs = tcgetattr(file_descriptor)
+    if canonical_only and not attrs[tty.LFLAG] & termios.ICANON:
+        return None
+    erase_char: bytes = attrs[tty.CC][termios.VERASE]
+    if ord(erase_char) == os.fpathconf(file_descriptor, "PC_VDISABLE"):
+        return None
+    return erase_char
 
 
 class TTYInputWrapper:  # pragma: no cover
@@ -420,31 +421,27 @@ class PikspectPopen:
         return output
 
     def user_input_reader(self, file_descriptor: int | None = None) -> bytes:  # pragma: no cover
-        if file_descriptor:
-            self.resize_sub_terminal_if_needed(file_descriptor)
+        child_fd = self.output_file_descriptor
+        if file_descriptor is not None and child_fd is not None:
+            self.resize_sub_terminal_if_needed(child_fd)
+
         file_debug(f"UserInputReader {file_descriptor}:")
         if self.next_answers:
             char = ("\n".join(self.next_answers) + "\n").encode(DEFAULT_INPUT_ENCODING)
             self.next_answers = []
         elif file_descriptor is not None:
             char = os.read(file_descriptor, 1)
+            if (
+                child_fd is not None
+                and os.isatty(file_descriptor)
+                and char == get_erase_char(file_descriptor)
+                and (child_erase_char := get_erase_char(child_fd, canonical_only=True))
+            ):
+                char = child_erase_char
         else:
             return b""
 
         file_debug(char)
-
-        try:  # ruff: ignore[too-many-statements-in-try-clause]
-            with PrintLock():
-                if len(char) == 1:
-                    if ord(char) == ReadlineKeycodes.BACKSPACE:
-                        sys.stdout.write("\b \b")
-                    elif ord(char) == ReadlineKeycodes.CTRL_W:
-                        sys.stdout.write(
-                            "\r" + " " * get_term_width() + "\r" +
-                            self.historic_output.decode(DEFAULT_INPUT_ENCODING).splitlines()[-1],
-                        )
-        except ValueError as exc:
-            print(exc)  # ruff: ignore[print]
         return char
 
 

@@ -1,6 +1,6 @@
 [project]
 name = "pikaur"
-version = '1.34'
+version = '1.35'
 description = 'AUR helper with minimal dependencies'
 authors = [
   {name = 'Yauhen Kirylau', email = 'actionless-DOT-loveless-PLUS-aur-AT-gmail-MF-com@anti.spam'},
@@ -262,6 +262,17 @@ external = [
   "os-path-isdir",
   "os-path-join",
   "unused-suppression-comment",  # @TODO: remove it when it's fixed upstream: https://github.com/astral-sh/ruff/issues/26282
+]
+"pikaur_container.py" = [
+  "print",
+  "string-literal-in-exception",
+  "raise-exception-with-message",
+"f-string-in-exception",
+"line-too-long",
+"subprocess-without-shell-equals-true",
+"suspicious-subprocess-import",
+"complex-structure",
+"start-process-with-partial-path",
 ]
 
 

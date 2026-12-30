@@ -3,6 +3,7 @@
 import operator
 import sys
 from datetime import datetime
+from enum import Enum, auto
 from fnmatch import fnmatch
 from typing import TYPE_CHECKING, ClassVar, cast
 
@@ -50,6 +51,12 @@ if TYPE_CHECKING:
 GROUP_COLOR: "Final" = Colors.blue
 REPLACEMENTS_COLOR: "Final" = ColorsHighlight.cyan
 ORPHANED_COLOR: "Final" = ColorsHighlight.red
+
+
+class PrintRepo(Enum):
+    ALWAYS = auto()
+    THIRD_PARTY_ONLY = auto()
+    NEVER = auto()
 
 
 def print_version(pacman_version: str, pyalpm_version: str, *, quiet: bool = False) -> None:
@@ -151,7 +158,7 @@ def pretty_format_upgradeable(  # pylint: disable=too-many-statements  # ruff: i
         *,
         verbose: bool = False,
         required_by_installed: bool = False,
-        print_repo: bool = False,
+        print_repo: PrintRepo | None = None,
         color: bool = True,
         template: str = (
             " {pkg_name}{spacing}"
@@ -162,7 +169,13 @@ def pretty_format_upgradeable(  # pylint: disable=too-many-statements  # ruff: i
             "{verbose}"
         ),
 ) -> str:
+    user_config = PikaurConfig()
     parent_color = color
+    if print_repo is None:
+        if user_config.sync.AlwaysShowPkgOrigin.get_bool():
+            print_repo = PrintRepo.ALWAYS
+        else:
+            print_repo = PrintRepo.NEVER
 
     def _color_line(
             line: str,
@@ -190,7 +203,6 @@ def pretty_format_upgradeable(  # pylint: disable=too-many-statements  # ruff: i
         common_version, diff_weight = get_common_version(
             pkg_update.current_version or "", pkg_update.new_version or "",
         )
-        user_config = PikaurConfig()
         color_config = user_config.colors
         version_color = color_config.Version.get_int()
         old_color = color_config.VersionDiffOld.get_int()
@@ -211,9 +223,18 @@ def pretty_format_upgradeable(  # pylint: disable=too-many-statements  # ruff: i
             )
 
         pkg_name = _bold_line(pkg_update.name)
-        if (print_repo or verbose) and pkg_update.repository:
+        if pkg_update.repository and (
+            (
+                ((print_repo is PrintRepo.ALWAYS) or verbose)
+            ) or (
+                (print_repo is PrintRepo.THIRD_PARTY_ONLY)
+                and (pkg_update.repository not in OFFICIAL_REPOS)
+            )
+        ):
             pkg_name = f"{pretty_format_repo_name(pkg_update.repository, color=color)}{pkg_name}"
-        elif print_repo:
+        elif not pkg_update.repository and (
+            (print_repo in {PrintRepo.ALWAYS, PrintRepo.THIRD_PARTY_ONLY}) or verbose
+        ):
             pkg_name = f"{_color_line('aur/', ColorsHighlight.red)}{pkg_name}"
 
         def pformat_deps(
@@ -466,10 +487,8 @@ class SysupgradePrettyFormatter:
             self,
             install_infos: "Sequence[InstallInfo]",
             *,
-            print_repo: bool | None = None,
+            print_repo: PrintRepo | None = None,
     ) -> str:
-        if print_repo is None:
-            print_repo = self.config.sync.AlwaysShowPkgOrigin.get_bool()
         return pretty_format_upgradeable(
             install_infos,
             verbose=self.verbose, required_by_installed=self.required_by_installed,
@@ -509,7 +528,9 @@ class SysupgradePrettyFormatter:
                     f" {self._color_line('!!', ColorsHighlight.red)}"
                 ),
             )
-            self.result.append(self.pretty_format_upgradeable(warn_about_packages_list))
+            self.result.append(self.pretty_format_upgradeable(
+                warn_about_packages_list, print_repo=PrintRepo.THIRD_PARTY_ONLY,
+            ))
 
     def pformat_replacements(self) -> None:
         if self.repo_replacements:
@@ -580,7 +601,7 @@ class SysupgradePrettyFormatter:
             )
             self.result.append(self.pretty_format_upgradeable(
                 self.thirdparty_repo_packages_updates,
-                print_repo=True,
+                print_repo=PrintRepo.ALWAYS,
             ))
         if self.new_thirdparty_repo_deps:
             message_deps = translate_many(
@@ -609,7 +630,7 @@ class SysupgradePrettyFormatter:
             )
             self.result.append(self.pretty_format_upgradeable(
                 self.aur_updates,
-                print_repo=False,
+                print_repo=PrintRepo.NEVER,
             ))
         if self.new_aur_deps:
             message_deps = translate_many(
@@ -623,7 +644,7 @@ class SysupgradePrettyFormatter:
             )
             self.result.append(self.pretty_format_upgradeable(
                 self.new_aur_deps,
-                print_repo=False,
+                print_repo=PrintRepo.NEVER,
             ))
 
     def pformat_total_size(self) -> None:

@@ -270,7 +270,4 @@ def print_upgradeable(
             pkg_update.name for pkg_update in updates
         ]))
     else:
-        print_stdout(pretty_format_upgradeable(
-            updates,
-            print_repo=PikaurConfig().sync.AlwaysShowPkgOrigin.get_bool(),
-        ))
+        print_stdout(pretty_format_upgradeable(updates))

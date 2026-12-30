@@ -252,8 +252,8 @@ The config value would be overriden by `--group-id` flag.
 
 ##### CachePath (default: )
 Path to package cache location.
-Will be overridden by `--xdg-cache-home` argument
-or environment variable `XDG_CACHE_HOME`, if set.
+Overridden by the `--xdg-cache-home` argument.
+A `CachePath` value in the configuration file overrides the global `XDG_CACHE_HOME` environment variable; when `CachePath` is not set, `XDG_CACHE_HOME` is used if present, otherwise `~/.cache`.
 
 ##### DataPath (default: )
 Path to database location.

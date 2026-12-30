@@ -2,8 +2,12 @@
 # mypy: disable-error-code=no-untyped-def
 
 import configparser
-from unittest import mock
+import os
+import sys
+from pathlib import Path
+from unittest import TestCase, mock
 
+import pikaur.config as pikaur_config
 from pikaur.config import ConfigSchema, ConfigSchemaType, PikaurConfigItem
 from pikaur_test.helpers import PikaurTestCase
 
@@ -114,3 +118,45 @@ class PikaurConfigItemTestCase(PikaurTestCase):
     def test_error_item_str_get_int(self):
         with self.assertRaises(TypeError):
             self.config_item_str.get_int()
+
+
+class CachePathResolutionTestCase(TestCase):
+
+    def resolve(self, argv: list[str], env: dict[str, str], config_value: str) -> Path:
+        fake_config = mock.Mock()
+        fake_config.misc.CachePath.get_str.return_value = config_value
+        with (
+            mock.patch.object(sys, "argv", argv),
+            mock.patch.dict(os.environ, env, clear=True),
+            mock.patch.object(pikaur_config, "PikaurConfig", return_value=fake_config),
+            mock.patch.object(pikaur_config, "Home", return_value=Path("/home/tester")),
+        ):
+            return pikaur_config.UserCacheRoot.init_value()
+
+    def test_command_line_overrides_config_and_environment(self):
+        self.assertEqual(
+            self.resolve(
+                ["pikaur", "--xdg-cache-home", "/cli/cache"],
+                {"XDG_CACHE_HOME": "/xdg/cache"},
+                "/config/cache",
+            ),
+            Path("/cli/cache"),
+        )
+
+    def test_config_cache_path_overrides_xdg_cache_home(self):
+        self.assertEqual(
+            self.resolve(["pikaur"], {"XDG_CACHE_HOME": "/xdg/cache"}, "/config/cache"),
+            Path("/config/cache"),
+        )
+
+    def test_xdg_cache_home_is_used_when_config_has_no_cache_path(self):
+        self.assertEqual(
+            self.resolve(["pikaur"], {"XDG_CACHE_HOME": "/xdg/cache"}, ""),
+            Path("/xdg/cache"),
+        )
+
+    def test_home_cache_is_used_when_no_cache_path_is_configured(self):
+        self.assertEqual(
+            self.resolve(["pikaur"], {}, ""),
+            Path("/home/tester/.cache"),
+        )

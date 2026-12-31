@@ -64,6 +64,7 @@ if TYPE_CHECKING:
 
 from pikaur.extras import remove_orphans
 
+
 def init_readline() -> None:
     if not getattr(readline, "read_init_file", None):
         print_warning("Can't init readline")

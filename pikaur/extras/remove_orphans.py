@@ -1,12 +1,12 @@
-from pikaur.pacman import get_pacman_command
-from pikaur.spawn import spawn, interactive_spawn
-from pikaur.privilege import sudo
 from pikaur.i18n import translate
-from pikaur.pikaprint import print_error, print_stdout
+from pikaur.pacman import get_pacman_command
+from pikaur.pikaprint import print_error
+from pikaur.privilege import sudo
+from pikaur.spawn import interactive_spawn, spawn
 
 
-def get_orphans():
-    cmd = get_pacman_command() + ["-Qtdq"]
+def get_orphans() -> list[str]:
+    cmd = [*get_pacman_command(), "-Qtdq"]
     proc = spawn(cmd)
 
     output = proc.stdout_text or ""
@@ -22,16 +22,15 @@ def get_orphans():
     return output.splitlines()
 
 
-def cli():
+def cli() -> None:
     packages = get_orphans()
 
     if not packages:
-        print(translate("No orphan packages found."))
         return
 
-    cmd = get_pacman_command() + ["-Rs"] + packages
+    cmd = [*get_pacman_command(), "-Rs", *packages]
 
     proc = interactive_spawn(sudo(cmd))
-    
+
     if proc.returncode != 0:
         raise SystemExit(proc.returncode)

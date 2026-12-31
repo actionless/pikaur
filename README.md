@@ -379,6 +379,18 @@ git checkout <commit>
 pikaur -Pi  # build and install older version
 ```
 
+##### What happened with systemd Dynamic Users support?
+
+It was removed due to lack of maintenance.
+Instead you could add a user manually:
+
+```sh
+sudo useradd --create-home pikaur-builder
+id pikaur-builder
+```
+
+and next set it in `pikaur.conf` or CLI arguments as user-id and group-id accordingly.
+
 
 
 ## Contributing

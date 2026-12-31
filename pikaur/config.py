@@ -671,8 +671,6 @@ def write_config(config: configparser.ConfigParser | None = None) -> None:
                 config[section_name][option_name] = option_schema["default"]
                 need_write = True
     if need_write:
-        CustomUserId.update_fallback(int(config["misc"]["UserId"]))
-        CustomGroupId.update_fallback(int(config["misc"]["GroupId"]))
         config_root = ConfigRoot()
         config_path = ConfigPath()
         if not config_root.exists():
@@ -772,10 +770,10 @@ class PikaurConfig:
                 write_config()
             cls._config.read(config_path, encoding=DEFAULT_CONFIG_ENCODING)
             cls.migrate_config()
-            write_config(config=cls._config)
             cls.validate_config()
             CustomUserId.update_fallback(int(cls._config["misc"]["UserId"]))
             CustomGroupId.update_fallback(int(cls._config["misc"]["GroupId"]))
+            write_config(config=cls._config)
         return cls._config
 
     def __getattr__(self, attr: str) -> PikaurConfigSection:

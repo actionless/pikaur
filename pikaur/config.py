@@ -122,6 +122,13 @@ class FixedPathSingleton(PathConfig):
 
 
 def pre_arg_parser(key: str, fallback: str) -> str:
+    """
+    Normal Pikaur's argparser is using config values
+    as default/fallback values for some of the args.
+    Therefore when we need to know some of the CLI args
+    during processing the config - we can't use it,
+    and instead have here minimal argparser without such dependency.
+    """
     if key in sys.argv:
         return sys.argv[
             sys.argv.index(key) + 1
@@ -143,7 +150,8 @@ class IntOrBoolSingletonUpdateableFallback(IntOrBoolSingleton):
 
     @classmethod
     def update_fallback(cls, new_id: int) -> None:
-        cls.set_value(cls() or new_id)
+        if not cls():
+            cls.set_value(new_id)
 
 
 class CustomUserId(IntOrBoolSingletonUpdateableFallback):

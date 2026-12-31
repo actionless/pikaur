@@ -382,7 +382,10 @@ pikaur -Pi  # build and install older version
 ##### What happened with systemd Dynamic Users support?
 
 It was removed due to lack of maintenance.
-Instead you could add a user manually:
+
+You could keep using pikaur with `sudo`, but it would use your current user you're logged into terminal.
+
+Or you could add a separate user manually:
 
 ```sh
 sudo useradd --create-home pikaur-builder

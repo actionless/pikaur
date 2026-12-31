@@ -6,7 +6,14 @@ from pprint import pformat
 from typing import TYPE_CHECKING, Any, Final, NamedTuple, NoReturn
 
 from .argparse_extras import ArgumentParserWithUnknowns
-from .config import PikaurConfig, UserCacheRoot, UserDataRoot, decoration
+from .config import (
+    ConfigRoot,
+    Home,
+    PikaurConfig,
+    UserCacheRoot,
+    UserDataRoot,
+    decoration,
+)
 from .i18n import PIKAUR_NAME, translate, translate_many
 
 if TYPE_CHECKING:
@@ -334,7 +341,7 @@ def get_pikaur_str_opts(action: str | None = None) -> ArgSchema:
     result: ArgSchema = [
         Arg(
             None, "home-dir",
-            None,
+            str(Home()),
             translate("alternative home directory location"),
             "path",
         ),
@@ -346,7 +353,7 @@ def get_pikaur_str_opts(action: str | None = None) -> ArgSchema:
         ),
         Arg(
             None, "xdg-config-home",
-            None,
+            str(ConfigRoot()),
             translate("alternative configuration file directory location"),
             "path",
         ),

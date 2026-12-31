@@ -179,11 +179,15 @@ class RunningAsRoot(IntOrBoolSingleton):
 class Home(FixedPathSingleton):
     @classmethod
     def init_value(cls) -> Path:
-        home_dir_set = pre_arg_parser(
-            "--home-dir",
-            os.getenv("SUDO_HOME", ""),
+        return Path(
+            pre_arg_parser("--home-dir", "")
+            or (
+                None
+                if os.getenv("SUDO_USER") == "root" else
+                os.getenv("SUDO_HOME")
+            )
+            or Path.home(),
         )
-        return Path(home_dir_set) if home_dir_set else Path.home()
 
 
 class _UserTempRoot(FixedPathSingleton):

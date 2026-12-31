@@ -179,7 +179,10 @@ class RunningAsRoot(IntOrBoolSingleton):
 class Home(FixedPathSingleton):
     @classmethod
     def init_value(cls) -> Path:
-        home_dir_set = pre_arg_parser("--home-dir", "")
+        home_dir_set = pre_arg_parser(
+            "--home-dir",
+            os.getenv("SUDO_HOME", ""),
+        )
         return Path(home_dir_set) if home_dir_set else Path.home()
 
 

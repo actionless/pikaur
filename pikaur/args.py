@@ -1,6 +1,7 @@
 """Licensed under GPLv3, see https://www.gnu.org/licenses/"""
 
 import argparse
+import os
 import sys
 from pprint import pformat
 from typing import TYPE_CHECKING, Any, Final, NamedTuple, NoReturn
@@ -449,11 +450,11 @@ def get_pikaur_int_opts(action: str | None = None) -> ArgSchema:
     config = PikaurConfig()
     result += [
         Arg(
-            None, "user-id", config.misc.UserId.get_int(),
+            None, "user-id", config.misc.UserId.get_int() or int(os.getenv("SUDO_UID", "0")),
             translate("user ID to run makepkg if pikaur started from root"),
         ),
         Arg(
-            None, "group-id", config.misc.GroupId.get_int(),
+            None, "group-id", config.misc.GroupId.get_int() or int(os.getenv("SUDO_GID", "0")),
             translate("group ID to run makepkg if pikaur started from root"),
         ),
         Arg(

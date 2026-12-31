@@ -154,13 +154,17 @@ class IntOrBoolSingletonUpdateableFallback(IntOrBoolSingleton):
             cls.set_value(new_id)
 
 
-class CustomUserId(IntOrBoolSingletonUpdateableFallback):
+class _FallbackUserId(IntOrBoolSingletonUpdateableFallback):
+    """Use args.user_id instead."""
+
     @classmethod
     def init_value(cls) -> int:
         return int(pre_arg_parser("--user-id", "0"))
 
 
-class CustomGroupId(IntOrBoolSingletonUpdateableFallback):
+class _FallbackGroupId(IntOrBoolSingletonUpdateableFallback):
+    """Use args.group_id instead."""
+
     @classmethod
     def init_value(cls) -> int:
         return int(pre_arg_parser("--group-id", "0"))
@@ -677,8 +681,8 @@ def write_config(config: configparser.ConfigParser | None = None) -> None:
             config_root.mkdir(parents=True)
         with config_path.open("w", encoding=DEFAULT_CONFIG_ENCODING) as configfile:
             config.write(configfile)
-        if custom_user_id := CustomUserId():
-            custom_group_id = CustomGroupId()
+        if custom_user_id := _FallbackUserId():
+            custom_group_id = _FallbackGroupId()
             if not custom_group_id:
                 _err_write(translate(
                     "Either both UserId and GroupId or neither of them should be set",
@@ -771,8 +775,8 @@ class PikaurConfig:
             cls._config.read(config_path, encoding=DEFAULT_CONFIG_ENCODING)
             cls.migrate_config()
             cls.validate_config()
-            CustomUserId.update_fallback(int(cls._config["misc"]["UserId"]))
-            CustomGroupId.update_fallback(int(cls._config["misc"]["GroupId"]))
+            _FallbackUserId.update_fallback(int(cls._config["misc"]["UserId"]))
+            _FallbackGroupId.update_fallback(int(cls._config["misc"]["GroupId"]))
             write_config(config=cls._config)
         return cls._config
 

@@ -62,6 +62,7 @@ if TYPE_CHECKING:
     from types import FrameType
     from typing import Any, Final
 
+from pikaur.extras import remove_orphans
 
 def init_readline() -> None:
     if not getattr(readline, "read_init_file", None):
@@ -286,6 +287,8 @@ def cli_extras() -> None:
                 pkgname=pkg, max_level=args.level, description=not args.quiet,
                 reverse_lookup=bool(args.req_tree),
             )
+    elif args.remove_orphans:
+        remove_orphans.cli()
     else:
         cli_print_help()
 

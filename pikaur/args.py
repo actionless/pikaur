@@ -281,6 +281,11 @@ def get_pikaur_bool_opts(action: str | None = None) -> ArgSchema:
                 translate("visualize package requirements tree"),
             ),
             Arg(
+                "o", "remove-orphans",
+                None,
+                translate("remove orphans packages."),
+            ),
+            Arg(
                 "q", "quiet", None,
                 translate("less verbose output"),
                 help_only=True,
